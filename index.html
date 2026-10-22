@@ -3,77 +3,341 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CozyFaithStudio – Christmas Printables, Clipart & Cut Files</title>
-<meta name="description" content="CozyFaithStudio: original, AI-assisted Christian and family-friendly digital designs – watercolor clipart, kids' coloring pages and SVG cut files.">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<title>CozyFaithStudio · Christian Clipart, Printables &amp; Cut Files</title>
+<meta name="description" content="CozyFaithStudio is a small Christian design studio making original, AI-assisted watercolor clipart, printables and cut files inspired by Scripture, hymns and prayer, all year round.">
+<link rel="canonical" href="https://danielmshead.github.io/cozyfaithstudio/">
+<meta name="theme-color" content="#7a2335">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CozyFaithStudio">
+<meta property="og:title" content="CozyFaithStudio · Faith-filled designs for every season">
+<meta property="og:description" content="Original Christian watercolor clipart, printables and cut files. AI-assisted, hand-finished and always labeled.">
+<meta property="og:url" content="https://danielmshead.github.io/cozyfaithstudio/">
+<meta property="og:image" content="https://danielmshead.github.io/cozyfaithstudio/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CozyFaithStudio logo beside a watercolor angel design">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"CozyFaithStudio","url":"https://danielmshead.github.io/cozyfaithstudio/","logo":"https://danielmshead.github.io/cozyfaithstudio/assets/logo.svg","email":"head.dev.gg@gmail.com","sameAs":["https://payhip.com/CozyFaithStudio"]},
+{"@type":"Product","name":"Cozy Faith Christmas – 20 Watercolor Christian Clipart PNG","image":"https://danielmshead.github.io/cozyfaithstudio/assets/img/faith-cover-960.jpg","description":"20 transparent PNG watercolor designs pairing public-domain carol lines and KJV verse references with nativity, Star of Bethlehem, angels, doves and the cross. 300 DPI.","brand":{"@type":"Brand","name":"CozyFaithStudio"},"offers":{"@type":"Offer","price":"3.49","priceCurrency":"USD","url":"https://payhip.com/b/A2MvY","availability":"https://schema.org/InStock"}}
+]}
+</script>
 <style>
-:root{--cream:#f7f1e6;--cran:#a01c28;--forest:#1e5f3c;--gold:#b08834;--ink:#2b2b2b}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:19px/1.55 "Cormorant Garamond",Georgia,serif}
-header{text-align:center;padding:56px 20px 28px}
-h1{font-family:"Great Vibes",cursive;font-weight:400;color:var(--cran);font-size:72px;margin:0}
-.tag{font-family:Cinzel,serif;color:var(--forest);letter-spacing:.08em;font-size:15px;margin:6px 0 18px}
-.intro{max-width:720px;margin:0 auto}
-.note{display:inline-block;margin-top:14px;padding:6px 14px;border:1px solid var(--gold);border-radius:20px;font-size:16px;color:var(--forest)}
-main{max-width:1150px;margin:0 auto;padding:10px 20px 40px}
-section{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.07);padding:28px;margin:30px 0}
-h2{font-family:Cinzel,serif;color:var(--cran);font-size:24px;margin:0 0 4px}
-.meta{font-family:Cinzel,serif;font-size:13px;color:var(--gold);letter-spacing:.06em;margin-bottom:12px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
-.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
-@media(max-width:720px){.gallery{grid-template-columns:1fr}h1{font-size:54px}}
-.buy{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}.btn{display:inline-block;background:var(--cran);color:#fff;text-decoration:none;font-family:Cinzel,serif;font-size:16px;letter-spacing:.05em;padding:10px 24px;border-radius:24px}.btn:hover{background:var(--forest)}.price{font-family:Cinzel,serif;color:var(--forest);font-size:18px}
-.store{text-align:center;margin:10px 0 0}
-footer{text-align:center;padding:30px 20px 50px;font-size:17px}
-footer a{color:var(--cran)}
+@font-face{font-family:"Cormorant";src:url(assets/fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(assets/fonts/cormorant-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+:root{--cream:#fbf7f0;--paper:#fffdf9;--sand:#f3eadb;--burg:#7a2335;--burg-d:#5e1a29;--wine:#3a1720;--gold:#b8893b;--gold-l:#e9c98f;--ink:#2a2420;--muted:#5f534a;--line:#e6dccb;
+--serif:"Cormorant","Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--r:14px;--max:1120px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 var(--sans)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--burg)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0 0 .4em;color:var(--ink)}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:-.01em}
+h1 em,h2 em{color:var(--burg);font-style:italic}
+h2{font-size:clamp(2rem,4.5vw,2.9rem)}
+h3{font-size:1.6rem}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font:600 .74rem/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+/* header */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,247,240,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand img{height:44px;width:auto}
+.nav{display:flex;gap:22px;align-items:center;font-size:.95rem}
+.nav a{text-decoration:none;color:var(--ink)}.nav a:hover{color:var(--burg)}.nav a.btn-p,.nav a.btn-p:hover{color:#fff}
+.nav .hide-s{display:none}
+@media(min-width:760px){.nav .hide-s{display:inline}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font:600 .98rem/1 var(--sans);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn-p{background:var(--burg);color:#fff}.btn-p:hover{background:var(--burg-d)}
+.btn-o{border:1.5px solid var(--burg);color:var(--burg)}.btn-o:hover{background:var(--burg);color:#fff}
+.btn-s{min-height:40px;padding:9px 18px;font-size:.9rem}
+/* hero */
+.hero{padding:44px 0 56px;background:radial-gradient(ellipse at 80% 10%,#fff 0,rgba(255,255,255,0) 60%)}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+.lead{font-size:1.12rem;color:var(--muted);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.verse{font:italic 500 1.25rem/1.4 var(--serif);color:var(--muted);border-left:3px solid var(--gold);padding:2px 0 2px 16px;margin:0;max-width:30em}
+.verse cite{display:block;font:600 .72rem/1.8 var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.arch{position:relative;max-width:440px;margin:0 auto;padding:10px;background:var(--gold);border-radius:240px 240px 18px 18px;box-shadow:0 24px 50px -24px rgba(58,23,32,.45)}
+.arch img{border-radius:230px 230px 10px 10px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.arch figcaption{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.8rem;color:var(--muted)}
+@media(min-width:880px){.hero{padding:72px 0 88px}.hero .wrap{grid-template-columns:1.1fr .9fr;gap:56px}}
+/* trust strip */
+.trust{background:var(--wine);color:#f6ece0}
+.trust ul{list-style:none;margin:0 auto;padding:22px 20px;max-width:var(--max);display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;font-size:.9rem}
+.trust li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.trust svg{flex:none;width:20px;height:20px;margin-top:1px}
+@media(min-width:880px){.trust ul{grid-template-columns:repeat(4,1fr)}}
+/* sections */
+section{padding:72px 0}
+.sec-head{max-width:40em;margin-bottom:34px}
+.sec-head p{color:var(--muted)}
+.alt{background:var(--sand)}
+/* product */
+.feature{display:grid;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 12px 34px -20px rgba(58,23,32,.35)}
+.feature .media{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:var(--sand)}
+.feature .media picture:first-child{grid-column:1/-1}
+.feature .media img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+.feature .body{padding:26px 24px 28px;align-self:center}
+.tag{display:inline-block;font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--burg);background:#f6e6e3;border-radius:999px;padding:7px 11px;margin:0 6px 12px 0}
+.tag.g{color:#6d5220;background:#f5ead3}
+.specs{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:6px;font-size:.93rem;color:var(--muted)}
+.specs li::before{content:"✦";color:var(--gold);margin-right:8px}
+.buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.price{font:600 1.9rem/1 var(--serif)}.price small{font:500 .8rem var(--sans);color:var(--muted);margin-left:4px}
+.small{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+@media(min-width:880px){.feature{grid-template-columns:1.05fr 1fr}.feature .body{padding:40px 40px}}
+.soon{display:grid;gap:18px;margin-top:22px}
+.card-soon{display:flex;gap:18px;align-items:center;padding:22px;border:1.5px dashed #cdbb9c;border-radius:var(--r);background:rgba(255,253,249,.6)}
+.card-soon .ic{flex:none;width:64px;height:64px;border-radius:50%;background:var(--sand);display:grid;place-items:center}
+.card-soon .ic svg{width:34px;height:34px}
+.card-soon h3{font-size:1.35rem;margin:6px 0 4px}.card-soon p{margin:0;font-size:.93rem;color:var(--muted)}
+@media(min-width:760px){.soon{grid-template-columns:1fr 1fr}}
+.shopall{text-align:center;margin-top:34px}
+/* about */
+.two{display:grid;gap:30px}
+@media(min-width:880px){.two{grid-template-columns:1fr 1fr;gap:56px}}
+.values{list-style:none;padding:0;margin:0;display:grid;gap:14px;align-content:start}
+.values li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 54px;position:relative}
+.values li strong{display:block;font:600 1.2rem/1.2 var(--serif);margin-bottom:2px}
+.values li span{font-size:.93rem;color:var(--muted)}
+.values svg{position:absolute;left:16px;top:18px;width:24px;height:24px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.steps li{counter-increment:s;padding-left:44px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--burg);color:#fff;font:600 .85rem/30px var(--sans);text-align:center}
+/* license */
+.lic{display:grid;gap:18px}
+.lic .box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.lic h3{display:flex;align-items:center;gap:10px}
+.lic ul{margin:0;padding-left:1.15em}.lic li{margin:6px 0}
+.yes h3{color:#3e5a37}.no h3{color:var(--burg)}
+@media(min-width:760px){.lic{grid-template-columns:1fr 1fr}}
+.faq{margin-top:40px;max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;position:relative;font:600 1.3rem/1.3 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font:400 1.6rem var(--sans);color:var(--gold)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin:0 0 18px}
+/* contact */
+.contact{text-align:center}
+.contact .mail{display:inline-block;font:600 clamp(1.5rem,5vw,2.3rem)/1.2 var(--serif);color:var(--burg);word-break:break-all;margin:8px 0 22px;text-decoration-thickness:1px;text-underline-offset:6px}
+/* footer */
+footer{background:var(--wine);color:#e9dccd;padding:48px 0 36px;font-size:.92rem}
+footer .wrap{display:grid;gap:24px}
+footer img{height:46px;width:auto}
+footer a{color:var(--gold-l)}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer .fine{border-top:1px solid rgba(233,201,143,.25);padding-top:18px;color:#c9b8a6;font-size:.82rem}
+@media(min-width:880px){footer .wrap{grid-template-columns:1fr auto;align-items:center}footer .fine{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>CozyFaithStudio</h1>
-  <div class="tag">CHRISTIAN &amp; FAMILY-FRIENDLY DIGITAL DESIGNS</div>
-  <p class="intro">Seasonal printables, watercolor clipart and craft cut files with a cozy, faith-filled feel – made for crafters, families, teachers and small shops.</p>
-  <p class="store"><a class="btn" href="https://payhip.com/CozyFaithStudio" target="_blank" rel="noopener">Visit the CozyFaithStudio shop</a></p>
-  <span class="note">AI-assisted original designs – created with AI tools, then curated, cleaned and finished by hand, and always labeled as AI-generated.</span>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Reusable icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1l1.6 8.4L22 12l-8.4 1.6L12 23l-1.6-9.4L2 12l8.4-2.6z" fill="currentColor"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M10.5 2h3v6h6v3h-6v11h-3V11h-6V8h6z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M11 3h2v11.2l4.6-4.6 1.4 1.4-7 7-7-7 1.4-1.4 4.6 4.6zM4 19h16v2H4z" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 3h7a3 3 0 0 1 1 .2A3 3 0 0 1 13 3h7v16h-7a2 2 0 0 0-1 .3 2 2 0 0 0-1-.3H4zm2 2v12h5l.3.1V6a1 1 0 0 0-1-1zm12 0h-4.3a1 1 0 0 0-1 1v11.1L13 17h5z" fill="currentColor"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 2 6 9l3 10h6l3-10zm0 3.2 3.9 4.6L13.6 17H13v-6.2a1.6 1.6 0 1 0-2 0V17h-.6L8.1 9.8zM8 20h8v2H8z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CozyFaithStudio home"><img src="assets/logo.svg" alt="CozyFaithStudio" width="298" height="92"></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-s" href="#shop">Designs</a>
+      <a class="hide-s" href="#about">About</a>
+      <a class="hide-s" href="#license">License &amp; FAQ</a>
+      <a class="hide-s" href="#contact">Contact</a>
+      <a class="btn btn-p btn-s" href="https://payhip.com/CozyFaithStudio" rel="noopener">Shop</a>
+    </nav>
+  </div>
 </header>
-<main>
-  <section>
-    <h2>Cozy Faith Christmas</h2>
-    <div class="meta">20 WATERCOLOR CLIPART PNG · TRANSPARENT · 300 DPI</div>
-    <p>Twenty watercolor designs pairing public-domain carol lines and Bible verses (“O Holy Night”, “Emmanuel, God With Us”, “Joy to the World”) with candles, wreaths, poinsettias and nativity scenes. Ready for sublimation, cards, tote bags and stickers.</p>
-    <div class="gallery">
-      <img src="img/faith-cover.jpg" alt="Cozy Faith Christmas clipart cover" loading="lazy">
-      <img src="img/faith-all.jpg" alt="All 20 Cozy Faith Christmas designs" loading="lazy">
-      <img src="img/faith-tote.jpg" alt="Born Is the King design on a tote bag mockup" loading="lazy">
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">A Christian design studio, all year round</p>
+        <h1>Faith-filled designs <em>for every season</em></h1>
+        <p class="lead">Original watercolor clipart, printables and craft cut files inspired by Scripture, hymns and prayer. Made for crafters, churches, families, teachers and small shops.</p>
+        <div class="cta">
+          <a class="btn btn-p" href="#shop">Browse designs</a>
+          <a class="btn btn-o" href="https://payhip.com/CozyFaithStudio" rel="noopener">Visit the Payhip shop</a>
+        </div>
+        <blockquote class="verse">“Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.”<cite>Matthew 5:16 · KJV</cite></blockquote>
+      </div>
+      <figure class="arch">
+        <picture>
+          <source type="image/webp" srcset="assets/img/hero-angel-480.webp 480w, assets/img/hero-angel-960.webp 960w" sizes="(min-width:880px) 420px, 90vw">
+          <img src="assets/img/hero-angel-960.jpg" srcset="assets/img/hero-angel-480.jpg 480w, assets/img/hero-angel-960.jpg 960w" sizes="(min-width:880px) 420px, 90vw" alt="Watercolor herald angel design with the hymn line “Hark the Herald Angels Sing” on a transparent background" width="960" height="960" fetchpriority="high">
+        </picture>
+        <figcaption>Watermarked preview · Cozy Faith Christmas</figcaption>
+      </figure>
     </div>
-    <div class="buy"><a class="btn" href="https://payhip.com/b/A2MvY" target="_blank" rel="noopener">Buy on Payhip</a><span class="price">US$3.49</span></div>
+  </div>
+
+  <div class="trust" aria-label="What to expect">
+    <ul>
+      <li><svg aria-hidden="true"><use href="#i-down"/></svg><span>Instant digital download through Payhip</span></li>
+      <li><svg aria-hidden="true"><use href="#i-book"/></svg><span>Scripture from the KJV and public-domain hymns</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Personal + small commercial license included</span></li>
+      <li><svg aria-hidden="true"><use href="#i-star"/></svg><span>AI-assisted, hand-finished and always labeled</span></li>
+    </ul>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Designs</p>
+        <h2>Ready to <em>download</em></h2>
+        <p>Every file comes with a clear license. The images on this page are watermarked previews; the files you download are clean and full resolution.</p>
+      </div>
+
+      <article class="feature" aria-labelledby="p-faith">
+        <div class="media">
+          <picture>
+            <source type="image/webp" srcset="assets/img/faith-cover-480.webp 480w, assets/img/faith-cover-960.webp 960w" sizes="(min-width:880px) 560px, 95vw">
+            <img src="assets/img/faith-cover-960.jpg" srcset="assets/img/faith-cover-480.jpg 480w, assets/img/faith-cover-960.jpg 960w" sizes="(min-width:880px) 560px, 95vw" alt="Cozy Faith Christmas cover showing nativity, dove, crown and shepherd-field watercolor designs" width="960" height="960" loading="lazy">
+          </picture>
+          <picture>
+            <source type="image/webp" srcset="assets/img/faith-tote-480.webp" >
+            <img src="assets/img/faith-tote-480.jpg" alt="“Born Is the King” design printed on a tote bag mockup" width="480" height="480" loading="lazy">
+          </picture>
+          <picture>
+            <source type="image/webp" srcset="assets/img/faith-detail-480.webp">
+            <img src="assets/img/faith-detail-480.jpg" alt="Herald angel design on a transparent background" width="480" height="480" loading="lazy">
+          </picture>
+        </div>
+        <div class="body">
+          <span class="tag">Christmas collection</span><span class="tag g">Watercolor clipart</span>
+          <h3 id="p-faith">Cozy Faith Christmas</h3>
+          <p>Twenty watercolor designs that pair public-domain carol lines and KJV verse references with the nativity, the Star of Bethlehem, the Lamb of God, herald angels, the dove of peace and the cross. Ready for sublimation, cards, tote bags, stickers and church handouts.</p>
+          <ul class="specs">
+            <li>20 PNG files with transparent background</li>
+            <li>About 3000 × 4000 px at 300 DPI</li>
+            <li>Personal + small commercial use (up to 500 physical items per design)</li>
+            <li>AI-assisted artwork, finished and typeset by hand</li>
+          </ul>
+          <div class="buy">
+            <span class="price">$3.49<small>USD</small></span>
+            <a class="btn btn-p" href="https://payhip.com/b/A2MvY" rel="noopener">Buy on Payhip</a>
+          </div>
+          <p class="small">Secure checkout and instant download are handled by Payhip.</p>
+        </div>
+      </article>
+
+      <!-- SLOT: coming-soon products. Replace each card with a full .feature article (previews + Payhip link) once the Christian-only edition and its new previews are ready. -->
+      <div class="soon">
+        <div class="card-soon" id="soon-coloring">
+          <div class="ic"><svg aria-hidden="true" style="color:var(--burg)"><use href="#i-cross"/></svg></div>
+          <div><span class="tag g">Coming soon</span><h3>Christian Coloring Pages for Kids</h3><p>A printable Christian edition for home and Sunday school. New previews are on the way.</p></div>
+        </div>
+        <div class="card-soon" id="soon-svg">
+          <div class="ic"><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-star"/></svg></div>
+          <div><span class="tag g">Coming soon</span><h3>Faith Papercut SVG Cut Files</h3><p>Christian cut files for Cricut, Silhouette and laser machines. New previews are on the way.</p></div>
+        </div>
+      </div>
+
+      <p class="shopall"><a class="btn btn-o" href="https://payhip.com/CozyFaithStudio" rel="noopener">See everything in the Payhip shop</a></p>
+    </div>
   </section>
-  <section>
-    <h2>Christmas Coloring Pages for Kids</h2>
-    <div class="meta">30 PRINTABLE PAGES · US LETTER · PDF + PNG</div>
-    <p>Thirty bold, easy-to-color pages: snowmen, gingerbread houses, ornaments, a nativity stable, woodland animals and more. Clean black line art at 300 dpi, perfect for home, classroom and Sunday school.</p>
-    <div class="gallery">
-      <img src="img/coloring-cover.jpg" alt="Christmas coloring pages cover" loading="lazy">
-      <img src="img/coloring-all.jpg" alt="All 30 coloring pages" loading="lazy">
-      <img src="img/coloring-mockup.jpg" alt="Printed penguin coloring page with crayons" loading="lazy">
+
+  <section id="about" class="alt">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">About the studio</p>
+        <h2>Gentle art that <em>points to Christ</em></h2>
+        <p>CozyFaithStudio is a small, independent Christian design studio. We make warm, peaceful artwork built around Scripture, hymns and prayer for every season of the year, so your cards, crafts, classrooms and church projects can share the Good News with beauty and care.</p>
+        <p><strong>How our designs are made.</strong> We are open about our process: our artwork is created with the help of AI image tools, and every listing is labeled AI-assisted. A person reviews, curates and finishes every piece before it is released.</p>
+        <ol class="steps">
+          <li>Each design starts from an original idea and is generated with AI tools.</li>
+          <li>We review every image, discard anything off-message and clean up edges and details.</li>
+          <li>Lettering, verses and layout are set by hand, and files are prepared for print or cutting.</li>
+          <li>The finished files are packaged with a plain-language license.</li>
+        </ol>
+      </div>
+      <ul class="values">
+        <li><svg aria-hidden="true" style="color:var(--burg)"><use href="#i-cross"/></svg><strong>Christian through and through</strong><span>Nativity, the cross, doves, angels, verses and hymns. No secular mascots mixed in.</span></li>
+        <li><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-book"/></svg><strong>Scripture you can trust</strong><span>Verses are quoted from the King James Version; hymn lines are traditional and in the public domain.</span></li>
+        <li><svg aria-hidden="true" style="color:#3e5a37"><use href="#i-pen"/></svg><strong>Original work only</strong><span>No characters, brands, trademarks or copied art.</span></li>
+        <li><svg aria-hidden="true" style="color:var(--burg)"><use href="#i-star"/></svg><strong>Honest labeling</strong><span>AI-assisted designs are always disclosed, on this site and in our shop listings.</span></li>
+      </ul>
     </div>
-    <div class="buy"><a class="btn" href="https://payhip.com/b/4oIN0" target="_blank" rel="noopener">Buy on Payhip</a><span class="price">US$3.49</span></div>
   </section>
-  <section>
-    <h2>Christmas Ornament SVG Bundle</h2>
-    <div class="meta">12 CUT FILES · SVG · DXF · PNG · SINGLE LAYER</div>
-    <p>Twelve papercut ornaments – nativity and peace dove baubles, angel, holly bell, snowy cabin, stocking, mitten and more. Each one is a single connected piece, prepared for clean cutting on Cricut, Silhouette and laser machines.</p>
-    <div class="gallery">
-      <img src="img/ornaments-cover.jpg" alt="Christmas ornament SVG bundle cover" loading="lazy">
-      <img src="img/ornaments-all.jpg" alt="All 12 ornament cut files" loading="lazy">
-      <img src="img/ornaments-detail.jpg" alt="Nativity ornament detail" loading="lazy">
+
+  <section id="license">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">License</p>
+        <h2>Personal + <em>small commercial</em> use</h2>
+        <p>One simple license covers every design. The full text is included in each download.</p>
+      </div>
+      <div class="lic">
+        <div class="box yes">
+          <h3><svg width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg>You may</h3>
+          <ul>
+            <li>Use the designs for personal projects: cards, décor, crafts, gifts and scrapbooking.</li>
+            <li>Sell up to <strong>500 finished physical items per design</strong> (shirts, mugs, tumblers, totes, signs, stickers, cards, cut-paper or wood pieces).</li>
+            <li>Use them in church and school bulletins, handouts and social media posts.</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3><svg width="24" height="24" aria-hidden="true"><use href="#i-x"/></svg>You may not</h3>
+          <ul>
+            <li>Resell, share, give away or redistribute the digital files, as they are or modified.</li>
+            <li>Upload the files to print-on-demand marketplaces or sell them as digital downloads.</li>
+            <li>Claim the artwork as your own or use it in a logo or trademark.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq" id="faq">
+        <h2 style="font-size:2rem">Questions</h2>
+        <details><summary>How do I get my files?</summary><p>Checkout happens on Payhip. Right after payment you receive a download link on the page and by email.</p></details>
+        <details><summary>Are the designs made with AI?</summary><p>Yes. Our artwork is AI-assisted: it is generated with AI image tools, then reviewed, cleaned up, lettered and finished by hand. We label this on every listing.</p></details>
+        <details><summary>Can I sell things I make with the designs?</summary><p>Yes, up to 500 finished physical items per design. Reselling or sharing the digital files themselves is not allowed.</p></details>
+        <details><summary>Which Bible translation do you use?</summary><p>Verses are quoted from the King James Version (KJV), and hymn lines come from traditional public-domain carols and hymns.</p></details>
+        <details><summary>Will the watermark be on my download?</summary><p>No. The “PREVIEW” watermark appears only on the images shown on this site and in shop listings.</p></details>
+        <details><summary>I need more than 500 items or have a question</summary><p>Email us at <a href="mailto:head.dev.gg@gmail.com">head.dev.gg@gmail.com</a> and tell us what you have in mind.</p></details>
+      </div>
     </div>
-    <div class="buy"><a class="btn" href="https://payhip.com/b/YhR7n" target="_blank" rel="noopener">Buy on Payhip</a><span class="price">US$2.99</span></div>
+  </section>
+
+  <section id="contact" class="alt contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>We’d love to <em>hear from you</em></h2>
+      <p>Questions about a file, the license or a download? Write to us anytime.</p>
+      <a class="mail" href="mailto:head.dev.gg@gmail.com">head.dev.gg@gmail.com</a>
+      <p><a class="btn btn-p" href="mailto:head.dev.gg@gmail.com?subject=CozyFaithStudio%20question">Send an email</a></p>
+    </div>
   </section>
 </main>
+
 <footer>
-  Shop: <a href="https://payhip.com/CozyFaithStudio">payhip.com/CozyFaithStudio</a><br>
-  Contact: <a href="mailto:head.dev.gg@gmail.com">head.dev.gg@gmail.com</a><br>
-  <small>All images shown are watermarked previews. © 2026 CozyFaithStudio.</small>
+  <div class="wrap">
+    <img src="assets/logo-light.svg" alt="CozyFaithStudio" width="298" height="92" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="#shop">Designs</a><a href="#about">About</a><a href="#license">License &amp; FAQ</a><a href="https://payhip.com/CozyFaithStudio" rel="noopener">Payhip shop</a><a href="mailto:head.dev.gg@gmail.com">head.dev.gg@gmail.com</a>
+    </nav>
+    <p class="fine">© 2026 CozyFaithStudio. Original AI-assisted designs, finished by hand. Images on this site are watermarked previews. Scripture quotations are from the King James Version (public domain).</p>
+  </div>
 </footer>
 </body>
 </html>
