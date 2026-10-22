@@ -24,7 +24,7 @@
   const setMenu = open => {
     nav.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open);
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.setAttribute('aria-label', open ? (burger.dataset.close || 'Close menu') : (burger.dataset.open || 'Open menu'));
     d.body.classList.toggle('lock', open);
     if (open) links.querySelector('a').focus();
   };
@@ -136,7 +136,7 @@
   if (copy && navigator.clipboard) {
     copy.hidden = false;
     copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(copy.dataset.copy); toast.textContent = 'Email address copied'; }
+      try { await navigator.clipboard.writeText(copy.dataset.copy); toast.textContent = copy.dataset.done || 'Email address copied'; }
       catch { toast.textContent = copy.dataset.copy; }
       toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200);
     });

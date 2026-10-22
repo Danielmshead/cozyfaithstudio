@@ -1,0 +1,294 @@
+{%- macro pcard(p, wide=False, d=0) -%}
+<article class="pcard rv{% if wide %} wide{% endif %}" style="--d:{{ d }}s" id="p-{{ p.id }}" aria-labelledby="t-{{ p.id }}">
+  <div class="pmedia">
+    <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.g }}" data-i="0" aria-label="{{ tr('View %d previews: '|format(p.imgs|length),'Ver %d prévias: '|format(p.imgs|length)) }}{{ p.plain }}">
+      <picture>
+        <source type="image/webp" srcset="{{ R }}assets/img/{{ p.imgs[0][0] }}-480.webp 480w, {{ R }}assets/img/{{ p.imgs[0][0] }}-960.webp 960w" sizes="{% if wide %}(min-width:900px) 46vw, 92vw{% else %}(min-width:1100px) 600px, (min-width:700px) 46vw, 92vw{% endif %}">
+        <img src="{{ R }}assets/img/{{ p.imgs[0][0] }}-960.jpg" alt="{{ p.imgs[0][1] }}" width="960" height="960" loading="lazy" decoding="async">
+      </picture>
+      <span class="zoom"><svg aria-hidden="true"><use href="#i-zoom"/></svg>{{ tr('View %d previews'|format(p.imgs|length),'Ver %d prévias'|format(p.imgs|length)) }}</span>
+    </a>
+    <div class="pthumbs">{% for n,a in p.imgs %}<a class="pth" href="{{ R }}assets/img/{{ n }}-1440.webp" data-g="{{ p.g }}" data-i="{{ loop.index0 }}" data-alt="{{ a }}"><img src="{{ R }}assets/img/{{ n }}-240.webp" alt="{{ a }}" width="240" height="240" loading="lazy" decoding="async"></a>{% endfor %}</div>
+  </div>
+  <div class="pbody">
+    <span class="ptag">{{ p.tag }}</span>
+    <h3 id="t-{{ p.id }}">{{ p.title }}</h3>
+    <p>{{ p.desc }}</p>
+    <ul class="specs">{% for s in p.specs %}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
+    <p class="lic-note">{{ p.lic }}</p>
+    <div class="pfoot">
+      <span class="soon">{{ tr("Coming soon","Em breve") }}</span>
+      <a class="btn btn-sm" href="{{ p.mail }}"><svg aria-hidden="true"><use href="#i-bell"/></svg>{{ tr("Notify me","Quero ser avisado") }}</a>
+    </div>
+  </div>
+</article>
+{%- endmacro -%}
+<!doctype html>
+<html lang="{{ 'pt-BR' if pt else 'en' }}" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{% if not pt %}<script>/* old CozyFaith anchors (#shop, #p-faith…) now live on /cozyfaith/ */(function(h){if(/^#(shop|about|license|faq|p-faith|p-coloring|p-ornaments)$/.test(h))location.replace('cozyfaith/'+h)})(location.hash)</script>
+{% endif %}<script>try{var t=localStorage.getItem('takemi-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<title>{{ tr("Takemi Studio · Original digital art, printables and creator packs","Takemi Studio · Arte digital original, imprimíveis e packs para criadores") }}</title>
+<meta name="description" content="{{ tr('Takemi Studio is an independent digital design studio. Lines include CozyFaith Studio (Christian designs), kids’ nursery wall art, pixel kaiju art and streamer emote packs, and a kids’ small-group Bible curriculum.','Takemi Studio é um estúdio independente de design digital. Nossas linhas: CozyFaith Studio (artes cristãs), quadros infantis, pixel art de kaiju e emotes para streamers, e um currículo bíblico para células kids.') }}">
+<link rel="canonical" href="{{ BASE }}{{ PATH }}">
+<link rel="alternate" hreflang="en" href="{{ BASE }}">
+<link rel="alternate" hreflang="pt-BR" href="{{ BASE }}pt/">
+<link rel="alternate" hreflang="x-default" href="{{ BASE }}">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{ R }}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ R }}favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="{{ R }}apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Takemi Studio">
+<meta property="og:locale" content="{{ 'pt_BR' if pt else 'en_US' }}">
+<meta property="og:locale:alternate" content="{{ 'en_US' if pt else 'pt_BR' }}">
+<meta property="og:title" content="{{ tr('Takemi Studio · Original designs, made with care','Takemi Studio · Arte original, feita com carinho') }}">
+<meta property="og:description" content="{{ tr('Christian designs, kids’ wall art, pixel kaiju and streamer packs, and a kids’ small-group curriculum. Original work; AI-assisted art is always labeled.','Artes cristãs, quadros infantis, pixel art e emotes para streamers, e um currículo para células kids. Trabalho original; arte feita com auxílio de IA é sempre identificada.') }}">
+<meta property="og:url" content="{{ BASE }}{{ PATH }}">
+<meta property="og:image" content="{{ BASE }}assets/{{ 'og-takemi-pt.jpg' if pt else 'og-takemi.jpg' }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Takemi Studio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="{{ R }}assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ R }}assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ R }}assets/css/takemi.css">
+<script src="{{ R }}assets/js/takemi.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Takemi Studio","url":"{{ BASE }}","logo":"{{ BASE }}apple-touch-icon.png","email":"{{ MAIL }}","brand":[{"@type":"Brand","name":"CozyFaith Studio","url":"{{ BASE }}cozyfaith/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{{ tr("Skip to content","Pular para o conteúdo") }}</a>
+<div class="progress" aria-hidden="true"></div>
+{% include "partials/icons.svg" %}
+
+<header class="nav">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="{{ tr('Takemi Studio, back to top','Takemi Studio, voltar ao topo') }}">{% include "partials/takemi_logo.svg" %}</a>
+    <nav aria-label="{{ tr('Main','Principal') }}">
+      <ul class="links" id="menu">
+        <li><a href="#lines">{{ tr("Lines","Linhas") }}</a></li>
+        <li><a href="cozyfaith/">CozyFaith</a></li>
+        <li><a href="#kids">{{ tr("Kids","Infantil") }}</a></li>
+        <li><a href="#pixel">{{ tr("Pixel &amp; Streamer","Pixel e Streamer") }}</a></li>
+        <li><a href="#cellgroup">{{ tr("Cell group","Célula kids") }}</a></li>
+        <li><a href="#studio">{{ tr("Studio","Estúdio") }}</a></li>
+        <li><a href="#contact">{{ tr("Contact","Contato") }}</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="{{ tr('Language','Idioma') }}">
+        <a href="{{ ALT if pt else './' }}" hreflang="en" lang="en" {% if not pt %}aria-current="true"{% endif %} aria-label="English">EN</a>
+        <a href="{{ './' if pt else ALT }}" hreflang="pt-BR" lang="pt-BR" {% if pt %}aria-current="true"{% endif %} aria-label="Português">PT</a>
+      </div>
+      <button class="icon-btn theme" type="button" aria-label="{{ tr('Dark theme','Tema escuro') }}" aria-pressed="false"><svg class="sun" aria-hidden="true"><use href="#i-moon"/></svg><svg class="moon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ tr('Open menu','Abrir menu') }}" data-open="{{ tr('Open menu','Abrir menu') }}" data-close="{{ tr('Close menu','Fechar menu') }}"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker"><b></b>{{ tr("Independent digital design studio","Estúdio independente de design digital") }}</p>
+        {%- set words = tr("Original designs, <span class='hl'>made with care.</span>","Arte original, <span class='hl'>feita com carinho.</span>") %}
+        <h1 id="hero-title">{% if pt %}<span class="w" style="--i:0">Arte</span> <span class="w" style="--i:1">original,</span> <span class="w hl" style="--i:2">feita</span> <span class="w hl" style="--i:3">com</span> <span class="w hl" style="--i:4">carinho.</span>{% else %}<span class="w" style="--i:0">Original</span> <span class="w" style="--i:1">designs,</span> <span class="w hl" style="--i:2">made</span> <span class="w hl" style="--i:3">with</span> <span class="w hl" style="--i:4">care.</span>{% endif %}</h1>
+        <p class="lead">{{ tr("Takemi Studio makes digital art for real life: Christian designs, kids’ wall art, pixel kaiju and streamer packs, and Bible lessons for kids’ small groups. Every line is original, and AI-assisted work is always labeled.","O Takemi Studio cria arte digital para a vida real: artes cristãs, quadros infantis, pixel art e emotes para streamers, e lições bíblicas para células kids. Tudo é original, e o que é feito com auxílio de IA é sempre identificado.") }}</p>
+        <div class="ctas">
+          <a class="btn btn-acc" href="#lines">{{ tr("Explore the lines","Conhecer as linhas") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="cozyfaith/">{{ tr("Visit CozyFaith Studio","Visitar o CozyFaith Studio") }}</a>
+        </div>
+        <ul class="facts">
+          <li><svg aria-hidden="true"><use href="#i-pen"/></svg>{{ tr("Original art only","Só arte original") }}</li>
+          <li><svg aria-hidden="true"><use href="#i-star"/></svg>{{ tr("AI-assisted, labeled","Com IA, sempre identificado") }}</li>
+          <li><svg aria-hidden="true"><use href="#i-down"/></svg>{{ tr("Digital, print-ready files","Arquivos digitais prontos") }}</li>
+          <li><svg aria-hidden="true"><use href="#i-book"/></svg>English + Português</li>
+        </ul>
+      </div>
+      <div class="stack" aria-label="{{ tr('Studio lines','Linhas do estúdio') }}">
+        <a class="tile" href="cozyfaith/"><img src="{{ R }}assets/img/faith-1-480.webp" alt="{{ tr('CozyFaith Studio Christian designs','Artes cristãs do CozyFaith Studio') }}" width="480" height="480"><span>CozyFaith</span></a>
+        <a class="tile" href="#kids"><img src="{{ R }}assets/img/astro{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Little Astronaut nursery prints','Quadros infantis Pequeno Astronauta') }}" width="480" height="480"><span>{{ tr("Kids &amp; Nursery","Infantil") }}</span></a>
+        <a class="tile" href="#pixel"><img src="{{ R }}assets/img/tk{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Tiny Kaiju pixel emote pack','Pack de emotes Tiny Kaiju em pixel art') }}" width="480" height="480"><span>{{ tr("Pixel &amp; Streamer","Pixel e Streamer") }}</span></a>
+        <a class="tile" href="#cellgroup"><img src="{{ R }}assets/img/rt{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Rooted kids’ small-group curriculum','Currículo Raízes da Fé para células kids') }}" width="480" height="480"><span>{{ tr("Cell group","Célula kids") }}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      {%- for _ in range(2) %}
+      <ul><li>CozyFaith Studio</li><li>{{ tr("Kids &amp; Nursery","Quadros infantis") }}</li><li>{{ tr("Pixel Kaiju","Pixel Kaiju") }}</li><li>{{ tr("Streamer emotes","Emotes para streamers") }}</li><li>{{ tr("Kids’ cell group","Célula kids") }}</li><li class="soon">{{ tr("Sports · soon","Esportes · em breve") }}</li><li class="soon">{{ tr("Floral · soon","Floral · em breve") }}</li></ul>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <section id="lines" aria-labelledby="lines-title">
+    <div class="wrap">
+      <div class="head split rv">
+        <div><p class="kicker"><b></b>{{ tr("The lines","As linhas") }}</p><h2 id="lines-title">{{ tr("One studio, <span class='hl'>six lines</span>","Um estúdio, <span class='hl'>seis linhas</span>") }}</h2></div>
+        <p>{{ tr("Each line has its own look and its own audience. CozyFaith Studio is open now; the others are being finished and will open soon.","Cada linha tem a sua identidade e o seu público. O CozyFaith Studio já está aberto; as outras estão em fase final e abrem em breve.") }}</p>
+      </div>
+      <div class="lines">
+        <a class="lcard cf rv" href="cozyfaith/">
+          <div class="lmedia"><img src="{{ R }}assets/img/faith-1-960.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
+          <div class="lbody">
+            <span class="status live">{{ tr("Shop open","Loja aberta") }}</span>
+            <h3>CozyFaith Studio</h3>
+            <p>{{ tr("Christian watercolor clipart, coloring pages and cut files inspired by Scripture, hymns and prayer. KJV verses, public-domain hymns, all year round.","Clipart cristão em aquarela, desenhos para colorir e arquivos de corte inspirados nas Escrituras, nos hinos e na oração. Versículos da KJV e hinos de domínio público, o ano todo.") }}</p>
+            <span class="go">{{ tr("Visit CozyFaith Studio","Visitar o CozyFaith Studio") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </div>
+        </a>
+        <a class="lcard kids rv" style="--d:.06s" href="#kids">
+          <div class="lmedia"><img src="{{ R }}assets/img/astro{{ '-pt' if pt }}-2-960.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+          <div class="lbody">
+            <span class="status">{{ tr("Coming soon","Em breve") }}</span>
+            <h3>{{ tr("Kids &amp; Nursery wall art","Quadros infantis") }}</h3>
+            <p>{{ tr("Editable print sets for babies’ and kids’ rooms.","Kits de quadros editáveis para quartos de bebês e crianças.") }}</p>
+            <span class="go">{{ tr("See the prints","Ver os quadros") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </div>
+        </a>
+        <a class="lcard px rv" href="#pixel">
+          <div class="lmedia"><img src="{{ R }}assets/img/tk{{ '-pt' if pt }}-1-960.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
+          <div class="lbody">
+            <span class="status">{{ tr("Coming soon","Em breve") }}</span>
+            <h3>{{ tr("Gamer &amp; Kaiju pixel art","Pixel art gamer e kaiju") }}</h3>
+            <p>{{ tr("Pixel kaiju art plus emote and badge packs for streamers.","Pixel art de kaiju e packs de emotes e selos para streamers.") }}</p>
+            <span class="go">{{ tr("See the pack","Ver o pack") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </div>
+        </a>
+        <a class="lcard cg rv" style="--d:.06s" href="#cellgroup">
+          <div class="lmedia"><img class="top" src="{{ R }}assets/img/rt{{ '-pt' if pt }}-1-960.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
+          <div class="lbody">
+            <span class="status">{{ tr("Pilot · coming soon","Piloto · em breve") }}</span>
+            <h3>{{ tr("Kids’ cell-group curriculum","Currículo para célula kids") }}</h3>
+            <p>{{ tr("Bible lessons for kids’ small groups, with a family devotional.","Lições bíblicas para células infantis, com devocional em família.") }}</p>
+            <span class="go">{{ tr("See the pilot","Ver o piloto") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </div>
+        </a>
+        <a class="lcard sp rv" style="--d:.12s" href="{{ soon.sports }}">
+          <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-ball"/></svg></div></div>
+          <div class="lbody">
+            <span class="status">{{ tr("Coming soon","Em breve") }}</span>
+            <h3>{{ tr("Sports","Esportes") }}</h3>
+            <p>{{ tr("Original sports-themed designs. In the works.","Artes originais com tema esportivo. Em produção.") }}</p>
+            <span class="go mail-go">{{ tr("Notify me by email","Quero ser avisado por e-mail") }} <svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+          </div>
+        </a>
+        <a class="lcard fl half rv" href="{{ soon.floral }}">
+          <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-flower"/></svg></div></div>
+          <div class="lbody">
+            <span class="status">{{ tr("Coming soon","Em breve") }}</span>
+            <h3>{{ tr("Floral · for moms","Floral · para mães") }}</h3>
+            <p>{{ tr("Soft floral designs made with moms in mind. In the works.","Artes florais delicadas, pensadas para as mães. Em produção.") }}</p>
+            <span class="go mail-go">{{ tr("Notify me by email","Quero ser avisado por e-mail") }} <svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+          </div>
+        </a>
+        <a class="lcard half notify rv" style="--d:.06s" href="{{ notify_general }}">
+          <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-bell"/></svg></div></div>
+          <div class="lbody">
+            <span class="status">{{ tr("Stay in the loop","Fique por dentro") }}</span>
+            <h3>{{ tr("Hear when a line opens","Saiba quando uma linha abrir") }}</h3>
+            <p>{{ tr("Send us a quick email and we’ll write back when new lines open.","Mande um e-mail rápido e avisamos quando novas linhas abrirem.") }}</p>
+            <span class="go mail-go">{{ MAIL }} <svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kids" class="alt sec-kids" aria-labelledby="kids-title">
+    <div class="wrap">
+      <div class="head split rv">
+        <div><p class="kicker"><b style="background:var(--sky)"></b>{{ tr("Kids &amp; Nursery","Infantil") }}</p><h2 id="kids-title">{{ tr("Wall art for <span class='hl'>little rooms</span>","Quadros para <span class='hl'>quartos pequenos</span>") }}</h2></div>
+        <p>{{ tr("Editable print sets: type your child’s name and a short message, then print at home or at a print shop.","Kits de quadros editáveis: digite o nome da criança e uma mensagem curta e imprima em casa ou numa gráfica.") }}</p>
+      </div>
+      <div class="pgrid">
+        {%- for p in kids %}
+        {{ pcard(p, d=loop.index0*0.08) }}
+        {%- endfor %}
+      </div>
+      <p class="sec-note">{{ tr("Names shown on the previews are samples. Not for sale yet: tap “Notify me” and we’ll email you when they open.","Os nomes nas prévias são apenas exemplos. Ainda não estão à venda: toque em “Quero ser avisado” e mandamos um e-mail quando abrirem.") }}</p>
+    </div>
+  </section>
+
+  <section id="pixel" class="sec-px" aria-labelledby="pixel-title">
+    <div class="wrap">
+      <div class="head split rv">
+        <div><p class="kicker"><b style="background:var(--iris)"></b>{{ tr("Gamer · Kaiju · Streamer","Gamer · Kaiju · Streamer") }}</p><h2 id="pixel-title">{{ tr("Pixel art with <span class='hl'>personality</span>","Pixel art com <span class='hl'>personalidade</span>") }}</h2></div>
+        <p>{{ tr("Original pixel characters for gamers and streamers: emotes and loyalty badges that are ready to upload.","Personagens originais em pixel art para gamers e streamers: emotes e selos prontos para subir no seu canal.") }}</p>
+      </div>
+      {{ pcard(emote, wide=True) }}
+      <a class="xlink rv" href="#p-pk"><img src="{{ R }}assets/img/pk{{ '-pt' if pt }}-1-240.webp" alt="" width="56" height="56" loading="lazy"><div><strong>{{ tr("Tiny Kaiju for kids’ rooms","Tiny Kaiju para o quarto das crianças") }}</strong><span>{{ tr("The same pixel kaiju, as an editable print set.","O mesmo kaiju em pixel art, num kit de quadros editáveis.") }}</span></div><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section id="cellgroup" class="alt sec-cg" aria-labelledby="cg-title">
+    <div class="wrap">
+      <div class="head split rv">
+        <div><p class="kicker"><b style="background:var(--sun)"></b>{{ tr("Kids’ cell group","Célula kids") }}</p><h2 id="cg-title">{{ tr("Bible lessons for <span class='hl'>kids’ small groups</span>","Lições bíblicas para <span class='hl'>células kids</span>") }}</h2></div>
+        <p>{{ tr("A simple weekly rhythm for church small groups: the family reads together at home, and the group meets for a ready-to-teach lesson.","Um ritmo semanal simples para as células da igreja: a família lê junto em casa, e a célula se reúne para uma lição pronta para aplicar.") }}</p>
+      </div>
+      <div class="cg-band">{{ pcard(rooted, wide=True) }}</div>
+      <p class="sec-note">{{ tr("Pilot edition: weeks 1–4. The name of this line may still change.","Edição piloto: semanas 1 a 4. O nome desta linha ainda pode mudar.") }}</p>
+    </div>
+  </section>
+
+  <section id="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="kicker"><b></b>{{ tr("The studio","O estúdio") }}</p>
+        <h2 id="studio-title">{{ tr("How we <span class='hl'>work</span>","Como a gente <span class='hl'>trabalha</span>") }}</h2>
+      </div>
+      <div class="values">
+        <div class="vcard rv"><div class="ic"><svg aria-hidden="true"><use href="#i-pen"/></svg></div><h3>{{ tr("Original only","Só arte original") }}</h3><p>{{ tr("Our own characters and designs. No brands, trademarks, licensed characters or copied art.","Personagens e artes próprios. Nada de marcas, personagens licenciados ou arte copiada.") }}</p></div>
+        <div class="vcard rv" style="--d:.06s;--c:var(--iris)"><div class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></div><h3>{{ tr("Honest about AI","Transparência com IA") }}</h3><p>{{ tr("Much of our artwork is made with AI image tools, then reviewed and finished by hand. We always say so.","Boa parte das artes é feita com ferramentas de imagem com IA e depois revisada e finalizada à mão. Sempre deixamos isso claro.") }}</p></div>
+        <div class="vcard rv" style="--d:.12s;--c:var(--jade)"><div class="ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3>{{ tr("Clear licenses","Licenças claras") }}</h3><p>{{ tr("Every product comes with a plain-language license, so you know exactly how you can use it.","Cada produto vem com uma licença em linguagem simples, para você saber exatamente como pode usar.") }}</p></div>
+        <div class="vcard rv" style="--d:.18s;--c:var(--sky)"><div class="ic"><svg aria-hidden="true"><use href="#i-book"/></svg></div><h3>{{ tr("English + Português","Inglês + português") }}</h3><p>{{ tr("Most lines ship in English with a Brazilian Portuguese edition.","A maioria das linhas sai em inglês e também numa edição em português do Brasil.") }}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact alt" aria-labelledby="contact-title">
+    <div class="mesh" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap">
+      <p class="kicker rv"><b></b>{{ tr("Contact","Contato") }}</p>
+      <h2 id="contact-title" class="rv">{{ tr("Say <span class='hl'>hello</span>","Fale <span class='hl'>com a gente</span>") }}</h2>
+      <p class="rv">{{ tr("Questions, licenses, or want to hear when a line opens? Email us.","Dúvidas, licenças ou quer saber quando uma linha abrir? Mande um e-mail.") }}</p>
+      <a class="mail rv" href="mailto:{{ MAIL }}">{{ MAIL }}</a>
+      <div class="ctas rv">
+        <a class="btn btn-acc" href="mailto:{{ MAIL }}?subject={{ tr('Hello%20Takemi%20Studio','Ol%C3%A1%20Takemi%20Studio') }}"><svg aria-hidden="true"><use href="#i-mail"/></svg>{{ tr("Send an email","Enviar um e-mail") }}</a>
+        <button class="btn btn-ghost" type="button" data-copy="{{ MAIL }}" data-done="{{ tr('Email address copied','Endereço copiado') }}" hidden><svg aria-hidden="true"><use href="#i-copy"/></svg>{{ tr("Copy address","Copiar endereço") }}</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <a class="brand" href="#top" aria-label="Takemi Studio">{% include "partials/takemi_logo.svg" %}</a>
+      <nav aria-label="{{ tr('Footer','Rodapé') }}">
+        <a href="cozyfaith/">CozyFaith Studio</a><a href="#kids">{{ tr("Kids &amp; Nursery","Infantil") }}</a><a href="#pixel">{{ tr("Pixel &amp; Streamer","Pixel e Streamer") }}</a><a href="#cellgroup">{{ tr("Cell group","Célula kids") }}</a><a href="{{ ALT }}" lang="{{ 'en' if pt else 'pt-BR' }}">{{ tr("Português","English") }}</a><a href="mailto:{{ MAIL }}">{{ MAIL }}</a>
+      </nav>
+    </div>
+    <p class="legal">{{ tr("© 2026 Takemi Studio. Original designs; artwork made with AI assistance is reviewed, finished by hand and labeled. Images on this site are product previews.","© 2026 Takemi Studio. Artes originais; o que é feito com auxílio de IA é revisado, finalizado à mão e identificado. As imagens deste site são prévias dos produtos.") }}</p>
+  </div>
+</footer>
+
+<button class="totop" type="button" aria-label="{{ tr('Back to top','Voltar ao topo') }}"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="toast" role="status" aria-live="polite"></div>
+<dialog class="lb" id="lb" aria-label="{{ tr('Image preview','Prévia da imagem') }}">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="x" type="button" aria-label="{{ tr('Close','Fechar') }}"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button class="prev" type="button" aria-label="{{ tr('Previous image','Imagem anterior') }}"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+  <button class="next" type="button" aria-label="{{ tr('Next image','Próxima imagem') }}"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+</dialog>
+</body>
+</html>
