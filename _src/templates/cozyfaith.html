@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{ tr("CozyFaith Studio · Christian Clipart, Printables &amp; Cut Files · Takemi Studio","CozyFaith Studio · Clipart, Imprimíveis e Arquivos de Corte Cristãos · Takemi Studio") }}</title>
-<meta name="description" content="{{ tr('CozyFaith Studio is the Christian line of Takemi Studio: original, AI-assisted watercolor clipart, printables and cut files inspired by Scripture, hymns and prayer.','CozyFaith Studio é a linha cristã do Takemi Studio: clipart em aquarela, imprimíveis e arquivos de corte originais, feitos com auxílio de IA e inspirados nas Escrituras, nos hinos e na oração.') }}">
+<title>{{ tr("Christian Printables: KJV Prayer Journal, Scripture Cards &amp; Christmas Clipart · CozyFaith Studio","Imprimíveis Cristãos: Diário de Oração, Cartões de Versículos e Clipart de Natal · CozyFaith Studio") }}</title>
+<meta name="description" content="{{ tr('Christian printables with KJV verses: a prayer and Bible study journal, 52 scripture memory cards, Christmas watercolor clipart, Bible coloring pages and ornament SVG cut files.','Imprimíveis cristãos com versículos da KJV: diário de oração e estudo bíblico, 52 cartões de memorização, clipart de Natal em aquarela, desenhos bíblicos para colorir e SVGs de enfeites.') }}">
 <link rel="canonical" href="{{ BASE }}{{ PATH }}">
 <link rel="alternate" hreflang="en" href="{{ BASE }}cozyfaith/">
 <link rel="alternate" hreflang="pt-BR" href="{{ BASE }}pt/cozyfaith/">
+<link rel="alternate" hreflang="x-default" href="{{ BASE }}cozyfaith/">
 <meta name="theme-color" content="#140a0f">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="{{ R }}assets/cozyfaith-favicon.svg" type="image/svg+xml">
@@ -16,26 +17,24 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Takemi Studio">
 <meta property="og:locale" content="{{ 'pt_BR' if pt else 'en_US' }}">
-<meta property="og:title" content="{{ tr('CozyFaith Studio · Faith-filled designs for every season','CozyFaith Studio · Arte cheia de fé para todas as estações') }}">
-<meta property="og:description" content="{{ tr('Original Christian watercolor clipart, printables and cut files. AI-assisted, hand-finished and always labeled. A Takemi Studio line.','Clipart cristão em aquarela, imprimíveis e arquivos de corte originais. Feitos com auxílio de IA, finalizados à mão e sempre identificados. Uma linha do Takemi Studio.') }}">
+<meta property="og:locale:alternate" content="{{ 'en_US' if pt else 'pt_BR' }}">
+<meta property="og:title" content="{{ tr('Christian Printables &amp; KJV Scripture Designs · CozyFaith Studio','Imprimíveis Cristãos e Artes com Versículos KJV · CozyFaith Studio') }}">
+<meta property="og:description" content="{{ tr('A KJV prayer journal, 52 scripture memory cards, Christmas watercolor clipart, Bible coloring pages and ornament SVGs. Original Christian designs by Takemi Studio.','Diário de oração, 52 cartões de versículos KJV, clipart de Natal em aquarela, desenhos bíblicos para colorir e SVGs de enfeites. Artes cristãs originais do Takemi Studio.') }}">
 <meta property="og:url" content="{{ BASE }}{{ PATH }}">
-<meta property="og:image" content="{{ BASE }}assets/og-cozyfaith.jpg">
+<meta property="og:image" content="{{ BASE }}assets/{{ 'og-cozyfaith-pt.jpg' if pt else 'og-cozyfaith.jpg' }}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ tr('CozyFaith Studio: Christian printables, clipart and cut files','CozyFaith Studio: imprimíveis, clipart e arquivos de corte cristãos') }}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="preload" href="{{ R }}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ R }}assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" imagesrcset="{{ R }}assets/img/hero-angel-480.webp 480w, {{ R }}assets/img/hero-angel-960.webp 960w" imagesizes="(min-width:980px) 440px, 78vw">
 <link rel="stylesheet" href="{{ R }}assets/css/site.css">
 <script src="{{ R }}assets/js/site.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"Organization","name":"Takemi Studio","url":"{{ BASE }}","email":"head.dev.gg@gmail.com"},
-{"@type":"Brand","name":"CozyFaith Studio","url":"{{ BASE }}cozyfaith/"}
-{%- for p in products %},
-{"@type":"Product","name":"{{ p.schema }}","image":"{{ BASE }}assets/img/{{ p.imgs[0][0] }}-960.jpg","brand":{"@type":"Brand","name":"CozyFaith Studio"},"offers":{"@type":"Offer","price":"{{ p.price }}","priceCurrency":"USD","url":"{{ p.url }}","availability":"https://schema.org/InStock"}}
-{%- endfor %}
-]}
+{{ LD }}
 </script>
 </head>
 <body>
@@ -89,7 +88,7 @@
         </picture></div>
         <svg class="star-mark" aria-hidden="true"><use href="#i-bstar"/></svg>
         <div class="chip chip-a" aria-hidden="true"><span class="dot"><svg><use href="#i-book"/></svg></span><span>{{ tr("KJV Scripture","Versículos KJV") }}<small>{{ tr("&amp; public-domain hymns","e hinos de domínio público") }}</small></span></div>
-        <div class="chip chip-b" aria-hidden="true"><span class="dot"><svg><use href="#i-star"/></svg></span><span>{{ tr("AI-assisted","Com auxílio de IA") }}<small>{{ tr("hand-finished, labeled","finalizado à mão") }}</small></span></div>
+        <div class="chip chip-b" aria-hidden="true"><span class="dot"><svg><use href="#i-star"/></svg></span><span>{{ tr("Original designs","Artes originais") }}<small>{{ tr("curated by Takemi Studio","selecionadas pelo Takemi Studio") }}</small></span></div>
       </div>
     </div>
     <a class="scroll-cue" href="#shop" aria-label="{{ tr('Scroll to designs','Rolar até os produtos') }}"></a>
@@ -98,7 +97,7 @@
   <div class="marquee" aria-hidden="true" lang="en">
     <div class="track">
       {%- for _ in range(2) %}
-      <ul><li>O Holy Night</li><li>Away in a Manger</li><li>Emmanuel, God With Us</li><li>Behold the Lamb of God</li><li>Light of the World</li><li>Prince of Peace</li><li>Glory to God in the Highest</li><li>O Come, Let Us Adore Him</li></ul>
+      <ul><li>Abide in Me</li><li>Thy Word Have I Hid in Mine Heart</li><li>It Is Well With My Soul</li><li>O Holy Night</li><li>Away in a Manger</li><li>Emmanuel, God With Us</li><li>Behold the Lamb of God</li><li>Light of the World</li><li>Prince of Peace</li><li>Glory to God in the Highest</li><li>O Come, Let Us Adore Him</li></ul>
       {%- endfor %}
     </div>
   </div>
@@ -108,13 +107,13 @@
       <ul class="features" aria-label="{{ tr('What to expect','O que esperar') }}" style="list-style:none;padding:0">
         <li class="feat rv"><div class="ic"><svg aria-hidden="true"><use href="#i-down"/></svg></div><strong>{{ tr("Instant download","Download na hora") }}</strong><span>{{ tr("Secure checkout and delivery through Payhip.","Pagamento seguro e entrega pelo Payhip.") }}</span></li>
         <li class="feat rv" style="--d:.06s"><div class="ic"><svg aria-hidden="true"><use href="#i-book"/></svg></div><strong>{{ tr("Faithful text","Texto fiel") }}</strong><span>{{ tr("Verses from the King James Version and public-domain hymns.","Versículos da King James Version e hinos de domínio público.") }}</span></li>
-        <li class="feat rv" style="--d:.12s"><div class="ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><strong>{{ tr("Clear license","Licença clara") }}</strong><span>{{ tr("Personal + small commercial use, up to 500 items per design.","Uso pessoal + pequeno uso comercial, até 500 peças por arte.") }}</span></li>
-        <li class="feat rv" style="--d:.18s"><div class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></div><strong>{{ tr("Honest process","Processo honesto") }}</strong><span>{{ tr("AI-assisted, finished by hand and always labeled.","Feito com auxílio de IA, finalizado à mão e sempre identificado.") }}</span></li>
+        <li class="feat rv" style="--d:.12s"><div class="ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><strong>{{ tr("Clear license","Licença clara") }}</strong><span>{{ tr("A plain-language license on every product, shown on each card.","Uma licença em linguagem simples para cada produto, indicada em cada card.") }}</span></li>
+        <li class="feat rv" style="--d:.18s"><div class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></div><strong>{{ tr("Curated collections","Coleções com curadoria") }}</strong><span>{{ tr("Designed and curated by Takemi Studio, piece by piece.","Criadas e selecionadas pelo Takemi Studio, peça por peça.") }}</span></li>
       </ul>
       <div class="head rv" style="margin-top:clamp(64px,8vw,110px)">
         <p class="eyebrow">{{ tr("Designs","Produtos") }}</p>
         <h2 id="shop-title">{{ tr("The <em>collection</em>","A <em>coleção</em>") }}</h2>
-        <p>{{ tr("Christ-centered Christmas designs, ready to download. Tap any image to see every preview; the watermark appears only here, not on your files.","Artes de Natal centradas em Cristo, prontas para baixar. Toque em qualquer imagem para ver todas as prévias. A marca d’água aparece só aqui, nunca nos seus arquivos.") }}</p>
+        <p>{{ tr("Five Christ-centered designs, ready to download: a prayer journal and scripture cards for every day, plus Christmas clipart, coloring pages and cut files. Tap any image to see every preview; the watermark appears only here, not on your files.","Cinco produtos centrados em Cristo, prontos para baixar: um diário de oração e cartões de versículos para o dia a dia, além de clipart, desenhos para colorir e arquivos de corte de Natal. Toque em qualquer imagem para ver todas as prévias. A marca d’água aparece só aqui, nunca nos seus arquivos.") }}</p>
         {% if pt %}<p style="font-size:.95rem">Os arquivos desta linha estão em inglês, com versículos da King James Version.</p>{% endif %}
       </div>
       <div class="pgrid">
@@ -135,15 +134,48 @@
             <h3 id="t-{{ p.id }}">{{ p.title }}</h3>
             <p>{{ p.desc }}</p>
             <ul class="specs">{% for s in p.specs %}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
+            <p class="lic-note">{{ p.lic }}</p>
             <div class="buy">
               <span class="price">${{ p.price }}<small>USD</small></span>
-              <a class="btn" href="{{ p.url }}" rel="noopener" data-goatcounter-click="buy-{{ {'faith':'cozy-faith-christmas','coloring':'coloring-pages','ornaments':'ornament-svg-bundle'}[p.id] }}" data-goatcounter-title="Buy on Payhip: {{ p.plain }}">{{ tr("Buy on Payhip","Comprar no Payhip") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn" href="{{ p.url }}" rel="noopener" data-goatcounter-click="buy-{{ p.slug }}" data-goatcounter-title="Buy on Payhip: {{ p.plain }}">{{ tr("Buy on Payhip","Comprar no Payhip") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         {%- endfor %}
       </div>
       <p class="fine">{{ tr("Secure checkout and instant download are handled by Payhip.","O pagamento seguro e o download imediato são feitos pelo Payhip.") }}</p>
+      <div class="head rv soon-head">
+        <p class="eyebrow">{{ tr("Coming soon","Em breve") }}</p>
+        <h3 class="soon-title">{{ tr("Finished and <em>almost here</em>","Prontos e <em>quase chegando</em>") }}</h3>
+        <p>{{ tr("These designs are done and will open in the shop soon. Tap “Notify me” and we’ll email you when they do.","Estes produtos estão prontos e abrem na loja em breve. Toque em “Quero ser avisado” e mandamos um e-mail quando abrirem.") }}</p>
+      </div>
+      <div class="pgrid soon-grid">
+        {%- for p in soon_products %}
+        <article class="pcard is-soon rv" style="--d:{{ loop.index0 * 0.08 }}s" id="p-{{ p.id }}" aria-labelledby="t-{{ p.id }}">
+          <div class="pmedia">
+            <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.id }}" data-i="0" aria-label="{{ tr('View %d previews of '|format(p.imgs|length), 'Ver %d prévias de '|format(p.imgs|length)) }}{{ p.plain }}">
+              <picture>
+                <source type="image/webp" srcset="{{ R }}assets/img/{{ p.imgs[0][0] }}-480.webp 480w, {{ R }}assets/img/{{ p.imgs[0][0] }}-960.webp 960w" sizes="(min-width:1100px) 380px, (min-width:700px) 46vw, 92vw">
+                <img src="{{ R }}assets/img/{{ p.imgs[0][0] }}-960.jpg" alt="{{ p.imgs[0][1] }}" width="960" height="960" loading="lazy" decoding="async">
+              </picture>
+              <span class="zoom"><svg aria-hidden="true"><use href="#i-zoom"/></svg>{{ tr('View %d previews'|format(p.imgs|length), 'Ver %d prévias'|format(p.imgs|length)) }}</span>
+            </a>
+          </div>
+          <div class="pthumbs">{% for n,a in p.imgs %}<a class="pth" href="{{ R }}assets/img/{{ n }}-1440.webp" data-g="{{ p.id }}" data-i="{{ loop.index0 }}" data-alt="{{ a }}"><img src="{{ R }}assets/img/{{ n }}-240.webp" alt="{{ a }}" width="240" height="240" loading="lazy" decoding="async"></a>{% endfor %}</div>
+          <div class="pbody">
+            <span class="ptag">{{ p.tag }}</span>
+            <h3 id="t-{{ p.id }}">{{ p.title }}</h3>
+            <p>{{ p.desc }}</p>
+            <ul class="specs">{% for s in p.specs %}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
+            <p class="lic-note">{{ p.lic }}</p>
+            <div class="buy">
+              <span class="soon-badge">{{ tr("Coming soon","Em breve") }}</span>
+              <a class="btn btn-line" href="{{ p.mail }}" data-goatcounter-click="notify-{{ p.slug }}" data-goatcounter-title="Notify me: {{ p.plain }}"><svg aria-hidden="true"><use href="#i-mail"/></svg>{{ tr("Notify me","Quero ser avisado") }}</a>
+            </div>
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
       <div class="shop-all rv"><a class="btn btn-line" href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-all" data-goatcounter-title="Payhip shop (see everything)">{{ tr("See everything in the Payhip shop","Ver tudo na loja do Payhip") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>
@@ -154,11 +186,11 @@
         <p class="eyebrow">{{ tr("About the line","Sobre a linha") }}</p>
         <h2 id="about-title">{{ tr("Gentle art that <em>points to Christ</em>","Arte delicada que <em>aponta para Cristo</em>") }}</h2>
         <p class="lead">{{ tr("CozyFaith Studio is the Christian line of Takemi Studio, a small independent design studio. We make warm, peaceful artwork built around Scripture, hymns and prayer for every season of the year, so your cards, crafts, classrooms and church projects can share the Good News with beauty and care.","CozyFaith Studio é a linha cristã do Takemi Studio, um pequeno estúdio de design independente. Criamos artes acolhedoras e serenas, construídas em torno das Escrituras, dos hinos e da oração, para todas as épocas do ano. Assim, seus cartões, trabalhos manuais, salas de aula e projetos da igreja podem compartilhar as Boas Novas com beleza e carinho.") }}</p>
-        <p class="muted">{{ tr("We are open about our process: our artwork is created with the help of AI image tools, and every listing is labeled AI-assisted. A person reviews, curates and finishes every piece before it is released.","Somos transparentes sobre o processo: nossas artes são criadas com ajuda de ferramentas de imagem com IA, e todo anúncio informa isso. Uma pessoa revisa, seleciona e finaliza cada peça antes de ela ser publicada.") }}</p>
+        <p class="muted">{{ tr("Every collection is designed and curated by Takemi Studio. We choose the verses and hymns, plan each set, review every piece and prepare the files before anything is released.","Cada coleção é criada e selecionada pelo Takemi Studio. Escolhemos os versículos e hinos, planejamos cada kit, revisamos cada peça e preparamos os arquivos antes de qualquer lançamento.") }}</p>
         <ol class="timeline">
-          <li><b>1</b><strong>{{ tr("Idea &amp; generation","Ideia e geração") }}</strong><span>{{ tr("Each design starts from an original idea and is generated with AI tools.","Cada arte nasce de uma ideia original e é gerada com ferramentas de IA.") }}</span></li>
+          <li><b>1</b><strong>{{ tr("Idea &amp; Scripture","Ideia e Escritura") }}</strong><span>{{ tr("Each collection starts from an original idea and a passage, verse or hymn.","Cada coleção nasce de uma ideia original e de uma passagem, versículo ou hino.") }}</span></li>
           <li><b>2</b><strong>{{ tr("Careful review","Revisão cuidadosa") }}</strong><span>{{ tr("Every image is reviewed; anything off-message is discarded and edges and details are cleaned up.","Cada imagem é revisada: o que foge da mensagem é descartado, e bordas e detalhes são limpos.") }}</span></li>
-          <li><b>3</b><strong>{{ tr("Hand finishing","Acabamento à mão") }}</strong><span>{{ tr("Lettering, verses and layout are set by hand, and files are prepared for print or cutting.","Letras, versículos e diagramação são feitos à mão, e os arquivos são preparados para impressão ou corte.") }}</span></li>
+          <li><b>3</b><strong>{{ tr("Design &amp; layout","Design e diagramação") }}</strong><span>{{ tr("Lettering, verses and layout are designed by Takemi Studio, and files are prepared for print or cutting.","Letras, versículos e diagramação são feitos pelo Takemi Studio, e os arquivos são preparados para impressão ou corte.") }}</span></li>
           <li><b>4</b><strong>{{ tr("Clear license","Licença clara") }}</strong><span>{{ tr("The finished files are packaged with a plain-language license.","Os arquivos finais vêm com uma licença em linguagem simples.") }}</span></li>
         </ol>
       </div>
@@ -166,7 +198,7 @@
         <div class="tile big rv"><svg aria-hidden="true"><use href="#i-cross"/></svg><strong>{{ tr("Christian through and through","Cristã do começo ao fim") }}</strong><span>{{ tr("The nativity, the cross, doves, angels, verses and hymns. No secular mascots mixed in.","O presépio, a cruz, pombas, anjos, versículos e hinos. Sem personagens seculares misturados.") }}</span></div>
         <div class="tile rv" style="--d:.06s"><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-book"/></svg><strong>{{ tr("Scripture you can trust","Escrituras com fidelidade") }}</strong><span>{{ tr("Verses quoted from the King James Version; hymn lines are traditional and in the public domain.","Versículos citados da King James Version; as frases de hinos são tradicionais e de domínio público.") }}</span></div>
         <div class="tile rv" style="--d:.12s"><svg aria-hidden="true" style="color:var(--sage)"><use href="#i-pen"/></svg><strong>{{ tr("Original work only","Só trabalho original") }}</strong><span>{{ tr("No characters, brands, trademarks or copied art.","Sem personagens, marcas registradas ou artes copiadas.") }}</span></div>
-        <div class="tile rv" style="--d:.18s;grid-column:1/-1"><svg aria-hidden="true" style="color:var(--burg)"><use href="#i-star"/></svg><strong>{{ tr("Honest labeling","Identificação honesta") }}</strong><span>{{ tr("AI-assisted designs are always disclosed, on this site and in our shop listings.","Artes feitas com auxílio de IA são sempre identificadas, neste site e nos anúncios da loja.") }}</span></div>
+        <div class="tile rv" style="--d:.18s;grid-column:1/-1"><svg aria-hidden="true" style="color:var(--burg)"><use href="#i-star"/></svg><strong>{{ tr("Print-ready files","Arquivos prontos") }}</strong><span>{{ tr("High-resolution files, tested sizes and clear instructions in every download.","Arquivos em alta resolução, tamanhos testados e instruções claras em cada download.") }}</span></div>
       </div>
     </div>
   </section>
@@ -176,7 +208,7 @@
       <div class="head center rv">
         <p class="eyebrow">{{ tr("License","Licença") }}</p>
         <h2 id="lic-title">{{ tr("Personal + <em>small commercial</em> use","Uso pessoal + <em>pequeno uso comercial</em>") }}</h2>
-        <p>{{ tr("One simple license covers every design in this line. The full text is included in each download.","Uma licença simples vale para todas as artes desta linha. O texto completo vem em cada download.") }}</p>
+        <p>{{ tr("Clipart and cut files carry the license below. Printables such as the prayer journal and memory cards are for personal use and small church, classroom or homeschool use. Each product card shows its license, and the full text is included in each download.","O clipart e os arquivos de corte seguem a licença abaixo. Imprimíveis como o diário de oração e os cartões de versículos são para uso pessoal e uso em igreja pequena, sala de aula ou ensino em casa. Cada produto mostra a sua licença, e o texto completo vem em cada download.") }}</p>
       </div>
       <div class="lic">
         <div class="card yes rv">
@@ -228,7 +260,7 @@
         <a href="{{ HOME }}">Takemi Studio</a><a href="#shop">{{ tr("Designs","Produtos") }}</a><a href="#license">{{ tr("License &amp; FAQ","Licença e dúvidas") }}</a><a href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-footer" data-goatcounter-title="Payhip shop (CozyFaith footer)">{{ tr("Payhip shop","Loja no Payhip") }}</a><a href="{{ ALT }}" lang="{{ 'en' if pt else 'pt-BR' }}" data-goatcounter-click="{{ 'lang-to-en' if pt else 'lang-to-pt' }}" data-goatcounter-title="Language link (CozyFaith footer)">{{ tr("Português","English") }}</a><a href="mailto:head.dev.gg@gmail.com">head.dev.gg@gmail.com</a>
       </nav>
     </div>
-    <p class="legal">{{ tr("© 2026 Takemi Studio. CozyFaith Studio is a Takemi Studio line. Original AI-assisted designs, finished by hand. Images on this site are watermarked previews. Scripture quotations are from the King James Version (public domain).","© 2026 Takemi Studio. CozyFaith Studio é uma linha do Takemi Studio. Artes originais feitas com auxílio de IA e finalizadas à mão. As imagens deste site são prévias com marca d’água. As citações bíblicas são da King James Version (domínio público).") }}</p>
+    <p class="legal">{{ tr("© 2026 Takemi Studio. CozyFaith Studio is a Takemi Studio line. Original designs, designed and curated by Takemi Studio. Images on this site are watermarked previews. Scripture quotations are from the King James Version (public domain).","© 2026 Takemi Studio. CozyFaith Studio é uma linha do Takemi Studio. Artes originais, criadas e selecionadas pelo Takemi Studio. As imagens deste site são prévias com marca d’água. As citações bíblicas são da King James Version (domínio público).") }}</p>
   </div>
 </footer>
 

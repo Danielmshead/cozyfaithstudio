@@ -1,6 +1,6 @@
 """Builds the static pages: Takemi home (EN + pt-BR) and the CozyFaith line page (EN + pt-BR).
 Run from the repo root:  python3 _src/build.py"""
-import os, urllib.parse
+import os, json, urllib.parse
 from jinja2 import Environment, FileSystemLoader
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -13,7 +13,8 @@ def notify(subject):
 
 def cozy_products(tr):
     return [
-      dict(id="faith", price="3.49", url="https://payhip.com/b/A2MvY", schema="Cozy Faith Christmas", plain="Cozy Faith Christmas",
+      dict(id="faith", lic=tr("License: personal and small commercial use, up to 500 finished items per design.","Licença: uso pessoal e pequeno uso comercial, até 500 peças prontas por arte."),
+        slug="cozy-faith-christmas", price="3.49", url="https://payhip.com/b/A2MvY", schema="Cozy Faith Christmas", plain="Cozy Faith Christmas",
         tag=tr("Watercolor clipart","Clipart em aquarela"), title="Cozy Faith <em>Christmas</em>",
         imgs=[("faith-1", tr("Selected Cozy Faith Christmas designs: nativity, wise men, dove, herald angel, Bethlehem and shepherds (watermarked)","Seleção de artes do Cozy Faith Christmas: presépio, reis magos, pomba, anjo, Belém e pastores (com marca d’água)")),
               ("faith-2", tr("Herald angel design on a transparent background (watermarked)","Arte do anjo em fundo transparente (com marca d’água)"))],
@@ -22,7 +23,8 @@ def cozy_products(tr):
         specs=[tr("20 transparent PNG files, about 3000 × 4000 px at 300 DPI","20 arquivos PNG transparentes, cerca de 3000 × 4000 px em 300 DPI"),
                tr("For sublimation, cards, totes, signs and stickers","Para sublimação, cartões, ecobags, placas e adesivos"),
                tr("Best on white or light materials","Fica melhor em materiais brancos ou claros")]),
-      dict(id="coloring", price="3.49", url="https://payhip.com/b/4oIN0", schema="Christ-Centered Christmas Coloring Pages for Kids", plain="Christ-Centered Christmas Coloring Pages for Kids",
+      dict(id="coloring", lic=tr("License: personal and small commercial use.","Licença: uso pessoal e pequeno uso comercial."),
+        slug="coloring-pages", price="3.49", url="https://payhip.com/b/4oIN0", schema="Christ-Centered Christmas Coloring Pages for Kids", plain="Christ-Centered Christmas Coloring Pages for Kids",
         tag=tr("Printable coloring pages","Desenhos para colorir"), title="Christ-Centered <em>Coloring Pages</em> for Kids",
         imgs=[("col-1", tr("Christ-Centered Christmas Coloring Pages for Kids cover (watermarked)","Capa do Christ-Centered Christmas Coloring Pages for Kids (com marca d’água)")),
               ("col-2", tr("All 30 Bible story coloring pages (watermarked)","As 30 páginas de histórias bíblicas para colorir (com marca d’água)")),
@@ -33,7 +35,8 @@ def cozy_products(tr):
         specs=[tr("30 pages: US Letter PDF + 30 PNG files, 300 DPI","30 páginas: PDF tamanho Carta + 30 arquivos PNG, 300 DPI"),
                tr("Bold black line art with no gray shading","Traço preto bem marcado, sem sombras cinza"),
                tr("For Sunday school, homeschool and Advent at home","Para escola dominical, ensino em casa e o Advento em família")]),
-      dict(id="ornaments", price="2.99", url="https://payhip.com/b/YhR7n", schema="Christian Christmas Ornament SVG Bundle", plain="Christian Christmas Ornament SVG Bundle",
+      dict(id="ornaments", lic=tr("License: personal and small commercial use, up to 500 finished items per design.","Licença: uso pessoal e pequeno uso comercial, até 500 peças prontas por arte."),
+        slug="ornament-svg-bundle", price="2.99", url="https://payhip.com/b/YhR7n", schema="Christian Christmas Ornament SVG Bundle", plain="Christian Christmas Ornament SVG Bundle",
         tag=tr("SVG cut files","Arquivos de corte SVG"), title="Christian <em>Ornament</em> SVG Bundle",
         imgs=[("orn-1", tr("Christian Ornaments cover with 12 nativity and faith cut files (watermarked)","Capa dos Christian Ornaments com 12 arquivos de corte do presépio e da fé (com marca d’água)")),
               ("orn-2", tr("All 12 ornament designs in black (watermarked)","Os 12 enfeites em preto (com marca d’água)")),
@@ -43,13 +46,63 @@ def cozy_products(tr):
         specs=[tr("12 SVG + 12 DXF + 12 PNG, single layer, one piece","12 SVG + 12 DXF + 12 PNG, camada única, peça inteira"),
                tr("For Cricut, Silhouette, Glowforge and laser software","Para Cricut, Silhouette, Glowforge e softwares de laser"),
                tr("4 in tall by default, fully scalable","10 cm de altura por padrão, redimensionáveis")]),
+      dict(id="memo", slug="memory-cards", price="2.79", url="https://payhip.com/b/a1goR", schema="Hide It In My Heart: 52 KJV Scripture Memory Cards", plain="Hide It In My Heart: 52 KJV Scripture Memory Cards",
+        tag=tr("Printable scripture cards","Cartões de versículos para imprimir"), title="Hide It In My Heart: <em>52 KJV Memory Cards</em>",
+        imgs=[("memo-1", tr("Hide It In My Heart cover: 52 KJV scripture memory cards (watermarked)","Capa do Hide It In My Heart: 52 cartões de memorização com versículos KJV (com marca d’água)")),
+              ("memo-2", tr("Printable card sheets with cut lines and the 52-week memory tracker (watermarked)","Folhas de cartões com linhas de corte e o controle de 52 semanas (com marca d’água)")),
+              ("memo-3", tr("The six themes: Peace &amp; Fear Not, Strength, Hope, Love, Trust &amp; Guidance and Praise (watermarked)","Os seis temas: paz, força, esperança, amor, confiança e louvor (com marca d’água)"))],
+        desc=tr("One verse a week for a whole year: 52 King James Version scripture cards in six themes, each with a small original illustration in cream, sage and gold.",
+                "Um versículo por semana durante o ano todo: 52 cartões com versículos da King James Version em seis temas, cada um com uma pequena ilustração original em creme, sálvia e dourado."),
+        specs=[tr("52 KJV verse cards in 3 sizes: wallet, 3×5 and 4×6 in","52 cartões com versículos KJV em 3 tamanhos: carteira, 3×5 e 4×6 pol."),
+               tr("US Letter and A4 sheets with cut lines and matching card backs","Folhas Carta e A4 com linhas de corte e versos combinando"),
+               tr("52-week memory tracker plus 52 phone lock-screen images","Controle de 52 semanas e 52 imagens para a tela do celular")],
+        lic=tr("License: personal use and small church, classroom or homeschool use.","Licença: uso pessoal e uso em igreja pequena, sala de aula ou ensino em casa.")),
+      dict(id="abide", slug="abide-prayer-journal", price="4.99", url="https://payhip.com/b/Mo1xY", schema="Abide: KJV Prayer and Bible Study Journal", plain="Abide: KJV Prayer and Bible Study Journal",
+        tag=tr("Printable prayer journal","Diário de oração para imprimir"), title="Abide: <em>KJV Prayer &amp; Bible Study</em> Journal",
+        imgs=[("abide-1", tr("Abide KJV prayer and Bible study journal cover (watermarked)","Capa do diário de oração e estudo bíblico Abide (com marca d’água)")),
+              ("abide-2", tr("What’s inside: daily prayer, S.O.A.P. study, sermon notes and more (watermarked)","O que vem dentro: oração diária, estudo S.O.A.P., anotações de sermão e mais (com marca d’água)")),
+              ("abide-3", tr("Close-up of the journal pages with a KJV verse in each footer (watermarked)","Detalhe das páginas do diário, com um versículo KJV no rodapé (com marca d’água)"))],
+        desc=tr("A calm, uncluttered printable journal for daily prayer and Bible study. Every page carries a short King James Version verse and leaves generous space to write.",
+                "Um diário para imprimir, limpo e tranquilo, para a oração diária e o estudo bíblico. Cada página traz um versículo curto da King James Version e bastante espaço para escrever."),
+        specs=[tr("41 pages: A.C.T.S. prayer, S.O.A.P. study, verse mapping, sermon notes, gratitude, reading checklist","41 páginas: oração A.C.T.S., estudo S.O.A.P., mapa de versículo, anotações de sermão, gratidão e plano de leitura"),
+               tr("3 sizes: US Letter, A4 and A5, plus an ink-saver version","3 tamanhos: Carta, A4 e A5, mais uma versão que economiza tinta"),
+               tr("Designed and typeset by Takemi Studio","Design e diagramação do Takemi Studio")],
+        lic=tr("License: personal use and small church, classroom or homeschool use.","Licença: uso pessoal e uso em igreja pequena, sala de aula ou ensino em casa.")),
+    ]
+
+def cozy_soon(tr):
+    """Finished but not listed on Payhip yet: shown with a notify-me action, never a price or buy link."""
+    lic = tr("Planned license: personal use and small church, classroom or homeschool use.","Licença prevista: uso pessoal e uso em igreja pequena, sala de aula ou ensino em casa.")
+    return [
+      dict(id="hymn", slug="hymn-prints", plain="Hymns of Faith: 6 Classic Hymn Prints", lic=lic,
+        tag=tr("Printable wall art · coming soon","Quadros para imprimir · em breve"), title="Hymns of Faith: <em>6 Classic Hymn Prints</em>",
+        imgs=[("hymn-1", tr("Hymns of Faith cover: six illustrated classic hymn prints (watermarked)","Capa do Hymns of Faith: seis quadros ilustrados de hinos clássicos (com marca d’água)")),
+              ("hymn-2", tr("It Is Well With My Soul print in a frame (watermarked)","Quadro It Is Well With My Soul emoldurado (com marca d’água)")),
+              ("hymn-3", tr("Cream and sage colorways in five print ratios (watermarked)","Versões creme e sálvia em cinco proporções (com marca d’água)"))],
+        desc=tr("Six beloved public-domain hymns, newly typeset over original pastoral illustrations: It Is Well With My Soul, Amazing Grace, Come, Thou Fount, Blessed Assurance, Holy, Holy, Holy and Rock of Ages.",
+                "Seis hinos amados, de domínio público, com nova tipografia sobre ilustrações pastorais originais: It Is Well With My Soul, Amazing Grace, Come, Thou Fount, Blessed Assurance, Holy, Holy, Holy e Rock of Ages."),
+        specs=[tr("6 designs in 2 colorways (cream and sage)","6 artes em 2 versões de cor (creme e sálvia)"),
+               tr("5 print ratios at 300 DPI, up to 24×36 in / A1","5 proporções em 300 DPI, até 60×90 cm / A1"),
+               tr("Print-size guide included","Guia de tamanhos de impressão incluído")],
+        mail=notify(tr("Notify me: Hymns of Faith prints","Quero ser avisado: quadros Hymns of Faith"))),
+      dict(id="risen", slug="he-is-risen", plain="He Is Risen: Matthew 28:6 KJV Wall Art", lic=lic,
+        tag=tr("Easter wall art · coming soon","Quadro de Páscoa · em breve"), title="He Is Risen: <em>Matthew 28:6</em> Wall Art",
+        imgs=[("risen-1", tr("He Is Risen Matthew 28:6 KJV printable wall art cover (watermarked)","Capa do quadro He Is Risen, Mateus 28:6 KJV (com marca d’água)")),
+              ("risen-2", tr("He Is Risen print in a frame (watermarked)","Quadro He Is Risen emoldurado (com marca d’água)")),
+              ("risen-3", tr("Cream and sage colorways in five print ratios (watermarked)","Versões creme e sálvia em cinco proporções (com marca d’água)"))],
+        desc=tr("Matthew 28:6 from the King James Version, “He is not here: for he is risen, as he said”, typeset over an original watercolor of white lilies and the empty tomb.",
+                "Mateus 28:6 na King James Version, “He is not here: for he is risen, as he said”, sobre uma aquarela original de lírios brancos e o túmulo vazio."),
+        specs=[tr("2 colorways (cream and sage)","2 versões de cor (creme e sálvia)"),
+               tr("5 print ratios at 300 DPI, up to 24×36 in / A1","5 proporções em 300 DPI, até 60×90 cm / A1"),
+               tr("Print-size guide included","Guia de tamanhos de impressão incluído")],
+        mail=notify(tr("Notify me: He Is Risen Easter print","Quero ser avisado: quadro He Is Risen"))),
     ]
 
 def cozy_faq(tr):
     return [
       (tr("How do I get my files?","Como recebo os arquivos?"), tr("Checkout happens on Payhip. Right after payment you receive a download link on the page and by email.","O pagamento é feito no Payhip. Logo depois, você recebe o link de download na própria página e por e-mail.")),
-      (tr("Are the designs made with AI?","As artes são feitas com IA?"), tr("Yes. Our artwork is AI-assisted: it is generated with AI image tools, then reviewed, cleaned up, lettered and finished by hand. We label this on every listing.","Sim. Nossas artes são feitas com auxílio de IA: são geradas com ferramentas de imagem e depois revisadas, limpas, letreiradas e finalizadas à mão. Informamos isso em todos os anúncios.")),
-      (tr("Can I sell things I make with the designs?","Posso vender o que eu fizer com as artes?"), tr("Yes, up to 500 finished physical items per design. Reselling or sharing the digital files themselves is not allowed.","Sim, até 500 produtos físicos prontos por arte. Não é permitido revender nem compartilhar os arquivos digitais.")),
+      (tr("Who makes the designs?","Quem cria as artes?"), tr("Every collection is designed and curated by Takemi Studio: we choose the verses and hymns, plan each set, review every piece and prepare the files for print or cutting.","Cada coleção é criada e selecionada pelo Takemi Studio: escolhemos os versículos e hinos, planejamos cada kit, revisamos cada peça e preparamos os arquivos para impressão ou corte.")),
+      (tr("Can I sell things I make with the designs?","Posso vender o que eu fizer com as artes?"), tr("For the clipart and cut files, yes: up to 500 finished physical items per design. The prayer journal, memory cards and other printables are for personal, small church, classroom or homeschool use. Reselling or sharing the digital files themselves is never allowed.","No caso do clipart e dos arquivos de corte, sim: até 500 produtos físicos prontos por arte. O diário de oração, os cartões de versículos e os outros imprimíveis são para uso pessoal, em igreja pequena, sala de aula ou ensino em casa. Nunca é permitido revender nem compartilhar os arquivos digitais.")),
       (tr("Which Bible translation do you use?","Qual tradução da Bíblia vocês usam?"), tr("Verses are quoted from the King James Version (KJV), and hymn lines come from traditional public-domain carols and hymns.","Os versículos são da King James Version (KJV), em inglês, e as frases de hinos vêm de cânticos tradicionais de domínio público.")),
       (tr("Will the watermark be on my download?","A marca d’água vem no arquivo?"), tr("No. The “PREVIEW” watermark appears only on the images shown on this site and in shop listings.","Não. A marca “PREVIEW” aparece só nas imagens deste site e dos anúncios da loja.")),
       (tr("I need more than 500 items or have a question","Preciso de mais de 500 peças ou tenho outra dúvida"), tr('Email us at <a href="mailto:%s">%s</a> and tell us what you have in mind.' % (MAIL, MAIL), 'Escreva para <a href="mailto:%s">%s</a> e conte o que você precisa.' % (MAIL, MAIL))),
@@ -89,7 +142,7 @@ def home_data(tr, pt):
         specs=[tr("13 emotes (2 animated), 9 evolving loyalty badges and 1 channel-points icon","16 emotes (3 em português: BOA, KKKK e OI!, e 2 animados), 9 selos de inscrito que evoluem e 1 ícone de pontos do canal"),
                tr("Sized for Twitch, Discord, YouTube and Kick","Nos tamanhos de Twitch, Discord, YouTube e Kick"),
                tr("Transparent PNG, crisp pixel edges","PNG transparente, pixels nítidos")],
-        lic=tr("Personal license for one creator’s channels. No reselling, no NFTs and no use for AI training.","Licença pessoal para os canais de um criador. Sem revenda, sem NFTs e sem uso para treinar IA."),
+        lic=tr("Personal license for one creator’s channels. No reselling, no NFTs and no redistribution of the files.","Licença pessoal para os canais de um criador. Sem revenda, sem NFTs e sem redistribuição dos arquivos."),
         mail=notify(tr("Notify me: Tiny Kaiju emote pack","Quero ser avisado: pack de emotes Tiny Kaiju")),
         imgs=[("tk%s-1"%s, tr("Tiny Kaiju emote and badge pack cover","Capa do pack de emotes e selos Tiny Kaiju")),
               ("tk%s-2"%s, tr("Preview sheet of every emote and badge on dark and light backgrounds","Prévia de todos os emotes e selos em fundo escuro e claro")),
@@ -102,8 +155,8 @@ def home_data(tr, pt):
         specs=[tr("Ages 4–10 · about 50 minutes per group meeting","De 4 a 10 anos · cerca de 50 minutos por encontro"),
                tr("12–13 print-ready pages a week: teacher script, Bible story, games, craft, coloring and take-home devotional","12 a 13 páginas por semana, prontas para imprimir: roteiro do professor, história bíblica, jogos, atividade manual, colorir e devocional para casa"),
                tr("Fillable and blank PDFs in A4 and US Letter","PDFs preenchíveis e em branco, nos tamanhos A4 e Carta")],
-        lic=tr("Scripture in English is from the World English Bible (public domain). Illustrations are original, made with AI assistance and labeled as such.",
-               "Os textos bíblicos em português são da Bíblia Livre (licença CC BY 4.0). As ilustrações são originais, feitas com auxílio de IA, e isso é sempre informado."),
+        lic=tr("Scripture in English is from the World English Bible (public domain). Original illustrations, designed and curated by Takemi Studio.",
+               "Os textos bíblicos em português são da Bíblia Livre (licença CC BY 4.0). Ilustrações originais, criadas e selecionadas pelo Takemi Studio."),
         mail=notify(tr("Notify me: Rooted kids' small-group curriculum","Quero ser avisado: Raízes da Fé (célula kids)")),
         imgs=[("rt%s-1"%s, tr("Rooted kids’ small-group curriculum cover","Capa do currículo Raízes da Fé para células kids")),
               ("rt%s-2"%s, tr("Sample spread: teacher script and kids’ activity","Páginas de exemplo: roteiro do professor e atividade das crianças")),
@@ -111,10 +164,38 @@ def home_data(tr, pt):
     soon = dict(sports=notify(tr("Notify me: Sports line","Quero ser avisado: linha Esportes")), floral=notify(tr("Notify me: Floral / for moms line","Quero ser avisado: linha Floral / para mães")))
     return dict(kids=kids, emote=emote, rooted=rooted, soon=soon, notify_general=notify(tr("Takemi Studio: notify me about new lines","Takemi Studio: quero novidades")))
 
+import re
+def plain(t): return re.sub(r"<[^>]+>", "", t).replace("&amp;", "&")
+
+def jsonld(tpl, tr, pt, PATH):
+    """Structured data: Organization + WebSite on every page; on CozyFaith also a breadcrumb and a Product per
+    Payhip listing (price only for real, live listings; coming-soon items get no Product/Offer)."""
+    lang = "pt-BR" if pt else "en"
+    org = {"@type": "Organization", "@id": BASE + "#org", "name": "Takemi Studio", "url": BASE, "logo": BASE + "icon-512.png",
+           "email": MAIL, "description": tr("Independent digital design studio: Christian printables, kids’ wall art, pixel art and streamer emotes, designed and curated by Takemi Studio.", "Estúdio independente de design digital: imprimíveis cristãos, quadros infantis, pixel art e emotes para streamers, criados e selecionados pelo Takemi Studio."), "brand": {"@type": "Brand", "@id": BASE + "cozyfaith/#brand", "name": "CozyFaith Studio", "url": BASE + "cozyfaith/"},
+           "sameAs": ["https://payhip.com/CozyFaithStudio"]}
+    site = {"@type": "WebSite", "@id": BASE + "#website", "name": "Takemi Studio", "url": BASE, "inLanguage": ["en", "pt-BR"], "publisher": {"@id": BASE + "#org"}}
+    page = {"@type": "CollectionPage" if tpl == "cozyfaith.html" else "WebPage", "@id": BASE + PATH + "#page", "url": BASE + PATH,
+            "inLanguage": lang, "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#org"}}
+    g = [org, site, page]
+    if tpl == "cozyfaith.html":
+        home = BASE + ("pt/" if pt else "")
+        g.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Takemi Studio", "item": home},
+            {"@type": "ListItem", "position": 2, "name": "CozyFaith Studio", "item": BASE + PATH}]})
+        for p in cozy_products(tr):
+            g.append({"@type": "Product", "name": p["schema"], "description": plain(p["desc"]),
+                      "image": [BASE + "assets/img/%s-960.jpg" % p["imgs"][0][0]], "url": BASE + PATH + "#p-" + p["id"],
+                      "brand": {"@id": BASE + "cozyfaith/#brand"},
+                      "offers": {"@type": "Offer", "price": p["price"], "priceCurrency": "USD", "url": p["url"],
+                                 "availability": "https://schema.org/InStock", "seller": {"@id": BASE + "#org"}}})
+    return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
 def render(tpl, out, pt, R, PATH, HOME, ALT, **kw):
     tr = (lambda en, p: p) if pt else (lambda en, p: en)
     html = env.get_template("templates/" + tpl).render(tr=tr, pt=pt, R=R, PATH=PATH, HOME=HOME, ALT=ALT, BASE=BASE, MAIL=MAIL,
-        products=cozy_products(tr), faq=cozy_faq(tr), **home_data(tr, pt), **kw)
+        products=cozy_products(tr), soon_products=cozy_soon(tr), faq=cozy_faq(tr), LD=jsonld(tpl, tr, pt, PATH), **home_data(tr, pt), **kw)
+    assert html.count("gc.zgo.at/count.js") == 1, out
     p = os.path.join(ROOT, out); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
     open(p, "w").write(html); print("wrote", out, len(html))
 
@@ -122,3 +203,19 @@ render("home.html", "index.html", False, "", "", "./", "pt/")
 render("home.html", "pt/index.html", True, "../", "pt/", "./", "../")
 render("cozyfaith.html", "cozyfaith/index.html", False, "../", "cozyfaith/", "../", "../pt/cozyfaith/")
 render("cozyfaith.html", "pt/cozyfaith/index.html", True, "../../", "pt/cozyfaith/", "../", "../../cozyfaith/")
+
+# sitemap.xml + robots.txt (GitHub Pages project site: robots.txt here lives at /cozyfaithstudio/robots.txt,
+# which crawlers don't read at the domain root; it still points to the sitemap for anyone who looks)
+import datetime
+today = datetime.date.today().isoformat()
+pairs = [("", "pt/"), ("cozyfaith/", "pt/cozyfaith/")]
+urls = []
+for en, ptp in pairs:
+    for loc in (en, ptp):
+        urls.append("  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n"
+                    "    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"%s%s\"/>\n"
+                    "    <xhtml:link rel=\"alternate\" hreflang=\"pt-BR\" href=\"%s%s\"/>\n"
+                    "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"%s%s\"/>\n  </url>" % (BASE, loc, today, BASE, en, BASE, ptp, BASE, en))
+open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % BASE)
+print("wrote sitemap.xml, robots.txt")

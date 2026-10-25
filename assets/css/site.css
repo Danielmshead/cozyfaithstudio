@@ -293,3 +293,12 @@ footer nav a:hover{background:rgba(255,255,255,.08)}
 }
 @media (max-width:600px){.features{grid-template-columns:1fr 1fr;gap:12px;margin-top:-44px}.feat{padding:18px 16px}.feat .ic{width:40px;height:40px;border-radius:12px}.feat strong{font-size:1.15rem}.feat span{font-size:.86rem}}
 @media (max-width:979px){.scroll-cue{display:none}}
+
+/* per-product license + coming-soon cards */
+.lic-note{font-size:.84rem;line-height:1.5;color:var(--muted);margin:0 0 4px}
+.soon-head{margin-top:clamp(56px,7vw,96px)}
+.soon-title{font:500 clamp(1.9rem,1.5rem + 1.4vw,2.7rem)/1.1 var(--serif);margin:0 0 .4em}
+.soon-title em{color:var(--burg)}
+.pcard.is-soon{background:linear-gradient(180deg,var(--paper),var(--sand))}
+.soon-badge{display:inline-flex;align-items:center;gap:8px;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--burg)}
+.soon-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,154,74,.22)}
