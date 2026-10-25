@@ -1,0 +1,104 @@
+{
+  "brand": "Takemi Studio",
+  "fonts": {
+    "display": "Bricolage Grotesque",
+    "body": "Geist",
+    "mono": "Geist Mono",
+    "cozyfaith_display": "Cormorant Garamond",
+    "cozyfaith_body": "Inter"
+  },
+  "light": {
+    "--bg": "#f5f3ee",
+    "--bg-2": "#ece9e1",
+    "--surface": "#ffffff",
+    "--line": "#e2dfd6",
+    "--muted": "#5d5c66",
+    "--ink-2": "#2b2b31",
+    "--ink": "#111114",
+    "--acc": "#ff5b2e"
+  },
+  "dark": {
+    "--bg": "#0b0b0e",
+    "--bg-2": "#111116",
+    "--surface": "#15151b",
+    "--line": "#27272f",
+    "--muted": "#a19faa",
+    "--ink-2": "#dedbd3",
+    "--ink": "#f3f1ec",
+    "--mark": "#22222a"
+  },
+  "lines": {
+    "cozyfaith": {
+      "name_en": "CozyFaith",
+      "name_pt": "CozyFaith",
+      "accent": "#7a2335",
+      "css_var": "--wine",
+      "text_on_paper_proposal": "#7a2335",
+      "contrast_on_paper": 8.94,
+      "contrast_on_night": 1.98,
+      "text_on_accent": "#ffffff"
+    },
+    "kids": {
+      "name_en": "Kids & Nursery",
+      "name_pt": "Infantil",
+      "accent": "#5b8def",
+      "css_var": "--sky",
+      "text_on_paper_proposal": "#456bb6",
+      "contrast_on_paper": 2.91,
+      "contrast_on_night": 6.08,
+      "text_on_accent": "#111114"
+    },
+    "pixel": {
+      "name_en": "Pixel & Streamer",
+      "name_pt": "Pixel e Streamer",
+      "accent": "#6c5cff",
+      "css_var": "--iris",
+      "text_on_paper_proposal": "#6355eb",
+      "contrast_on_paper": 4.11,
+      "contrast_on_night": 4.32,
+      "text_on_accent": "#ffffff"
+    },
+    "cellgroup": {
+      "name_en": "Cell group",
+      "name_pt": "Célula kids",
+      "accent": "#f2b33d",
+      "css_var": "--sun",
+      "text_on_paper_proposal": "#886422",
+      "contrast_on_paper": 1.68,
+      "contrast_on_night": 10.57,
+      "text_on_accent": "#111114"
+    },
+    "sports": {
+      "name_en": "Sports",
+      "name_pt": "Esportes",
+      "accent": "#14a37f",
+      "css_var": "--jade",
+      "text_on_paper_proposal": "#0f7c61",
+      "contrast_on_paper": 2.88,
+      "contrast_on_night": 6.15,
+      "text_on_accent": "#111114"
+    },
+    "floral": {
+      "name_en": "Floral · for moms",
+      "name_pt": "Floral · para mães",
+      "accent": "#e57fa6",
+      "css_var": "--rose",
+      "text_on_paper_proposal": "#9c5671",
+      "contrast_on_paper": 2.39,
+      "contrast_on_night": 7.41,
+      "text_on_accent": "#111114"
+    }
+  },
+  "cozyfaith_palette": {
+    "night": "#140a0f",
+    "wine": "#3a1720",
+    "burgundy": "#7a2335",
+    "gold": "#c89a4a",
+    "gold_light": "#e4c487",
+    "gold_pale": "#f6e3bb",
+    "cream": "#fbf7f0",
+    "sand": "#f3eadb",
+    "ink": "#231c18",
+    "sage": "#3e5a37"
+  }
+}

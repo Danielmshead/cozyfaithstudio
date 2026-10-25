@@ -4,7 +4,9 @@
 @font-face{font-family:"Geist Mono";src:url(../fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --bg:#f5f3ee;--bg-2:#ecE9e1;--surface:#ffffff;--surface-2:#faf9f6;--ink:#111114;--ink-2:#2b2b31;--muted:#5d5c66;--line:#e2dfd6;--mark:#111114;
-  --acc:#ff5b2e;--acc-ink:#fff;--iris:#6c5cff;--jade:#14a37f;--sun:#f2b33d;--sky:#5b8def;--rose:#e57fa6;--wine:#7a2335;
+  --acc:#ff5b2e;--acc-ink:#111114; /* ink on persimmon = 6.09:1 (white was 3.09:1) */
+  --cf-acc:#7a2335; /* CozyFaith line accent on the Takemi home (brand kit wine). Previous site gold: #b8893b */
+  --iris:#6c5cff;--jade:#14a37f;--sun:#f2b33d;--sky:#5b8def;--rose:#e57fa6;--wine:#7a2335;
   --glass:rgba(255,255,255,.72);--shadow:0 1px 2px rgba(17,17,20,.04),0 10px 30px -14px rgba(17,17,20,.18);--shadow-l:0 2px 6px rgba(17,17,20,.05),0 30px 70px -28px rgba(17,17,20,.35);
   --display:"Bricolage","Bricolage Grotesque",system-ui,sans-serif;--sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --max:1240px;--r:24px;--ease:cubic-bezier(.2,.7,.2,1);
@@ -40,8 +42,8 @@ p{margin:0 0 1em;text-wrap:pretty}
 .nav .bar{pointer-events:auto;display:flex;align-items:center;gap:12px;height:64px;padding:0 10px 0 16px;border-radius:20px;background:var(--glass);backdrop-filter:saturate(1.5) blur(18px);-webkit-backdrop-filter:saturate(1.5) blur(18px);box-shadow:inset 0 0 0 1px var(--line),0 10px 30px -20px rgba(0,0,0,.4);transition:box-shadow .3s,background .3s}
 .nav.solid .bar{box-shadow:inset 0 0 0 1px var(--line),var(--shadow-l)}
 .brand{display:flex;align-items:center;color:var(--ink);text-decoration:none;margin-right:auto;position:relative;z-index:2}
-.tlogo{height:38px;width:auto}.tlogo .m{fill:var(--mark)}
-:root[data-theme="dark"] .tlogo .m{stroke:#3a3a44;stroke-width:1.5}
+.tlogo{height:38px;width:auto;color:var(--ink)}
+.tlogo .tk-mark{fill:currentColor;stroke:none} /* figures are cut-outs: never use var(--mark) here */
 .links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
 .links a{display:block;padding:9px 13px;border-radius:12px;text-decoration:none;font-size:.92rem;font-weight:500;color:var(--ink-2);transition:background .2s,color .2s}
 .links a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
@@ -74,7 +76,7 @@ body.lock{overflow:hidden}
 .btn:active{transform:scale(.98)}
 .btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
 .btn:hover::after{transform:translateX(120%)}
-.btn-acc{background:var(--acc);color:#fff}.btn-acc:hover{box-shadow:0 16px 34px -14px color-mix(in srgb,var(--acc) 80%,transparent)}
+.btn-acc{background:var(--acc);color:var(--acc-ink)}.btn-acc:hover{box-shadow:0 16px 34px -14px color-mix(in srgb,var(--acc) 80%,transparent)}
 .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .btn-sm{min-height:44px;padding:11px 18px;font-size:.9rem;border-radius:13px}
 
@@ -87,6 +89,8 @@ body.lock{overflow:hidden}
 .mesh i:nth-child(3){width:30vw;height:30vw;max-width:420px;max-height:420px;background:var(--jade);left:-8%;bottom:-14%;animation-delay:-11s;opacity:.32}
 :root[data-theme="dark"] .mesh i{opacity:.34}
 @keyframes blob{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-6%,5%,0) scale(1.12)}100%{transform:translate3d(5%,-4%,0) scale(.95)}}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(../hero-bg.svg) center/cover no-repeat;opacity:.9}
+:root[data-theme="dark"] .hero-bg{opacity:.6}
 .gridbg{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%);opacity:.7}
 .hero-grid{display:grid;gap:56px;align-items:center}
 .hero h1{font-size:var(--fs-4);line-height:.95;letter-spacing:-.05em;margin-bottom:.32em}
@@ -142,7 +146,7 @@ section{position:relative;padding:clamp(76px,9vw,132px) 0}
 .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem}
 .go svg{width:18px;height:18px;transition:transform .3s var(--ease)}
 .lcard:hover .go svg{transform:translateX(4px)}
-.lcard.cf{--a:#b8893b;background:linear-gradient(160deg,#2a1219,#120a0e);color:#f6ecdf;box-shadow:var(--shadow-l)}
+.lcard.cf{--a:var(--cf-acc);background:linear-gradient(160deg,#2a1219,#120a0e);color:#f6ecdf;box-shadow:var(--shadow-l)}
 .lcard.cf .lbody p{color:rgba(246,236,223,.75)}.lcard.cf .status{color:#f3d9a4}
 .lcard.cf .lmedia{background:#1a0d12}
 .lcard.kids{--a:var(--sky)}.lcard.px{--a:var(--iris)}.lcard.cg{--a:var(--sun)}.lcard.sp{--a:var(--jade)}.lcard.fl{--a:var(--rose)}
@@ -247,3 +251,12 @@ footer{padding:56px 0 34px;border-top:1px solid var(--line);font-size:.92rem}
 .sec-px .pth img{object-fit:contain;background:#fff}
 .contact .mesh i{opacity:.26}:root[data-theme="dark"] .contact .mesh i{opacity:.2}
 @media (max-width:699px){.lcard .lmedia:has(.lart){aspect-ratio:3/1}.lart svg{width:auto;height:58%}}
+
+/* brand kit line art */
+.lmedia picture{display:contents}
+.hero .mesh i{opacity:.32}:root[data-theme="dark"] .hero .mesh i{opacity:.22}
+@media (max-width:1039px){.lcard.cf .lmedia{aspect-ratio:4/3}}
+/* compact nav for the wider brand-kit wordmark */
+@media (max-width:420px){.nav .bar{padding:0 6px 0 10px;gap:4px}.tools{gap:4px}.lang a{min-width:32px;padding:0 4px}.icon-btn{width:40px;height:40px}.burger span{left:11px;right:11px}.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:25px}}
+@media (max-width:380px){.tlogo{height:28px}}
+@media (max-width:340px){.tools{gap:2px}.tlogo{height:24px}.lang a{min-width:28px}.icon-btn{width:36px;height:36px}.burger span{left:10px;right:10px}.burger span:nth-child(1){top:11px}.burger span:nth-child(2){top:17px}.burger span:nth-child(3){top:23px}}
