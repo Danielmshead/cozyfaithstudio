@@ -1,4 +1,5 @@
 {%- macro pcard(p, wide=False, d=0) -%}
+{%- set gc = {"astro":("notify-kids-astronaut","Notify me: Little Astronaut prints"),"pk":("notify-kids-kaiju","Notify me: Tiny Kaiju pixel prints"),"tk":("notify-pixel","Notify me: Tiny Kaiju emote & badge pack"),"rt":("notify-cellgroup","Notify me: kids cell-group curriculum")}[p.id] -%}
 <article class="pcard rv{% if wide %} wide{% endif %}" style="--d:{{ d }}s" id="p-{{ p.id }}" aria-labelledby="t-{{ p.id }}">
   <div class="pmedia">
     <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.g }}" data-i="0" aria-label="{{ tr('View %d previews: '|format(p.imgs|length),'Ver %d prévias: '|format(p.imgs|length)) }}{{ p.plain }}">
@@ -18,7 +19,7 @@
     <p class="lic-note">{{ p.lic }}</p>
     <div class="pfoot">
       <span class="soon">{{ tr("Coming soon","Em breve") }}</span>
-      <a class="btn btn-sm" href="{{ p.mail }}"><svg aria-hidden="true"><use href="#i-bell"/></svg>{{ tr("Notify me","Quero ser avisado") }}</a>
+      <a class="btn btn-sm" href="{{ p.mail }}" data-goatcounter-click="{{ gc[0] }}" data-goatcounter-title="{{ gc[1] }}"><svg aria-hidden="true"><use href="#i-bell"/></svg>{{ tr("Notify me","Quero ser avisado") }}</a>
     </div>
   </div>
 </article>
@@ -85,8 +86,8 @@
     </nav>
     <div class="tools">
       <div class="lang" role="group" aria-label="{{ tr('Language','Idioma') }}">
-        <a href="{{ ALT if pt else './' }}" hreflang="en" lang="en" {% if not pt %}aria-current="true"{% endif %} aria-label="English">EN</a>
-        <a href="{{ './' if pt else ALT }}" hreflang="pt-BR" lang="pt-BR" {% if pt %}aria-current="true"{% endif %} aria-label="Português">PT</a>
+        <a href="{{ ALT if pt else './' }}" data-goatcounter-click="lang-to-en" data-goatcounter-title="Language toggle (nav): English" hreflang="en" lang="en" {% if not pt %}aria-current="true"{% endif %} aria-label="English">EN</a>
+        <a href="{{ './' if pt else ALT }}" data-goatcounter-click="lang-to-pt" data-goatcounter-title="Language toggle (nav): Português" hreflang="pt-BR" lang="pt-BR" {% if pt %}aria-current="true"{% endif %} aria-label="Português">PT</a>
       </div>
       <button class="icon-btn theme" type="button" aria-label="{{ tr('Dark theme','Tema escuro') }}" aria-pressed="false"><svg class="sun" aria-hidden="true"><use href="#i-moon"/></svg><svg class="moon" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ tr('Open menu','Abrir menu') }}" data-open="{{ tr('Open menu','Abrir menu') }}" data-close="{{ tr('Close menu','Fechar menu') }}"><span></span><span></span><span></span></button>
@@ -139,7 +140,7 @@
         <p>{{ tr("Each line has its own look and its own audience. CozyFaith Studio is open now; the others are being finished and will open soon.","Cada linha tem a sua identidade e o seu público. O CozyFaith Studio já está aberto; as outras estão em fase final e abrem em breve.") }}</p>
       </div>
       <div class="lines">
-        <a class="lcard cf rv" href="cozyfaith/">
+        <a class="lcard cf rv" href="cozyfaith/" data-goatcounter-click="card-cozyfaith" data-goatcounter-title="Line card: CozyFaith Studio">
           <div class="lmedia"><picture><source media="(min-width:1040px)" type="image/webp" srcset="{{ R }}assets/img/line-cozyfaith-16x9-960.webp 960w, {{ R }}assets/img/line-cozyfaith-16x9-1920.webp 1920w" sizes="440px"><source type="image/webp" srcset="{{ R }}assets/img/line-cozyfaith-4x3-480.webp 480w, {{ R }}assets/img/line-cozyfaith-4x3-960.webp 960w, {{ R }}assets/img/line-cozyfaith-4x3-1600.webp 1600w" sizes="(min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-cozyfaith-4x3-960.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
             <span class="status live">{{ tr("Shop open","Loja aberta") }}</span>
@@ -148,7 +149,7 @@
             <span class="go">{{ tr("Visit CozyFaith Studio","Visitar o CozyFaith Studio") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
-        <a class="lcard kids rv" style="--d:.06s" href="#kids">
+        <a class="lcard kids rv" style="--d:.06s" href="#kids" data-goatcounter-click="card-kids" data-goatcounter-title="Line card: Kids &amp; Nursery">
           <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/line-kids-480.webp 480w, {{ R }}assets/img/line-kids-960.webp 960w, {{ R }}assets/img/line-kids-1600.webp 1600w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-kids-960.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
             <span class="status">{{ tr("Coming soon","Em breve") }}</span>
@@ -157,7 +158,7 @@
             <span class="go">{{ tr("See the prints","Ver os quadros") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
-        <a class="lcard px rv" href="#pixel">
+        <a class="lcard px rv" href="#pixel" data-goatcounter-click="card-pixel" data-goatcounter-title="Line card: Pixel &amp; Streamer">
           <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/line-pixel-480.webp 480w, {{ R }}assets/img/line-pixel-960.webp 960w, {{ R }}assets/img/line-pixel-1600.webp 1600w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-pixel-960.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
             <span class="status">{{ tr("Coming soon","Em breve") }}</span>
@@ -166,7 +167,7 @@
             <span class="go">{{ tr("See the pack","Ver o pack") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
-        <a class="lcard cg rv" style="--d:.06s" href="#cellgroup">
+        <a class="lcard cg rv" style="--d:.06s" href="#cellgroup" data-goatcounter-click="card-cellgroup" data-goatcounter-title="Line card: Kids cell group">
           <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/line-cellgroup-480.webp 480w, {{ R }}assets/img/line-cellgroup-960.webp 960w, {{ R }}assets/img/line-cellgroup-1600.webp 1600w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-cellgroup-960.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
             <span class="status">{{ tr("Pilot · coming soon","Piloto · em breve") }}</span>
@@ -175,7 +176,7 @@
             <span class="go">{{ tr("See the pilot","Ver o piloto") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
-        <a class="lcard sp rv" style="--d:.12s" href="{{ soon.sports }}">
+        <a class="lcard sp rv" style="--d:.12s" href="{{ soon.sports }}" data-goatcounter-click="notify-sports" data-goatcounter-title="Notify me: Sports line (card)">
           <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-ball"/></svg></div></div>
           <div class="lbody">
             <span class="status">{{ tr("Coming soon","Em breve") }}</span>
@@ -184,7 +185,7 @@
             <span class="go mail-go">{{ tr("Notify me by email","Quero ser avisado por e-mail") }} <svg aria-hidden="true"><use href="#i-mail"/></svg></span>
           </div>
         </a>
-        <a class="lcard fl half rv" href="{{ soon.floral }}">
+        <a class="lcard fl half rv" href="{{ soon.floral }}" data-goatcounter-click="notify-floral" data-goatcounter-title="Notify me: Floral / for moms line (card)">
           <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-flower"/></svg></div></div>
           <div class="lbody">
             <span class="status">{{ tr("Coming soon","Em breve") }}</span>
@@ -193,7 +194,7 @@
             <span class="go mail-go">{{ tr("Notify me by email","Quero ser avisado por e-mail") }} <svg aria-hidden="true"><use href="#i-mail"/></svg></span>
           </div>
         </a>
-        <a class="lcard half notify rv" style="--d:.06s" href="{{ notify_general }}">
+        <a class="lcard half notify rv" style="--d:.06s" href="{{ notify_general }}" data-goatcounter-click="notify-general" data-goatcounter-title="Notify me: new lines (card)">
           <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-bell"/></svg></div></div>
           <div class="lbody">
             <span class="status">{{ tr("Stay in the loop","Fique por dentro") }}</span>
@@ -278,7 +279,7 @@
     <div class="fgrid">
       <a class="brand" href="#top" aria-label="Takemi Studio">{% include "partials/takemi_logo.svg" %}</a>
       <nav aria-label="{{ tr('Footer','Rodapé') }}">
-        <a href="cozyfaith/">CozyFaith Studio</a><a href="#kids">{{ tr("Kids &amp; Nursery","Infantil") }}</a><a href="#pixel">{{ tr("Pixel &amp; Streamer","Pixel e Streamer") }}</a><a href="#cellgroup">{{ tr("Cell group","Célula kids") }}</a><a href="{{ ALT }}" lang="{{ 'en' if pt else 'pt-BR' }}">{{ tr("Português","English") }}</a><a href="mailto:{{ MAIL }}">{{ MAIL }}</a>
+        <a href="cozyfaith/">CozyFaith Studio</a><a href="#kids">{{ tr("Kids &amp; Nursery","Infantil") }}</a><a href="#pixel">{{ tr("Pixel &amp; Streamer","Pixel e Streamer") }}</a><a href="#cellgroup">{{ tr("Cell group","Célula kids") }}</a><a href="{{ ALT }}" lang="{{ 'en' if pt else 'pt-BR' }}" data-goatcounter-click="{{ 'lang-to-en' if pt else 'lang-to-pt' }}" data-goatcounter-title="Language link (footer)">{{ tr("Português","English") }}</a><a href="mailto:{{ MAIL }}">{{ MAIL }}</a>
       </nav>
     </div>
     <p class="legal">{{ tr("© 2026 Takemi Studio. Original designs; artwork made with AI assistance is reviewed, finished by hand and labeled. Images on this site are product previews.","© 2026 Takemi Studio. Artes originais; o que é feito com auxílio de IA é revisado, finalizado à mão e identificado. As imagens deste site são prévias dos produtos.") }}</p>
@@ -293,5 +294,6 @@
   <button class="prev" type="button" aria-label="{{ tr('Previous image','Imagem anterior') }}"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
   <button class="next" type="button" aria-label="{{ tr('Next image','Próxima imagem') }}"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
 </dialog>
+<script data-goatcounter="https://takemistudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

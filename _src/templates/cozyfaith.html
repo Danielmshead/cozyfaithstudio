@@ -57,8 +57,8 @@
         <li><a href="#about">{{ tr("About","Sobre") }}</a></li>
         <li><a href="#license">{{ tr("License &amp; FAQ","Licença e dúvidas") }}</a></li>
         <li><a href="#contact">{{ tr("Contact","Contato") }}</a></li>
-        <li><a href="{{ ALT }}" hreflang="{{ 'en' if pt else 'pt-BR' }}" lang="{{ 'en' if pt else 'pt-BR' }}">{{ tr("Português","English") }}</a></li>
-        <li><a class="cta-link" href="https://payhip.com/CozyFaithStudio" rel="noopener">{{ tr("Shop on Payhip","Loja no Payhip") }}</a></li>
+        <li><a href="{{ ALT }}" hreflang="{{ 'en' if pt else 'pt-BR' }}" lang="{{ 'en' if pt else 'pt-BR' }}" data-goatcounter-click="{{ 'lang-to-en' if pt else 'lang-to-pt' }}" data-goatcounter-title="Language link (CozyFaith nav)">{{ tr("Português","English") }}</a></li>
+        <li><a class="cta-link" href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-nav" data-goatcounter-title="Payhip shop (CozyFaith nav)">{{ tr("Shop on Payhip","Loja no Payhip") }}</a></li>
       </ul>
     </nav>
   </div>
@@ -77,7 +77,7 @@
         <p class="lead rv" style="--d:.16s">{{ tr("Original watercolor clipart, printables and craft cut files inspired by Scripture, hymns and prayer. Made for crafters, churches, families, teachers and small shops.","Clipart em aquarela, imprimíveis e arquivos de corte originais, inspirados nas Escrituras, nos hinos e na oração. Feitos para artesãs, igrejas, famílias, professores e pequenos negócios.") }}</p>
         <div class="ctas rv" style="--d:.24s">
           <a class="btn btn-gold" href="#shop">{{ tr("Browse designs","Ver os produtos") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="https://payhip.com/CozyFaithStudio" rel="noopener">{{ tr("Visit the Payhip shop","Visitar a loja no Payhip") }}</a>
+          <a class="btn btn-ghost" href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-hero" data-goatcounter-title="Payhip shop (CozyFaith hero)">{{ tr("Visit the Payhip shop","Visitar a loja no Payhip") }}</a>
         </div>
         <blockquote class="verse rv" style="--d:.32s"{% if pt %} lang="en"{% endif %}>“Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.”<cite>Matthew 5:16 · KJV</cite></blockquote>
       </div>
@@ -137,14 +137,14 @@
             <ul class="specs">{% for s in p.specs %}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
             <div class="buy">
               <span class="price">${{ p.price }}<small>USD</small></span>
-              <a class="btn" href="{{ p.url }}" rel="noopener">{{ tr("Buy on Payhip","Comprar no Payhip") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn" href="{{ p.url }}" rel="noopener" data-goatcounter-click="buy-{{ {'faith':'cozy-faith-christmas','coloring':'coloring-pages','ornaments':'ornament-svg-bundle'}[p.id] }}" data-goatcounter-title="Buy on Payhip: {{ p.plain }}">{{ tr("Buy on Payhip","Comprar no Payhip") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         {%- endfor %}
       </div>
       <p class="fine">{{ tr("Secure checkout and instant download are handled by Payhip.","O pagamento seguro e o download imediato são feitos pelo Payhip.") }}</p>
-      <div class="shop-all rv"><a class="btn btn-line" href="https://payhip.com/CozyFaithStudio" rel="noopener">{{ tr("See everything in the Payhip shop","Ver tudo na loja do Payhip") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <div class="shop-all rv"><a class="btn btn-line" href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-all" data-goatcounter-title="Payhip shop (see everything)">{{ tr("See everything in the Payhip shop","Ver tudo na loja do Payhip") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>
 
@@ -225,7 +225,7 @@
     <div class="f-grid">
       <img src="{{ R }}assets/logo-light.svg" alt="CozyFaith Studio" width="156" height="48" loading="lazy">
       <nav aria-label="{{ tr('Footer','Rodapé') }}">
-        <a href="{{ HOME }}">Takemi Studio</a><a href="#shop">{{ tr("Designs","Produtos") }}</a><a href="#license">{{ tr("License &amp; FAQ","Licença e dúvidas") }}</a><a href="https://payhip.com/CozyFaithStudio" rel="noopener">{{ tr("Payhip shop","Loja no Payhip") }}</a><a href="{{ ALT }}" lang="{{ 'en' if pt else 'pt-BR' }}">{{ tr("Português","English") }}</a><a href="mailto:head.dev.gg@gmail.com">head.dev.gg@gmail.com</a>
+        <a href="{{ HOME }}">Takemi Studio</a><a href="#shop">{{ tr("Designs","Produtos") }}</a><a href="#license">{{ tr("License &amp; FAQ","Licença e dúvidas") }}</a><a href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-footer" data-goatcounter-title="Payhip shop (CozyFaith footer)">{{ tr("Payhip shop","Loja no Payhip") }}</a><a href="{{ ALT }}" lang="{{ 'en' if pt else 'pt-BR' }}" data-goatcounter-click="{{ 'lang-to-en' if pt else 'lang-to-pt' }}" data-goatcounter-title="Language link (CozyFaith footer)">{{ tr("Português","English") }}</a><a href="mailto:head.dev.gg@gmail.com">head.dev.gg@gmail.com</a>
       </nav>
     </div>
     <p class="legal">{{ tr("© 2026 Takemi Studio. CozyFaith Studio is a Takemi Studio line. Original AI-assisted designs, finished by hand. Images on this site are watermarked previews. Scripture quotations are from the King James Version (public domain).","© 2026 Takemi Studio. CozyFaith Studio é uma linha do Takemi Studio. Artes originais feitas com auxílio de IA e finalizadas à mão. As imagens deste site são prévias com marca d’água. As citações bíblicas são da King James Version (domínio público).") }}</p>
@@ -240,5 +240,6 @@
   <button class="prev" type="button" aria-label="{{ tr('Previous image','Imagem anterior') }}"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
   <button class="next" type="button" aria-label="{{ tr('Next image','Próxima imagem') }}"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
 </dialog>
+<script data-goatcounter="https://takemistudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
