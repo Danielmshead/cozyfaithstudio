@@ -1,9 +1,29 @@
-{#- Christmas 2026 shared macros. Import with: {% from "partials/xmas.html" import buybtn, xcard with context %} -#}
+{#- Christmas 2026 shared macros. Import with: {% from "partials/xmas.html" import buybtn, xcard, wallopts with context %} -#}
 {%- macro buybtn(p, where) -%}
-{%- if p.url -%}
-<a class="xbtn" href="{{ p.url }}" rel="noopener" data-goatcounter-click="buy-{{ p.slug }}" data-goatcounter-title="Buy on Payhip ({{ where }}): {{ p.plain }}">{{ tr("Buy","Comprar") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+{%- set wall_sub = (' — ' ~ tr('With text','Com texto') ~ ' — ' ~ tr('8×10 in','20×25 cm')) if p.wall else '' -%}
+{%- set get_href = 'mailto:' ~ MAIL ~ '?subject=' ~ (tr('Order: ','Pedido: ') ~ p.plain ~ wall_sub ~ ' (US$ ' ~ p.price ~ ')')|urlencode -%}
+{%- set wattrs -%}{% if p.wall %} data-wall data-slug="{{ p.slug }}" data-mail="{{ MAIL }}" data-pre="{{ tr('Order: ','Pedido: ') }}" data-name="{{ p.plain|e }}" data-price="{{ p.price }}" data-base="{{ p.url }}" data-urls='{{ (p.variants or {})|tojson }}' data-lbuy="{{ tr('Buy','Comprar') }}" data-lget="{{ tr('Get it — $','Quero — US$') }}{{ p.price }}"{% endif %}{%- endset -%}
+{%- set vurl = (p.variants or {}).get('text|8x10') or (p.variants or {}).get('text') or p.url -%}
+{%- if vurl -%}
+<a class="xbtn" href="{{ vurl }}" rel="noopener" data-goatcounter-click="buy-{{ p.slug }}" data-goatcounter-title="Buy on Payhip ({{ where }}): {{ p.plain }}"{{ wattrs }}><span class="xbl">{{ tr("Buy","Comprar") }}</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 {%- else -%}
-<a class="xbtn xget" href="mailto:{{ MAIL }}?subject={{ (tr('Order: ','Pedido: ') ~ p.plain ~ ' (US$ ' ~ p.price ~ ')')|urlencode }}" data-goatcounter-click="get-{{ p.slug }}" data-goatcounter-title="Get it by email ({{ where }}): {{ p.plain }}">{{ tr("Get it — $","Quero — US$") }}{{ p.price }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="xbtn xget" href="{{ get_href }}" data-goatcounter-click="get-{{ p.slug }}" data-goatcounter-title="Get it by email ({{ where }}): {{ p.plain }}"{{ wattrs }}><span class="xbl">{{ tr("Get it — $","Quero — US$") }}{{ p.price }}</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+{%- endif -%}
+{%- endmacro -%}
+{#- Version (with text / no text) + print size picker for the full-bleed wall art. JS: assets/js/rooms.js -#}
+{%- macro wallopts(p) -%}
+{%- if p.wall -%}
+{%- set SZ = [("8x10", "8×10 in", "20×25 cm"), ("11x14", "11×14 in", "28×35 cm"), ("16x20", "16×20 in", "40×50 cm"), ("18x24", "18×24 in", "45×60 cm"), ("24x36", "24×36 in", "60×90 cm"),
+              ("A4", "A4 · 8.3×11.7 in", "A4 · 21×29,7 cm"), ("A3", "A3 · 11.7×16.5 in", "A3 · 29,7×42 cm"), ("A2", "A2 · 16.5×23.4 in", "A2 · 42×59,4 cm"), ("A1", "A1 · 23.4×33.1 in", "A1 · 59,4×84,1 cm")] -%}
+<div class="wopts" data-k="{{ p.k }}" data-knt="{{ p.knt }}" data-slug="{{ p.slug }}">
+  <div class="vt" role="group" aria-label="{{ tr('Version','Versão') }}: {{ p.plain|e }}">
+    <button type="button" aria-pressed="true" data-v="text" data-l="{{ tr('With text','Com texto') }}">{{ tr("With text","Com texto") }}</button><button type="button" aria-pressed="false" data-v="notext" data-l="{{ tr('No text','Sem texto') }}">{{ tr("No text","Sem texto") }}</button>
+  </div>
+  <label class="sz"><span>{{ tr("Print size","Tamanho") }}</span>
+    <select aria-label="{{ tr('Print size','Tamanho do quadro') }}: {{ p.plain|e }}">{% for v, en, ptl in SZ %}<option value="{{ v }}"{% if loop.first %} selected{% endif %}>{{ tr(en, ptl) }}</option>{% endfor %}</select>
+  </label>
+  <p class="wnote">{{ tr("Same price for every size and version. Your download has all 9 sizes; we note the one you picked.","Mesmo preço para qualquer tamanho e versão. O download traz os 9 tamanhos; anotamos o que você escolheu.") }}</p>
+</div>
 {%- endif -%}
 {%- endmacro -%}
 {%- macro xcard(p, d=0) -%}
@@ -17,6 +37,7 @@
   <div class="xbody">
     <span class="xsub">{{ p.sub }}</span>
     <h4 id="xt-{{ p.id }}">{{ p.name }}</h4>
+    {{ wallopts(p) }}
     <div class="xfoot"><span class="xprice">${{ p.price }}<small>USD</small></span>{{ buybtn(p, "christmas") }}</div>
   </div>
 </article>

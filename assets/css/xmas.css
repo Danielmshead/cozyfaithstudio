@@ -126,3 +126,20 @@
 .xribbon-div{height:10px;background:linear-gradient(90deg,#1f4a35 0 33.3%,#b08a48 33.3% 66.6%,#9b1b30 66.6%);opacity:.9}
 .cf-x .xribbon-div{background:linear-gradient(90deg,#3a1520,#c89a4a 50%,#3a1520)}
 .cf-x .xcount{margin:0 0 16px}
+/* wall art options: version toggle + size picker */
+.wopts{display:grid;gap:8px;margin:10px 0 12px}
+.wopts .vt{display:flex;gap:3px;padding:3px;border-radius:999px;background:rgba(31,42,68,.07);box-shadow:inset 0 0 0 1px rgba(176,138,72,.25)}
+.wopts .vt button{flex:1;min-height:34px;padding:6px 10px;border:0;border-radius:999px;background:transparent;color:inherit;font:600 .76rem/1 Inter,Geist,system-ui,sans-serif;cursor:pointer;opacity:.72;transition:background .2s,opacity .2s,box-shadow .2s,color .2s}
+.wopts .vt button:hover{opacity:1}
+.wopts .vt button[aria-pressed="true"]{opacity:1;background:#7a2335;color:#fff;box-shadow:0 3px 10px -4px rgba(122,35,53,.7)}
+.wopts .vt button:focus-visible,.wopts select:focus-visible{outline:2px solid var(--x-gold,#b08a48);outline-offset:2px}
+.wopts .sz{display:flex;align-items:center;gap:8px;font:600 .74rem/1.2 Inter,Geist,system-ui,sans-serif}
+.wopts .sz span{opacity:.75;white-space:nowrap}
+.wopts select{flex:1;min-width:0;min-height:36px;padding:6px 30px 6px 12px;border-radius:10px;border:1px solid rgba(176,138,72,.45);background:#fffdf8 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212%22%20height%3D%228%22%3E%3Cpath%20d%3D%22M1%201l5%205%205-5%22%20fill%3D%22none%22%20stroke%3D%22%237a2335%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") no-repeat right 11px center;color:#2a2230;font:600 .82rem/1.2 Inter,Geist,system-ui,sans-serif;-webkit-appearance:none;appearance:none;cursor:pointer}
+.wopts .wnote{margin:0;font-size:.72rem;line-height:1.35;opacity:.7}
+.tk-x .wopts .vt button[aria-pressed="true"]{background:var(--x-acc,#d7263d);box-shadow:0 3px 10px -4px rgba(215,38,61,.7)}
+.tk-x .wopts .vt button,.tk-x .wopts .sz,.tk-x .wopts select{font-family:var(--sans)}
+.cf-x .wopts .vt{background:rgba(255,255,255,.06)}
+:root[data-theme="dark"] .wopts select{background-color:#2a2622;color:#f3ece0}
+.is-nt .xmedia img,.is-nt .pmain img{animation:xfade .45s ease}
+@media (max-width:520px){.wopts .vt button{font-size:.72rem;padding:6px 6px}.wopts .wnote{font-size:.68rem}}

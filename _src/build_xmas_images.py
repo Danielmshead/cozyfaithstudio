@@ -1,4 +1,5 @@
-"""Web previews for the Christmas 2026 collections and the Sports/Floral sets (run from repo root).
+"""NOTE: the x-cf/x-ts previews are now made by build_wallart_web.py (v2 full-bleed art); run this one only with: sp fl og
+Web previews for the Christmas 2026 collections and the Sports/Floral sets (run from repo root).
 Sources: /workspace/products/christmas-2026/{print_files,previews}/<design>/"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -20,7 +21,7 @@ IDS = [l.split()[0] for l in """cf01_nativity cf02_star cf03_shepherds cf04_ange
 ts01_santa_portrait ts02_sleigh ts03_santa_forest ts04_cabin ts05_reindeer ts06_fireside ts07_village ts08_truck""".split()]
 only = set(sys.argv[1:])
 for did in IDS:
-    if only and did not in only: continue
+    if did not in only: continue  # v1 watercolor previews: only when named explicitly (v2 lives in build_wallart_web.py)
     short = did.split("_")[0]
     for ed, suf, mock in (("EN", "", "02_frame_mockup.jpg"), ("PT-BR", "-pt", "02_frame_mockup_pt-BR.jpg")):
         k = f"x-{short}{suf}"
@@ -57,20 +58,20 @@ def og(path, pt, cozy):
     sfx = "-pt" if pt else ""
     for j, k in enumerate(ids):
         im = Image.open(f"{OUT}x-{k}{sfx}-1-480.webp").convert("RGB").resize((236, 295), Image.LANCZOS)
-        fr = Image.new("RGB", (im.width + 16, im.height + 16), (255, 255, 255)); fr.paste(im, (8, 8))
+        fr = Image.new("RGB", (im.width + 16, im.height + 16), (176, 138, 72)); fr.paste(im, (8, 8))
         fr = fr.rotate((-5, 2, 6)[j], expand=True, fillcolor=c.getpixel((W - 5, H // 2)), resample=Image.BICUBIC)
         c.paste(fr, (600 + j * 190 - 10, 150 + (40, 0, 60)[j] - 20))
     d = ImageDraw.Draw(c)
     if cozy:
         d.text((60, 120), "CozyFaith Studio", font=F("cormorant_sc", 34), fill=acc)
-        t = ("Natal em aquarela,", "centrado em Cristo") if pt else ("A watercolor Christmas,", "centered on Christ")
+        t = ("Um Natal pintado,", "centrado em Cristo") if pt else ("A painted Christmas,", "centered on Christ")
         d.text((60, 210), t[0], font=F("cormorant", 64), fill=ink); d.text((60, 285), t[1], font=F("cormorant_it", 64), fill=acc)
-        d.text((60, 400), "Presépio e versículos · US$ 2 cada" if pt else "Nativity prints with KJV verses · $2 each", font=F("geist", 26), fill=sub)
+        d.text((60, 400), "Com versículo ou sem texto · US$ 2 cada" if pt else "With a KJV verse or no text · $2 each", font=F("geist", 26), fill=sub)
     else:
         d.text((60, 120), "Takemi Studio", font=F("geist", 30), fill=sub)
-        t = ("Um Natal", "em aquarela.") if pt else ("A watercolor", "Christmas.")
+        t = ("Um Natal", "pintado.") if pt else ("A painted", "Christmas.")
         d.text((60, 190), t[0], font=F("bricolage", 82), fill=ink); d.text((60, 285), t[1], font=F("bricolage", 82), fill=acc)
-        d.text((60, 420), "Presépio e Papai Noel vintage · US$ 2" if pt else "Nativity & vintage Santa prints · $2 each", font=F("geist", 26), fill=sub)
+        d.text((60, 420), "Presépio e Papai Noel vintage · US$ 2" if pt else "Nativity & vintage Santa paintings · $2 each", font=F("geist", 26), fill=sub)
     c.save(path, "JPEG", quality=86, optimize=True, progressive=True); print("og", path)
 if not only or "og" in only:
     og("assets/og-xmas.jpg", False, False); og("assets/og-xmas-pt.jpg", True, False)

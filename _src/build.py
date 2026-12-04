@@ -2,7 +2,7 @@
 Run from the repo root:  python3 _src/build.py"""
 import os, sys, json, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from xmas_data import shop, price_label, xmas
+from xmas_data import shop, price_label, xmas, variant_urls
 from jinja2 import Environment, FileSystemLoader
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -22,6 +22,7 @@ def cozy_products(tr):
 def _priced(items):
     for p in items:
         p["price"] = price_label(p["slug"]); p["url"] = shop(p["slug"])[1]
+        if p.get("wall"): p["variants"] = variant_urls(p["slug"])
     return items
 
 def _cozy_products(tr):
@@ -90,28 +91,28 @@ def cozy_soon(tr):
 def _cozy_soon(tr):
     lic = tr("License: personal use and small church, classroom or homeschool use.","Licença: uso pessoal e uso em igreja pequena, sala de aula ou ensino em casa.")
     return [
-      dict(id="hymn", slug="hymn-prints", plain="Hymns of Faith: 6 Classic Hymn Prints", lic=lic,
+      dict(id="hymn", slug="hymn-prints", plain="Hymns of Faith: 6 Classic Hymn Prints", lic=lic, wall=True, k="hymn", knt="hymn-nt",
         tag=tr("Printable wall art","Quadros para imprimir"), title="Hymns of Faith: <em>6 Classic Hymn Prints</em>",
-        imgs=[("hymn-1", tr("Hymns of Faith cover: six illustrated classic hymn prints (watermarked)","Capa do Hymns of Faith: seis quadros ilustrados de hinos clássicos (com marca d’água)")),
-              ("hymn-2", tr("It Is Well With My Soul print in a frame (watermarked)","Quadro It Is Well With My Soul emoldurado (com marca d’água)")),
-              ("hymn-3", tr("Cream and sage colorways in five print ratios (watermarked)","Versões creme e sálvia em cinco proporções (com marca d’água)"))],
-        desc=tr("Six beloved public-domain hymns, newly typeset over original pastoral illustrations: It Is Well With My Soul, Amazing Grace, Come, Thou Fount, Blessed Assurance, Holy, Holy, Holy and Rock of Ages.",
-                "Seis hinos amados, de domínio público, com nova tipografia sobre ilustrações pastorais originais: It Is Well With My Soul, Amazing Grace, Come, Thou Fount, Blessed Assurance, Holy, Holy, Holy e Rock of Ages."),
-        specs=[tr("6 designs in 2 colorways (cream and sage)","6 artes em 2 versões de cor (creme e sálvia)"),
-               tr("5 print ratios at 300 DPI, up to 24×36 in / A1","5 proporções em 300 DPI, até 60×90 cm / A1"),
-               tr("Print-size guide included","Guia de tamanhos de impressão incluído")],
-        mail=notify(tr("Notify me: Hymns of Faith prints","Quero ser avisado: quadros Hymns of Faith"))),
-      dict(id="risen", slug="he-is-risen", plain="He Is Risen: Matthew 28:6 KJV Wall Art", lic=lic,
-        tag=tr("Easter wall art","Quadro de Páscoa"), title="He Is Risen: <em>Matthew 28:6</em> Wall Art",
-        imgs=[("risen-1", tr("He Is Risen Matthew 28:6 KJV printable wall art cover (watermarked)","Capa do quadro He Is Risen, Mateus 28:6 KJV (com marca d’água)")),
-              ("risen-2", tr("He Is Risen print in a frame (watermarked)","Quadro He Is Risen emoldurado (com marca d’água)")),
-              ("risen-3", tr("Cream and sage colorways in five print ratios (watermarked)","Versões creme e sálvia em cinco proporções (com marca d’água)"))],
-        desc=tr("Matthew 28:6 from the King James Version, “He is not here: for he is risen, as he said”, typeset over an original watercolor of white lilies and the empty tomb.",
-                "Mateus 28:6 na King James Version, “He is not here: for he is risen, as he said”, sobre uma aquarela original de lírios brancos e o túmulo vazio."),
-        specs=[tr("2 colorways (cream and sage)","2 versões de cor (creme e sálvia)"),
-               tr("5 print ratios at 300 DPI, up to 24×36 in / A1","5 proporções em 300 DPI, até 60×90 cm / A1"),
-               tr("Print-size guide included","Guia de tamanhos de impressão incluído")],
-        mail=notify(tr("Notify me: He Is Risen Easter print","Quero ser avisado: quadro He Is Risen"))),
+        imgs=[("hymn-1", tr("Hymns of Faith: six full-bleed hymn paintings (watermarked)","Hymns of Faith: seis pinturas de hinos, borda a borda (com marca d’água)")),
+              ("hymn-2", tr("It Is Well With My Soul print in a frame, no white border (watermarked)","Quadro It Is Well With My Soul emoldurado, sem margem branca (com marca d’água)")),
+              ("hymn-3", tr("Print ratios included: 2:3, 4:5, 11:14 and ISO A (watermarked)","Proporções incluídas: 2:3, 4:5, 11:14 e ISO A (com marca d’água)"))],
+        desc=tr("Six beloved public-domain hymns over new full-bleed paintings in a classic oil style: It Is Well With My Soul (sea at sunrise), Amazing Grace (a valley path), Come, Thou Fount (a forest spring), Blessed Assurance (a wheat field), Holy, Holy, Holy (mountains at dawn) and Rock of Ages (a sea cliff). Choose the version with the hymn lines or the painting alone.",
+                "Seis hinos amados, de domínio público, sobre novas pinturas borda a borda em estilo óleo clássico: It Is Well With My Soul (mar ao nascer do sol), Amazing Grace (um caminho no vale), Come, Thou Fount (uma fonte na floresta), Blessed Assurance (um campo de trigo), Holy, Holy, Holy (montanhas ao amanhecer) e Rock of Ages (um penhasco à beira-mar). Escolha a versão com a letra do hino ou só a pintura."),
+        specs=[tr("6 paintings, each with the hymn lines (English) or with no text","6 pinturas, com a letra do hino (em inglês) ou sem texto"),
+               tr("Full bleed: the painting runs edge to edge, no white border","Borda a borda: a pintura vai até a borda, sem margem branca"),
+               tr("9 sizes at 300 DPI: 8×10 to 24×36 in and A4 to A1","9 tamanhos em 300 DPI: de 20×25 a 60×90 cm e de A4 a A1")],
+        mail=notify(tr("Hymns of Faith prints","Quadros Hymns of Faith"))),
+      dict(id="risen", slug="he-is-risen", plain=tr("He Is Risen: Matthew 28:6 KJV Wall Art","Ele Ressuscitou: quadro de Mateus 28:6"), lic=lic, wall=True, k=tr("risen","risen-pt"), knt="risen-nt",
+        tag=tr("Easter wall art","Quadro de Páscoa"), title=tr("He Is Risen: <em>Matthew 28:6</em> Wall Art","Ele Ressuscitou: <em>Mateus 28:6</em>"),
+        imgs=[(tr("risen-1","risen-pt-1"), tr("He Is Risen Matthew 28:6 KJV painting: empty tomb and white lilies (watermarked)","Quadro Ele Ressuscitou, Mateus 28:6: túmulo vazio e lírios brancos (com marca d’água)")),
+              (tr("risen-2","risen-pt-2"), tr("He Is Risen print in a frame, no white border (watermarked)","Quadro Ele Ressuscitou emoldurado, sem margem branca (com marca d’água)")),
+              (tr("risen-3","risen-pt-3"), tr("Print ratios included: 2:3, 4:5, 11:14 and ISO A (watermarked)","Proporções incluídas: 2:3, 4:5, 11:14 e ISO A (com marca d’água)"))],
+        desc=tr("Matthew 28:6 from the King James Version, “He is not here: for he is risen, as he said”, set into a new full-bleed painting of the empty tomb at sunrise, with white lilies and the three crosses on the hill. Or choose the painting with no text.",
+                "Mateus 28:6, “Ele não está aqui, porque ressuscitou, como havia dito”, dentro de uma nova pintura borda a borda do túmulo vazio ao nascer do sol, com lírios brancos e as três cruzes no monte. Ou escolha a pintura sem texto."),
+        specs=[tr("With the verse (English KJV, plus a Portuguese version) or with no text","Com o versículo (em português e na KJV em inglês) ou sem texto"),
+               tr("Full bleed: the painting runs edge to edge, no white border","Borda a borda: a pintura vai até a borda, sem margem branca"),
+               tr("9 sizes at 300 DPI: 8×10 to 24×36 in and A4 to A1","9 tamanhos em 300 DPI: de 20×25 a 60×90 cm e de A4 a A1")],
+        mail=notify(tr("He Is Risen Easter print","Quadro Ele Ressuscitou"))),
     ]
 
 def cozy_faq(tr):
@@ -225,7 +226,7 @@ def jsonld(tpl, tr, pt, PATH):
         xc = xmas(tr, pt)["xmas_cf"]
         for p in xc:
             if not p["url"]: continue
-            g.append({"@type": "Product", "name": plain(p["name"]) + " · Christian Christmas Watercolor Print", "image": [BASE + "assets/img/%s-1-960.jpg" % p["img"]],
+            g.append({"@type": "Product", "name": plain(p["name"]) + " · Christian Christmas Painting Print", "image": [BASE + "assets/img/%s-1-960.jpg" % p["img"]],
                       "url": BASE + PATH + "#x-" + p["id"], "brand": {"@id": BASE + "cozyfaith/#brand"},
                       "offers": {"@type": "Offer", "price": "%.2f" % float(shop(p["slug"])[0]), "priceCurrency": "USD", "url": p["url"], "availability": "https://schema.org/InStock", "seller": {"@id": BASE + "#org"}}})
         for p in cozy_products(tr) + cozy_soon(tr):
@@ -241,7 +242,7 @@ def render(tpl, out, pt, R, PATH, HOME, ALT, **kw):
     tr = (lambda en, p: p) if pt else (lambda en, p: en)
     data = dict(products=cozy_products(tr), soon_products=cozy_soon(tr), **home_data(tr, pt), **xmas(tr, pt))
     s = "-pt" if pt else ""
-    ROOM = {"hymn-prints": "hymn", "he-is-risen": "risen", "little-astronaut": "astro" + s, "tiny-kaiju-prints": "pk" + s, "sports-set": "sp" + s, "floral-set": "fl" + s}
+    ROOM = {"hymn-prints": "hymn", "he-is-risen": "risen" + s, "little-astronaut": "astro" + s, "tiny-kaiju-prints": "pk" + s, "sports-set": "sp" + s, "floral-set": "fl" + s}
     for v in data.values():
         for p in (v if isinstance(v, list) else [v]):
             if isinstance(p, dict) and p.get("slug") in ROOM: p["room"] = ROOM[p["slug"]]

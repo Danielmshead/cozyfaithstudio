@@ -1,4 +1,4 @@
-{%- from "partials/xmas.html" import buybtn, xcard, xgrid, rooms with context -%}
+{%- from "partials/xmas.html" import buybtn, xcard, xgrid, rooms, wallopts with context -%}
 {%- macro pcard(p, wide=False, d=0) -%}
 <article class="pcard rv{% if wide %} wide{% endif %}" style="--d:{{ d }}s" id="p-{{ p.id }}" aria-labelledby="t-{{ p.id }}">
   <div class="pmedia">
@@ -33,8 +33,8 @@
 {% if not pt %}<script>/* old CozyFaith anchors (#shop, #p-faith…) now live on /cozyfaith/ */(function(h){if(/^#(shop|about|license|faq|p-faith|p-coloring|p-ornaments)$/.test(h))location.replace('cozyfaith/'+h)})(location.hash)</script>
 {% endif %}<script>try{var t=localStorage.getItem('takemi-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <title>{{ tr("Watercolor Christmas Printable Wall Art: Nativity &amp; Vintage Santa Prints · Takemi Studio","Quadros de Natal em Aquarela para Imprimir: Presépio e Papai Noel Vintage · Takemi Studio") }}</title>
-<meta name="description" content="{{ tr('Watercolor-style Christmas printable wall art for $2: Christian nativity prints with KJV verses and vintage Santa prints, 300 DPI up to 24x36 in. Plus kids’ wall art, pixel art, streamer emotes and more.','Quadros de Natal estilo aquarela para imprimir por US$ 2: presépio com versículos e Papai Noel vintage, 300 DPI até 60x90 cm. E também quadros infantis, pixel art, emotes e mais.') }}">
-<meta name="keywords" content="{{ tr('christmas printable wall art, watercolor christmas print, nativity printable, christian christmas wall art, vintage santa print, christmas frame tv art, star of bethlehem print, printable christmas decor','quadro de natal para imprimir, arte de natal aquarela, presépio para imprimir, quadro cristão de natal, papai noel vintage, decoração de natal digital, quadro natal 60x90') }}">
+<meta name="description" content="{{ tr('Painterly, full-bleed Christmas printable wall art for $2: Christian nativity prints with KJV verses and vintage Santa prints, 300 DPI up to 24x36 in. Plus kids’ wall art, pixel art, streamer emotes and more.','Quadros de Natal em pintura clássica, borda a borda, para imprimir por US$ 2: presépio com versículos e Papai Noel vintage, 300 DPI até 60x90 cm. E também quadros infantis, pixel art, emotes e mais.') }}">
+<meta name="keywords" content="{{ tr('christmas printable wall art, vintage christmas painting print, christmas print no text, nativity printable, christian christmas wall art, vintage santa print, christmas frame tv art, star of bethlehem print, printable christmas decor','quadro de natal para imprimir, quadro de natal pintura vintage, quadro de natal sem texto, presépio para imprimir, quadro cristão de natal, papai noel vintage, decoração de natal digital, quadro natal 60x90') }}">
 <link rel="canonical" href="{{ BASE }}{{ PATH }}">
 <link rel="alternate" hreflang="en" href="{{ BASE }}">
 <link rel="alternate" hreflang="pt-BR" href="{{ BASE }}pt/">
@@ -51,14 +51,14 @@
 <meta property="og:site_name" content="Takemi Studio">
 <meta property="og:locale" content="{{ 'pt_BR' if pt else 'en_US' }}">
 <meta property="og:locale:alternate" content="{{ 'en_US' if pt else 'pt_BR' }}">
-<meta property="og:title" content="{{ tr('A watercolor Christmas · Takemi Studio','Um Natal em aquarela · Takemi Studio') }}">
+<meta property="og:title" content="{{ tr('A painted Christmas · Takemi Studio','Um Natal pintado · Takemi Studio') }}">
 <meta property="og:description" content="{{ tr('Christian designs, kids’ wall art, pixel kaiju and streamer packs, and a kids’ small-group curriculum. Original collections designed and curated by Takemi Studio.','Artes cristãs, quadros infantis, pixel art e emotes para streamers, e um currículo para células kids. Coleções originais criadas e selecionadas pelo Takemi Studio.') }}">
 <meta property="og:url" content="{{ BASE }}{{ PATH }}">
 <meta property="og:image" content="{{ BASE }}assets/{{ 'og-xmas-pt.jpg' if pt else 'og-xmas.jpg' }}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ tr('Takemi Studio: watercolor Christmas prints, nativity and vintage Santa','Takemi Studio: quadros de Natal em aquarela, presépio e Papai Noel vintage') }}">
+<meta property="og:image:alt" content="{{ tr('Takemi Studio: painted Christmas prints, nativity and vintage Santa','Takemi Studio: quadros de Natal pintados, presépio e Papai Noel vintage') }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="preload" href="{{ R }}assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -111,14 +111,14 @@
     <div class="wrap hero-grid">
       <div>
         <p class="xmas-ribbon"><i>✦</i>{{ tr("Christmas 2026 · every print $2","Natal 2026 · cada quadro por US$ 2") }}</p><p class="xcount" data-xcount data-one="{{ tr('1 day until Christmas','Falta 1 dia para o Natal') }}" data-many="{{ tr('%d days until Christmas','Faltam %d dias para o Natal') }}" data-day="{{ tr('Merry Christmas!','Feliz Natal!') }}"></p>
-        <h1 id="hero-title" style="margin-top:22px">{% if pt %}<span class="w" style="--i:0">Um</span> <span class="w" style="--i:1">Natal</span> <span class="w hl" style="--i:2">em</span> <span class="w hl" style="--i:3">aquarela.</span>{% else %}<span class="w" style="--i:0">A</span> <span class="w hl" style="--i:1">watercolor</span> <span class="w" style="--i:2">Christmas.</span>{% endif %}</h1>
-        <p class="lead">{{ tr("Two new collections of watercolor-style Christmas wall art: a Christ-centered nativity collection with King James verses, and a cozy vintage Santa collection. Print at home or at any print shop, from 5×7 up to 24×36 in.","Duas coleções novas de quadros de Natal estilo aquarela: uma coleção centrada em Cristo, com o presépio e versículos, e uma coleção aconchegante de Papai Noel vintage. Imprima em casa ou numa gráfica, de 13×18 cm até 60×90 cm.") }}</p>
+        <h1 id="hero-title" style="margin-top:22px">{% if pt %}<span class="w" style="--i:0">Um</span> <span class="w" style="--i:1">Natal</span> <span class="w hl" style="--i:2">em</span> <span class="w hl" style="--i:3">pintura.</span>{% else %}<span class="w" style="--i:0">A</span> <span class="w hl" style="--i:1">painted</span> <span class="w" style="--i:2">Christmas.</span>{% endif %}</h1>
+        <p class="lead">{{ tr("Two new collections of painterly Christmas wall art: a Christ-centered nativity collection with King James verses, and a cozy vintage Santa collection. Every painting runs edge to edge, with or without words. Print at home or at any print shop, from 8×10 up to 24×36 in.","Duas coleções novas de quadros de Natal em pintura clássica: uma coleção centrada em Cristo, com o presépio e versículos, e uma coleção aconchegante de Papai Noel vintage. Cada pintura vai de borda a borda, com ou sem texto. Imprima em casa ou numa gráfica, de 20×25 cm até 60×90 cm.") }}</p>
         <div class="ctas">
           <a class="btn btn-acc" href="#xmas-faith" data-goatcounter-click="hero-xmas-faith" data-goatcounter-title="Hero: Christian Christmas">{{ tr("Christian Christmas","Natal cristão") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="#xmas-santa" data-goatcounter-click="hero-xmas-santa" data-goatcounter-title="Hero: Vintage Santa">{{ tr("Vintage Santa","Papai Noel vintage") }}</a>
         </div>
         <ul class="facts">
-          <li><svg aria-hidden="true"><use href="#i-star"/></svg>{{ tr("16 new watercolor prints","16 quadros novos em aquarela") }}</li>
+          <li><svg aria-hidden="true"><use href="#i-star"/></svg>{{ tr("16 new full-bleed paintings","16 pinturas novas, borda a borda") }}</li>
           <li><svg aria-hidden="true"><use href="#i-down"/></svg>{{ tr("300 DPI, up to 24×36 in","300 DPI, até 60×90 cm") }}</li>
           <li><svg aria-hidden="true"><use href="#i-pen"/></svg>{{ tr("Original Takemi Studio designs","Artes originais do Takemi Studio") }}</li>
           <li><svg aria-hidden="true"><use href="#i-book"/></svg>English + Português</li>
@@ -126,7 +126,7 @@
       </div>
       <div class="xstack" aria-label="{{ tr('Christmas prints','Quadros de Natal') }}">
         <figure class="f1"><img src="{{ R }}assets/img/x-ts01{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Vintage Santa portrait print','Quadro do Papai Noel vintage') }}" width="480" height="600" fetchpriority="high"></figure>
-        <figure class="f2"><img src="{{ R }}assets/img/x-cf01{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Nativity watercolor print with Luke 2:11','Quadro do presépio em aquarela com Lucas 2:11') }}" width="480" height="600" fetchpriority="high"></figure>
+        <figure class="f2"><img src="{{ R }}assets/img/x-cf01{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Nativity painting print with Luke 2:11','Quadro do presépio com Lucas 2:11') }}" width="480" height="600" fetchpriority="high"></figure>
         <figure class="f3"><img src="{{ R }}assets/img/x-ts04{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Cozy snowy cabin print','Quadro da cabana na neve') }}" width="480" height="600"></figure>
       </div>
     </div>
@@ -135,7 +135,7 @@
   <div class="marquee" aria-hidden="true">
     <div class="track">
       {%- for _ in range(2) %}
-      <ul><li>{{ tr("Watercolor Christmas","Natal em aquarela") }}</li><li>{{ tr("Nativity","Presépio") }}</li><li>{{ tr("Vintage Santa","Papai Noel vintage") }}</li><li>CozyFaith Studio</li><li>{{ tr("Kids &amp; Nursery","Quadros infantis") }}</li><li>{{ tr("Pixel Kaiju","Pixel Kaiju") }}</li><li>{{ tr("Streamer emotes","Emotes para streamers") }}</li><li>{{ tr("Kids’ cell group","Célula kids") }}</li><li>{{ tr("Sports","Esportes") }}</li><li>{{ tr("Floral","Floral") }}</li></ul>
+      <ul><li>{{ tr("Painted Christmas","Natal pintado") }}</li><li>{{ tr("Nativity","Presépio") }}</li><li>{{ tr("Vintage Santa","Papai Noel vintage") }}</li><li>CozyFaith Studio</li><li>{{ tr("Kids &amp; Nursery","Quadros infantis") }}</li><li>{{ tr("Pixel Kaiju","Pixel Kaiju") }}</li><li>{{ tr("Streamer emotes","Emotes para streamers") }}</li><li>{{ tr("Kids’ cell group","Célula kids") }}</li><li>{{ tr("Sports","Esportes") }}</li><li>{{ tr("Floral","Floral") }}</li></ul>
       {%- endfor %}
     </div>
   </div>
@@ -148,8 +148,8 @@
     <div class="wrap">
       <div class="xhead rv">
         <p class="xkick">{{ tr("New · Christmas 2026","Novidade · Natal 2026") }}</p>
-        <h2 id="xmas-title">{{ tr("Watercolor Christmas <em>wall art</em>","Quadros de Natal <em>em aquarela</em>") }}</h2>
-        <p>{{ tr("Soft, gallery-style prints for the season, each one $2. Every download has 9 print sizes at 300 DPI (up to 24×36 in and A1), English and Portuguese text versions, an art-only version and a 16:9 file for Frame TVs.","Quadros delicados, com cara de galeria, para a época, cada um por US$ 2. Cada download traz 9 tamanhos em 300 DPI (até 60×90 cm e A1), versões com texto em inglês e em português, uma versão só com a arte e um arquivo 16:9 para TV Frame.") }}</p>
+        <h2 id="xmas-title">{{ tr("Painted Christmas <em>wall art</em>","Quadros de Natal <em>pintados</em>") }}</h2>
+        <p>{{ tr("Gallery-style paintings for the season, each one $2. They run edge to edge with no white border. Pick the version with words or the painting alone, and pick your frame size: 9 sizes at 300 DPI, from 8×10 to 24×36 in and A4 to A1, in English and Portuguese.","Pinturas com cara de galeria para a época, cada uma por US$ 2. Elas vão de borda a borda, sem margem branca. Escolha a versão com texto ou só a pintura e o tamanho da moldura: 9 tamanhos em 300 DPI, de 20×25 a 60×90 cm e de A4 a A1, em português e em inglês.") }}</p>
         <div class="xswitch"><a href="#xmas-faith">✝ {{ tr("Christian Christmas","Natal cristão") }}</a><a href="#xmas-santa">🎅 {{ tr("Vintage Santa","Papai Noel vintage") }}</a></div>
       </div>
       <div class="xsplit" id="xmas-faith">
@@ -275,7 +275,7 @@
         {% endif %}
         {% if xmas_ts %}
         <a class="lcard half xl rv" style="--d:.06s" href="#xmas-santa" data-goatcounter-click="card-holiday" data-goatcounter-title="Line card: Takemi Holiday">
-          <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/x-ts02{{ '-pt' if pt }}-2-1440.webp"><img src="{{ R }}assets/img/x-ts02{{ '-pt' if pt }}-1-960.jpg" alt="{{ tr('Vintage Santa sleigh watercolor print in a frame','Quadro do trenó do Papai Noel em aquarela, emoldurado') }}" width="960" height="1200" loading="lazy" decoding="async"></picture></div>
+          <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/x-ts02{{ '-pt' if pt }}-2-1440.webp"><img src="{{ R }}assets/img/x-ts02{{ '-pt' if pt }}-1-960.jpg" alt="{{ tr('Vintage Santa sleigh painting print','Quadro do trenó do Papai Noel') }}" width="960" height="1200" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
             <span class="status live">$2 · {{ tr("8 prints","8 quadros") }}</span>
             <h3>{{ tr("Takemi Holiday","Takemi Holiday") }}</h3>

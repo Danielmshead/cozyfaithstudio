@@ -4,6 +4,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "products.json"), encoding="utf-8"))["products"]
 def shop(slug):
     c = CFG[slug]; return c["price"], (c.get("payhip_url") or "").strip()
+def variant_urls(slug):
+    """optional per-variant Payhip links: products.json "variants": {"text|8x10": url, "notext": url, ...}"""
+    v = CFG.get(slug, {}).get("variants") or {}
+    return {k: u.strip() for k, u in v.items() if isinstance(u, str) and u.strip()}
 def price_label(slug):
     p = CFG[slug]["price"]; return p[:-3] if p.endswith(".00") else p
 
@@ -28,12 +32,13 @@ TS = [("ts01_santa_portrait","xmas-santa-portrait","Merry Christmas Santa","Papa
 def collection(rows, tr, pt, line):
     out = []
     for did, slug, en, ptn, sub_en, sub_pt in rows:
-        price, url = shop(slug); key = "x-%s%s" % (did.split("_", 1)[0], "-pt" if pt else "")
+        price, url = shop(slug); short = did.split("_", 1)[0]; key = "x-%s%s" % (short, "-pt" if pt else "")
         name = tr(en, ptn)
-        out.append(dict(id=did.split("_", 1)[0], slug=slug, plain=name.replace("&amp;", "&"), name=name, sub=tr(sub_en, sub_pt), price=price_label(slug), url=url, img=key, room=key,
-                        imgs=[(key + "-1", tr("%s watercolor-style Christmas print (watermarked preview)" % en, "Quadro de Natal estilo aquarela %s (prévia com marca d’água)" % ptn)),
-                              (key + "-2", tr("%s print in a frame (watermarked preview)" % en, "Quadro %s emoldurado (prévia com marca d’água)" % ptn)),
-                              (key + "-3", tr("%s as 16:9 Frame TV art (watermarked preview)" % en, "%s em 16:9 para TV Frame (prévia com marca d’água)" % ptn))],
+        out.append(dict(id=short, slug=slug, plain=name.replace("&amp;", "&"), name=name, sub=tr(sub_en, sub_pt), price=price_label(slug), url=url, img=key, room=key,
+                        wall=True, k=key, knt="x-%s-nt" % short, variants=variant_urls(slug),
+                        imgs=[(key + "-1", tr("%s Christmas painting print (watermarked preview)" % en, "Quadro de Natal %s (prévia com marca d’água)" % ptn)),
+                              (key + "-2", tr("%s print in a frame, edge to edge with no white border (watermarked preview)" % en, "Quadro %s emoldurado, borda a borda e sem margem branca (prévia com marca d’água)" % ptn)),
+                              (key + "-3", tr("%s in the print ratios included: 2:3, 4:5, 11:14 and ISO A (watermarked preview)" % en, "%s nas proporções incluídas: 2:3, 4:5, 11:14 e ISO A (prévia com marca d’água)" % ptn))],
                         line=line))
     return out
 def xmas(tr, pt):
