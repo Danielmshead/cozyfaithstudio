@@ -1,0 +1,126 @@
+{
+ "_how_to": "One entry per product. Paste the Payhip listing URL into payhip_url and run `python3 _src/build.py`: the card switches from 'Coming soon / Em breve' to a Buy button (GoatCounter event buy-<slug>). price is shown on the site in USD.",
+ "products": {
+  "cozy-faith-christmas": {
+   "price": "2.00",
+   "payhip_url": "https://payhip.com/b/A2MvY",
+   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+  },
+  "coloring-pages": {
+   "price": "2.00",
+   "payhip_url": "https://payhip.com/b/4oIN0",
+   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+  },
+  "ornament-svg-bundle": {
+   "price": "2.00",
+   "payhip_url": "https://payhip.com/b/YhR7n",
+   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+  },
+  "memory-cards": {
+   "price": "2.00",
+   "payhip_url": "https://payhip.com/b/a1goR",
+   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+  },
+  "abide-prayer-journal": {
+   "price": "2.00",
+   "payhip_url": "https://payhip.com/b/Mo1xY",
+   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+  },
+  "xmas-nativity": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-star": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-shepherds": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-angel": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-wisemen": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-mary": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-manger": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-wreath": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-santa-portrait": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-sleigh": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-santa-forest": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-cabin": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-reindeer": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-fireside": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-village": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "xmas-truck": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "hymn-prints": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "he-is-risen": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "little-astronaut": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "tiny-kaiju-prints": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "tiny-kaiju-emotes": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "rooted-kids-cell-pilot": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "sports-set": {
+   "price": "2.00",
+   "payhip_url": ""
+  },
+  "floral-set": {
+   "price": "2.00",
+   "payhip_url": ""
+  }
+ }
+}

@@ -1,10 +1,12 @@
+{%- from "partials/xmas.html" import buybtn, xcard, xgrid with context -%}
 <!doctype html>
 <html lang="{{ 'pt-BR' if pt else 'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{ tr("Christian Printables: KJV Prayer Journal, Scripture Cards &amp; Christmas Clipart · CozyFaith Studio","Imprimíveis Cristãos: Diário de Oração, Cartões de Versículos e Clipart de Natal · CozyFaith Studio") }}</title>
-<meta name="description" content="{{ tr('Christian printables with KJV verses: a prayer and Bible study journal, 52 scripture memory cards, Christmas watercolor clipart, Bible coloring pages and ornament SVG cut files.','Imprimíveis cristãos com versículos da KJV: diário de oração e estudo bíblico, 52 cartões de memorização, clipart de Natal em aquarela, desenhos bíblicos para colorir e SVGs de enfeites.') }}">
+<title>{{ tr("Christian Christmas Wall Art Printables: Watercolor Nativity &amp; KJV Verse Prints · CozyFaith Studio","Quadros Cristãos de Natal para Imprimir: Presépio em Aquarela e Versículos · CozyFaith Studio") }}</title>
+<meta name="description" content="{{ tr('Christ-centered Christmas wall art for $2: watercolor-style nativity, Star of Bethlehem, shepherds and angel prints with KJV verses (Luke 2:11, Isaiah 9:6, Matthew 1:23), 300 DPI up to 24x36 in. Plus KJV printables, clipart and cut files.','Quadros de Natal centrados em Cristo por US$ 2: presépio, Estrela de Belém, pastores e anjo em estilo aquarela, com versículos (Lucas 2:11, Isaías 9:6, Mateus 1:23), 300 DPI até 60x90 cm. E também imprimíveis, clipart e arquivos de corte cristãos.') }}">
+<meta name="keywords" content="{{ tr('christian christmas wall art, nativity printable, watercolor nativity print, luke 2:11 print, isaiah 9:6 wall art, emmanuel christmas print, star of bethlehem printable, KJV christmas decor','quadro cristão de natal, presépio para imprimir, presépio aquarela, quadro lucas 2:11, isaías 9:6, emanuel deus conosco, estrela de belém, decoração de natal cristã') }}">
 <link rel="canonical" href="{{ BASE }}{{ PATH }}">
 <link rel="alternate" hreflang="en" href="{{ BASE }}cozyfaith/">
 <link rel="alternate" hreflang="pt-BR" href="{{ BASE }}pt/cozyfaith/">
@@ -21,17 +23,18 @@
 <meta property="og:title" content="{{ tr('Christian Printables &amp; KJV Scripture Designs · CozyFaith Studio','Imprimíveis Cristãos e Artes com Versículos KJV · CozyFaith Studio') }}">
 <meta property="og:description" content="{{ tr('A KJV prayer journal, 52 scripture memory cards, Christmas watercolor clipart, Bible coloring pages and ornament SVGs. Original Christian designs by Takemi Studio.','Diário de oração, 52 cartões de versículos KJV, clipart de Natal em aquarela, desenhos bíblicos para colorir e SVGs de enfeites. Artes cristãs originais do Takemi Studio.') }}">
 <meta property="og:url" content="{{ BASE }}{{ PATH }}">
-<meta property="og:image" content="{{ BASE }}assets/{{ 'og-cozyfaith-pt.jpg' if pt else 'og-cozyfaith.jpg' }}">
+<meta property="og:image" content="{{ BASE }}assets/{{ 'og-cozyfaith-xmas-pt.jpg' if pt else 'og-cozyfaith-xmas.jpg' }}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ tr('CozyFaith Studio: Christian printables, clipart and cut files','CozyFaith Studio: imprimíveis, clipart e arquivos de corte cristãos') }}">
+<meta property="og:image:alt" content="{{ tr('CozyFaith Studio: watercolor nativity Christmas prints with KJV verses','CozyFaith Studio: quadros de Natal do presépio em aquarela com versículos') }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="preload" href="{{ R }}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ R }}assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/webp" imagesrcset="{{ R }}assets/img/hero-angel-480.webp 480w, {{ R }}assets/img/hero-angel-960.webp 960w" imagesizes="(min-width:980px) 440px, 78vw">
+<link rel="preload" as="image" type="image/webp" imagesrcset="{{ R }}assets/img/x-cf01{{ '-pt' if pt }}-1-480.webp 480w, {{ R }}assets/img/x-cf01{{ '-pt' if pt }}-1-960.webp 960w" imagesizes="(min-width:980px) 440px, 78vw">
 <link rel="stylesheet" href="{{ R }}assets/css/site.css">
+<link rel="stylesheet" href="{{ R }}assets/css/xmas.css">
 <script src="{{ R }}assets/js/site.js" defer></script>
 <script type="application/ld+json">
 {{ LD }}
@@ -52,6 +55,7 @@
     <nav aria-label="{{ tr('Main','Principal') }}">
       <ul class="links" id="menu">
         <li><a href="{{ HOME }}">← Takemi Studio</a></li>
+        <li><a href="#christmas">{{ tr("Christmas","Natal") }}</a></li>
         <li><a href="#shop">{{ tr("Designs","Produtos") }}</a></li>
         <li><a href="#about">{{ tr("About","Sobre") }}</a></li>
         <li><a href="#license">{{ tr("License &amp; FAQ","Licença e dúvidas") }}</a></li>
@@ -68,23 +72,20 @@
     <div class="hero-bg" aria-hidden="true"><div class="aurora"></div><div class="rays"></div><canvas id="stars"></canvas></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="pill rv"><i>✦</i>{{ tr("A Christian line by Takemi Studio, all year round","Uma linha cristã do Takemi Studio, o ano todo") }}</p>
-        <h1 id="hero-title" class="rv" style="--d:.08s">
-          <span class="sr-only">{{ tr("Faith-filled designs for every season","Arte cheia de fé para todas as estações") }}</span>
-          <span aria-hidden="true">{{ tr("Faith-filled designs for","Arte cheia de fé para") }} <span class="rot" data-words="{{ tr('every season.|your church.|Sunday school.|cards &amp; crafts.|your home.','todas as estações.|a sua igreja.|a escola dominical.|cartões e artesanato.|o seu lar.') }}"><b>{{ tr("every season.","todas as estações.") }}</b></span></span>
-        </h1>
-        <p class="lead rv" style="--d:.16s">{{ tr("Original watercolor clipart, printables and craft cut files inspired by Scripture, hymns and prayer. Made for crafters, churches, families, teachers and small shops.","Clipart em aquarela, imprimíveis e arquivos de corte originais, inspirados nas Escrituras, nos hinos e na oração. Feitos para artesãs, igrejas, famílias, professores e pequenos negócios.") }}</p>
+        <p class="pill rv"><i>✦</i>{{ tr("Christmas 2026 · watercolor nativity prints, $2 each","Natal 2026 · quadros do presépio em aquarela, US$ 2 cada") }}</p>
+        <h1 id="hero-title" class="rv" style="--d:.08s">{{ tr("A watercolor Christmas, <em class='xh'>centered on Christ.</em>","Um Natal em aquarela, <em class='xh'>centrado em Cristo.</em>") }}</h1>
+        <p class="lead rv" style="--d:.16s">{{ tr("Eight new watercolor-style prints of the Christmas story, each paired with a King James verse: the nativity, the Star of Bethlehem, the shepherds, the herald angel, the wise men and more. Print them up to 24×36 in.","Oito quadros novos estilo aquarela com a história do Natal, cada um com um versículo: o presépio, a Estrela de Belém, os pastores, o anjo, os reis magos e mais. Imprima até 60×90 cm.") }}</p>
         <div class="ctas rv" style="--d:.24s">
-          <a class="btn btn-gold" href="#shop">{{ tr("Browse designs","Ver os produtos") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-gold" href="#christmas" data-goatcounter-click="cf-hero-xmas" data-goatcounter-title="CozyFaith hero: Christmas collection">{{ tr("See the Christmas prints","Ver os quadros de Natal") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-hero" data-goatcounter-title="Payhip shop (CozyFaith hero)">{{ tr("Visit the Payhip shop","Visitar a loja no Payhip") }}</a>
         </div>
-        <blockquote class="verse rv" style="--d:.32s"{% if pt %} lang="en"{% endif %}>“Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.”<cite>Matthew 5:16 · KJV</cite></blockquote>
+        <blockquote class="verse rv" style="--d:.32s"{% if pt %} lang="en"{% endif %}>“For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”<cite>Luke 2:11 · KJV</cite></blockquote>
       </div>
       <div class="hero-art rv" style="--d:.2s">
         <div class="halo" aria-hidden="true"></div>
         <div class="frame"><picture>
-          <source type="image/webp" srcset="{{ R }}assets/img/hero-angel-480.webp 480w, {{ R }}assets/img/hero-angel-960.webp 960w" sizes="(min-width:980px) 440px, 78vw">
-          <img src="{{ R }}assets/img/hero-angel-960.jpg" alt="{{ tr('Watercolor herald angel design with the hymn line “Hark the Herald Angels Sing” (watermarked preview)','Arte em aquarela de um anjo com a frase do hino “Hark the Herald Angels Sing” (prévia com marca d’água)') }}" width="960" height="960" fetchpriority="high">
+          <source type="image/webp" srcset="{{ R }}assets/img/x-cf01{{ '-pt' if pt }}-1-480.webp 480w, {{ R }}assets/img/x-cf01{{ '-pt' if pt }}-1-960.webp 960w" sizes="(min-width:980px) 440px, 78vw">
+          <img src="{{ R }}assets/img/x-cf01{{ '-pt' if pt }}-1-960.jpg" alt="{{ tr('Born This Day: watercolor-style nativity print with Luke 2:11 (watermarked preview)','Nasceu o Salvador: quadro do presépio estilo aquarela com Lucas 2:11 (prévia com marca d’água)') }}" width="960" height="1200" fetchpriority="high">
         </picture></div>
         <svg class="star-mark" aria-hidden="true"><use href="#i-bstar"/></svg>
         <div class="chip chip-a" aria-hidden="true"><span class="dot"><svg><use href="#i-book"/></svg></span><span>{{ tr("KJV Scripture","Versículos KJV") }}<small>{{ tr("&amp; public-domain hymns","e hinos de domínio público") }}</small></span></div>
@@ -102,6 +103,20 @@
     </div>
   </div>
 
+  <section id="christmas" class="xband night" aria-labelledby="xmas-title">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="xhead rv">
+        <p class="xkick">{{ tr("New · Christmas 2026","Novidade · Natal 2026") }}</p>
+        <h2 id="xmas-title">{{ tr("The Christmas story in <em>watercolor</em>","A história do Natal em <em>aquarela</em>") }}</h2>
+        <p>{{ tr("Eight Christ-centered prints, $2 each. Every download includes 9 print sizes at 300 DPI (up to 24×36 in and A1), the King James verse in English plus a Portuguese version, an art-only version and a 16:9 Frame TV file.","Oito quadros centrados em Cristo, US$ 2 cada. Cada download traz 9 tamanhos em 300 DPI (até 60×90 cm e A1), o versículo da King James em inglês e uma versão em português, uma versão só com a arte e um arquivo 16:9 para TV Frame.") }}</p>
+        <ul class="xpoints"><li>Luke 2:11</li><li>Matthew 2:10</li><li>Luke 2:8</li><li>Luke 2:14</li><li>Matthew 2:2</li><li>Isaiah 9:6</li><li>Matthew 1:23</li><li>John 1:5</li></ul>
+      </div>
+      {{ xgrid(xmas_cf) }}
+      <p class="xnote">{{ tr("Buttons say “Coming soon” until each print’s checkout page opens. Questions: ","Os botões mostram “Em breve” até a página de compra de cada quadro abrir. Dúvidas: ") }}<a href="mailto:{{ MAIL }}" style="color:inherit">{{ MAIL }}</a></p>
+    </div>
+  </section>
+
   <section id="shop" aria-labelledby="shop-title">
     <div class="wrap">
       <ul class="features" aria-label="{{ tr('What to expect','O que esperar') }}" style="list-style:none;padding:0">
@@ -113,11 +128,11 @@
       <div class="head rv" style="margin-top:clamp(64px,8vw,110px)">
         <p class="eyebrow">{{ tr("Designs","Produtos") }}</p>
         <h2 id="shop-title">{{ tr("The <em>collection</em>","A <em>coleção</em>") }}</h2>
-        <p>{{ tr("Five Christ-centered designs, ready to download: a prayer journal and scripture cards for every day, plus Christmas clipart, coloring pages and cut files. Tap any image to see every preview; the watermark appears only here, not on your files.","Cinco produtos centrados em Cristo, prontos para baixar: um diário de oração e cartões de versículos para o dia a dia, além de clipart, desenhos para colorir e arquivos de corte de Natal. Toque em qualquer imagem para ver todas as prévias. A marca d’água aparece só aqui, nunca nos seus arquivos.") }}</p>
+        <p>{{ tr("Seven more Christ-centered designs, $2 each: a prayer journal and scripture cards for every day, Christmas clipart, coloring pages and cut files, hymn prints and Easter wall art. Tap any image to see every preview; the watermark appears only here, not on your files.","Mais sete produtos centrados em Cristo, US$ 2 cada: um diário de oração e cartões de versículos para o dia a dia, clipart, desenhos para colorir e arquivos de corte de Natal, quadros de hinos e um quadro de Páscoa. Toque em qualquer imagem para ver todas as prévias. A marca d’água aparece só aqui, nunca nos seus arquivos.") }}</p>
         {% if pt %}<p style="font-size:.95rem">Os arquivos desta linha estão em inglês, com versículos da King James Version.</p>{% endif %}
       </div>
       <div class="pgrid">
-        {%- for p in products %}
+        {%- for p in products + soon_products %}
         <article class="pcard rv" style="--d:{{ loop.index0 * 0.08 }}s" id="p-{{ p.id }}" aria-labelledby="t-{{ p.id }}">
           <div class="pmedia">
             <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.id }}" data-i="0" aria-label="{{ tr('View %d previews of '|format(p.imgs|length), 'Ver %d prévias de '|format(p.imgs|length)) }}{{ p.plain }}">
@@ -137,45 +152,17 @@
             <p class="lic-note">{{ p.lic }}</p>
             <div class="buy">
               <span class="price">${{ p.price }}<small>USD</small></span>
+              {%- if p.url %}
               <a class="btn" href="{{ p.url }}" rel="noopener" data-goatcounter-click="buy-{{ p.slug }}" data-goatcounter-title="Buy on Payhip: {{ p.plain }}">{{ tr("Buy on Payhip","Comprar no Payhip") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              {%- else %}
+              {{ buybtn(p, "cozyfaith shop") }}
+              {%- endif %}
             </div>
           </div>
         </article>
         {%- endfor %}
       </div>
       <p class="fine">{{ tr("Secure checkout and instant download are handled by Payhip.","O pagamento seguro e o download imediato são feitos pelo Payhip.") }}</p>
-      <div class="head rv soon-head">
-        <p class="eyebrow">{{ tr("Coming soon","Em breve") }}</p>
-        <h3 class="soon-title">{{ tr("Finished and <em>almost here</em>","Prontos e <em>quase chegando</em>") }}</h3>
-        <p>{{ tr("These designs are done and will open in the shop soon. Tap “Notify me” and we’ll email you when they do.","Estes produtos estão prontos e abrem na loja em breve. Toque em “Quero ser avisado” e mandamos um e-mail quando abrirem.") }}</p>
-      </div>
-      <div class="pgrid soon-grid">
-        {%- for p in soon_products %}
-        <article class="pcard is-soon rv" style="--d:{{ loop.index0 * 0.08 }}s" id="p-{{ p.id }}" aria-labelledby="t-{{ p.id }}">
-          <div class="pmedia">
-            <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.id }}" data-i="0" aria-label="{{ tr('View %d previews of '|format(p.imgs|length), 'Ver %d prévias de '|format(p.imgs|length)) }}{{ p.plain }}">
-              <picture>
-                <source type="image/webp" srcset="{{ R }}assets/img/{{ p.imgs[0][0] }}-480.webp 480w, {{ R }}assets/img/{{ p.imgs[0][0] }}-960.webp 960w" sizes="(min-width:1100px) 380px, (min-width:700px) 46vw, 92vw">
-                <img src="{{ R }}assets/img/{{ p.imgs[0][0] }}-960.jpg" alt="{{ p.imgs[0][1] }}" width="960" height="960" loading="lazy" decoding="async">
-              </picture>
-              <span class="zoom"><svg aria-hidden="true"><use href="#i-zoom"/></svg>{{ tr('View %d previews'|format(p.imgs|length), 'Ver %d prévias'|format(p.imgs|length)) }}</span>
-            </a>
-          </div>
-          <div class="pthumbs">{% for n,a in p.imgs %}<a class="pth" href="{{ R }}assets/img/{{ n }}-1440.webp" data-g="{{ p.id }}" data-i="{{ loop.index0 }}" data-alt="{{ a }}"><img src="{{ R }}assets/img/{{ n }}-240.webp" alt="{{ a }}" width="240" height="240" loading="lazy" decoding="async"></a>{% endfor %}</div>
-          <div class="pbody">
-            <span class="ptag">{{ p.tag }}</span>
-            <h3 id="t-{{ p.id }}">{{ p.title }}</h3>
-            <p>{{ p.desc }}</p>
-            <ul class="specs">{% for s in p.specs %}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
-            <p class="lic-note">{{ p.lic }}</p>
-            <div class="buy">
-              <span class="soon-badge">{{ tr("Coming soon","Em breve") }}</span>
-              <a class="btn btn-line" href="{{ p.mail }}" data-goatcounter-click="notify-{{ p.slug }}" data-goatcounter-title="Notify me: {{ p.plain }}"><svg aria-hidden="true"><use href="#i-mail"/></svg>{{ tr("Notify me","Quero ser avisado") }}</a>
-            </div>
-          </div>
-        </article>
-        {%- endfor %}
-      </div>
       <div class="shop-all rv"><a class="btn btn-line" href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-all" data-goatcounter-title="Payhip shop (see everything)">{{ tr("See everything in the Payhip shop","Ver tudo na loja do Payhip") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>

@@ -1,6 +1,8 @@
 """Builds the static pages: Takemi home (EN + pt-BR) and the CozyFaith line page (EN + pt-BR).
 Run from the repo root:  python3 _src/build.py"""
-import os, json, urllib.parse
+import os, sys, json, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xmas_data import shop, price_label, xmas
 from jinja2 import Environment, FileSystemLoader
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -12,6 +14,14 @@ def notify(subject):
     return "mailto:%s?subject=%s" % (MAIL, urllib.parse.quote(subject))
 
 def cozy_products(tr):
+    return _priced(_cozy_products(tr))
+
+def _priced(items):
+    for p in items:
+        p["price"] = price_label(p["slug"]); p["url"] = shop(p["slug"])[1]
+    return items
+
+def _cozy_products(tr):
     return [
       dict(id="faith", lic=tr("License: personal and small commercial use, up to 500 finished items per design.","Licença: uso pessoal e pequeno uso comercial, até 500 peças prontas por arte."),
         slug="cozy-faith-christmas", price="3.49", url="https://payhip.com/b/A2MvY", schema="Cozy Faith Christmas", plain="Cozy Faith Christmas",
@@ -71,11 +81,14 @@ def cozy_products(tr):
     ]
 
 def cozy_soon(tr):
-    """Finished but not listed on Payhip yet: shown with a notify-me action, never a price or buy link."""
-    lic = tr("Planned license: personal use and small church, classroom or homeschool use.","Licença prevista: uso pessoal e uso em igreja pequena, sala de aula ou ensino em casa.")
+    """Finished products whose Payhip listing is pending: price shown, button says Coming soon until products.json has a URL."""
+    return _priced(_cozy_soon(tr))
+
+def _cozy_soon(tr):
+    lic = tr("License: personal use and small church, classroom or homeschool use.","Licença: uso pessoal e uso em igreja pequena, sala de aula ou ensino em casa.")
     return [
       dict(id="hymn", slug="hymn-prints", plain="Hymns of Faith: 6 Classic Hymn Prints", lic=lic,
-        tag=tr("Printable wall art · coming soon","Quadros para imprimir · em breve"), title="Hymns of Faith: <em>6 Classic Hymn Prints</em>",
+        tag=tr("Printable wall art","Quadros para imprimir"), title="Hymns of Faith: <em>6 Classic Hymn Prints</em>",
         imgs=[("hymn-1", tr("Hymns of Faith cover: six illustrated classic hymn prints (watermarked)","Capa do Hymns of Faith: seis quadros ilustrados de hinos clássicos (com marca d’água)")),
               ("hymn-2", tr("It Is Well With My Soul print in a frame (watermarked)","Quadro It Is Well With My Soul emoldurado (com marca d’água)")),
               ("hymn-3", tr("Cream and sage colorways in five print ratios (watermarked)","Versões creme e sálvia em cinco proporções (com marca d’água)"))],
@@ -86,7 +99,7 @@ def cozy_soon(tr):
                tr("Print-size guide included","Guia de tamanhos de impressão incluído")],
         mail=notify(tr("Notify me: Hymns of Faith prints","Quero ser avisado: quadros Hymns of Faith"))),
       dict(id="risen", slug="he-is-risen", plain="He Is Risen: Matthew 28:6 KJV Wall Art", lic=lic,
-        tag=tr("Easter wall art · coming soon","Quadro de Páscoa · em breve"), title="He Is Risen: <em>Matthew 28:6</em> Wall Art",
+        tag=tr("Easter wall art","Quadro de Páscoa"), title="He Is Risen: <em>Matthew 28:6</em> Wall Art",
         imgs=[("risen-1", tr("He Is Risen Matthew 28:6 KJV printable wall art cover (watermarked)","Capa do quadro He Is Risen, Mateus 28:6 KJV (com marca d’água)")),
               ("risen-2", tr("He Is Risen print in a frame (watermarked)","Quadro He Is Risen emoldurado (com marca d’água)")),
               ("risen-3", tr("Cream and sage colorways in five print ratios (watermarked)","Versões creme e sálvia em cinco proporções (com marca d’água)"))],
@@ -116,7 +129,7 @@ def home_data(tr, pt):
                      tr("4 editable PDFs: 5×7, 8×10, A5 and A4","4 PDFs editáveis: 5×7, 8×10, A5 e A4"),
                      tr("Plus 24 PNG + 24 JPG files at 300 DPI","Mais 24 PNG + 24 JPG em 300 DPI")]
     kids = [
-      dict(id="astro", g="astro", title=tr("Little <em>Astronaut</em>","Pequeno <em>Astronauta</em>"), plain=tr("Little Astronaut","Pequeno Astronauta"),
+      dict(id="astro", g="astro", slug="little-astronaut", title=tr("Little <em>Astronaut</em>","Pequeno <em>Astronauta</em>"), plain=tr("Little Astronaut","Pequeno Astronauta"),
         tag=tr("Editable nursery prints · set of 6","Quadros infantis editáveis · kit com 6"),
         desc=tr("A soft watercolor space set for a baby’s room: a tiny astronaut, a rocket, the moon, planets and stars, with an editable name print.",
                 "Um kit suave de aquarela espacial para o quarto do bebê: um pequeno astronauta, um foguete, a lua, planetas e estrelas, com um quadro de nome editável."),
@@ -125,7 +138,7 @@ def home_data(tr, pt):
               ("astro%s-2"%s, tr("Three Little Astronaut prints framed above a crib","Três quadros do Pequeno Astronauta emoldurados acima de um berço")),
               ("astro%s-3"%s, tr("All 6 Little Astronaut prints","Os 6 quadros do Pequeno Astronauta")),
               ("astro%s-4"%s, tr("Editable name print with a sample name","Quadro de nome editável com um nome de exemplo"))]),
-      dict(id="pk", g="pk", title=tr("Tiny Kaiju <em>pixel prints</em>","Tiny Kaiju <em>em pixel art</em>"), plain=tr("Tiny Kaiju pixel prints","Quadros Tiny Kaiju em pixel art"),
+      dict(id="pk", g="pk", slug="tiny-kaiju-prints", title=tr("Tiny Kaiju <em>pixel prints</em>","Tiny Kaiju <em>em pixel art</em>"), plain=tr("Tiny Kaiju pixel prints","Quadros Tiny Kaiju em pixel art"),
         tag=tr("Editable kids’ room prints · set of 6","Quadros editáveis para quarto infantil · kit com 6"),
         desc=tr("A friendly pixel-art kaiju for a little gamer’s room, with playful game-style captions and an editable name print.",
                 "Um kaiju simpático em pixel art para o quarto do pequeno gamer, com frases divertidas no estilo dos games e um quadro de nome editável."),
@@ -135,7 +148,7 @@ def home_data(tr, pt):
               ("pk%s-3"%s, tr("All 6 Tiny Kaiju prints","Os 6 quadros Tiny Kaiju")),
               ("pk%s-4"%s, tr("Editable name print with a sample name","Quadro de nome editável com um nome de exemplo"))]),
     ]
-    emote = dict(id="tk", g="tk", title=tr("Tiny Kaiju <em>emote &amp; badge pack</em>","Tiny Kaiju <em>emotes e selos</em>"), plain=tr("Tiny Kaiju emote & badge pack","Pack de emotes e selos Tiny Kaiju"),
+    emote = dict(id="tk", g="tk", slug="tiny-kaiju-emotes", title=tr("Tiny Kaiju <em>emote &amp; badge pack</em>","Tiny Kaiju <em>emotes e selos</em>"), plain=tr("Tiny Kaiju emote & badge pack","Pack de emotes e selos Tiny Kaiju"),
         tag=tr("Streamer pack · pixel art","Pack para streamers · pixel art"),
         desc=tr("Mochi, a tiny pixel kaiju, hatches from an egg and grows with your community: cute emotes plus loyalty badges that evolve from egg to king.",
                 "Mochi, um pequeno kaiju em pixel art, sai do ovo e cresce junto com a sua comunidade: emotes fofos e selos de inscrito que evoluem do ovo até o rei."),
@@ -148,7 +161,7 @@ def home_data(tr, pt):
               ("tk%s-2"%s, tr("Preview sheet of every emote and badge on dark and light backgrounds","Prévia de todos os emotes e selos em fundo escuro e claro")),
               ("tk%s-3"%s, tr("Emotes in a mock stream chat at actual size","Emotes num chat de live simulado, em tamanho real")),
               ("tk%s-4"%s, tr("Mock stream chat zoomed to 2×","Chat de live simulado com zoom de 2×"))])
-    rooted = dict(id="rt", g="rt", title=tr("Rooted: <em>kids’ small-group</em> curriculum","Raízes da Fé: <em>currículo para célula kids</em>"), plain=tr("Rooted","Raízes da Fé"),
+    rooted = dict(id="rt", g="rt", slug="rooted-kids-cell-pilot", title=tr("Rooted: <em>kids’ small-group</em> curriculum","Raízes da Fé: <em>currículo para célula kids</em>"), plain=tr("Rooted","Raízes da Fé"),
         tag=tr("Bible lessons for kids’ small groups · pilot","Lições bíblicas para células infantis · piloto"),
         desc=tr("A weekly plan for kids’ cell groups: a family devotional for home plus a ready-to-teach small-group lesson. The pilot covers weeks 1–4, “Beginnings: God Our Creator”, the start of a planned 52-week series.",
                 "Um roteiro semanal para células kids: um devocional para fazer em família e uma lição pronta para a célula. O piloto traz as semanas 1 a 4, “Começos: Deus, Nosso Criador”, o início de uma série planejada de 52 semanas."),
@@ -161,8 +174,31 @@ def home_data(tr, pt):
         imgs=[("rt%s-1"%s, tr("Rooted kids’ small-group curriculum cover","Capa do currículo Raízes da Fé para células kids")),
               ("rt%s-2"%s, tr("Sample spread: teacher script and kids’ activity","Páginas de exemplo: roteiro do professor e atividade das crianças")),
               ("rt%s-3"%s, tr("What’s inside every week: 12–13 print-ready pages","O que vem em cada semana: 12 a 13 páginas prontas para imprimir"))])
+    _priced(kids); _priced([emote, rooted])
+    sets = [
+      dict(id="sp", g="sp", slug="sports-set", title=tr("Game Day <em>sports prints</em>","Quadros <em>esportivos</em>"), plain=tr("Game Day sports prints","Quadros esportivos"),
+        tag=tr("Kids’ room wall art · set of 4","Quadros para quarto infantil · kit com 4"),
+        desc=tr("Four watercolor-style sports prints for a young athlete’s room: a soccer ball, a basketball hoop, a baseball glove and running sneakers, with short upbeat lines.",
+                "Quatro quadros esportivos estilo aquarela para o quarto do pequeno atleta: bola de futebol, cesta de basquete, luva de beisebol e tênis de corrida, com frases curtas e animadas."),
+        specs=[tr("4 designs · English and Portuguese text versions plus art-only files","4 artes · versões com texto em inglês e em português, mais arquivos só com a arte"),
+               tr("9 print sizes at 300 DPI, up to 24×36 in / A1","9 tamanhos em 300 DPI, até 60×90 cm / A1"),
+               tr("No team logos or crests: original designs only","Sem escudos ou logos de times: só arte original")],
+        lic=nursery_lic, imgs=[("sp%s-1"%s, tr("Game Day sports print set: all 4 designs","Kit de quadros esportivos: as 4 artes")),
+                               ("sp%s-2"%s, tr("Sports print in a frame","Quadro esportivo emoldurado")),
+                               ("sp%s-3"%s, tr("Sizes included","Tamanhos incluídos"))]),
+      dict(id="fl", g="fl", slug="floral-set", title=tr("Bloom <em>floral prints</em> for moms","Quadros <em>florais</em> para mães"), plain=tr("Bloom floral prints for moms","Quadros florais para mães"),
+        tag=tr("Floral wall art · set of 4","Quadros florais · kit com 4"),
+        desc=tr("Four soft watercolor-style florals made with moms in mind: peonies, wildflowers, tulips and magnolia, each with a short, warm line.",
+                "Quatro florais delicados estilo aquarela, pensados para as mães: peônias, flores do campo, tulipas e magnólia, cada um com uma frase curta e carinhosa."),
+        specs=[tr("4 designs · English and Portuguese text versions plus art-only files","4 artes · versões com texto em inglês e em português, mais arquivos só com a arte"),
+               tr("9 print sizes at 300 DPI, up to 24×36 in / A1","9 tamanhos em 300 DPI, até 60×90 cm / A1"),
+               tr("A sweet gift for Mother’s Day, birthdays or Christmas","Um presente carinhoso para o Dia das Mães, aniversários ou o Natal")],
+        lic=nursery_lic, imgs=[("fl%s-1"%s, tr("Bloom floral print set: all 4 designs","Kit de quadros florais: as 4 artes")),
+                               ("fl%s-2"%s, tr("Floral print in a frame","Quadro floral emoldurado")),
+                               ("fl%s-3"%s, tr("Sizes included","Tamanhos incluídos"))])]
+    _priced(sets)
     soon = dict(sports=notify(tr("Notify me: Sports line","Quero ser avisado: linha Esportes")), floral=notify(tr("Notify me: Floral / for moms line","Quero ser avisado: linha Floral / para mães")))
-    return dict(kids=kids, emote=emote, rooted=rooted, soon=soon, notify_general=notify(tr("Takemi Studio: notify me about new lines","Takemi Studio: quero novidades")))
+    return dict(kids=kids, emote=emote, rooted=rooted, sets=sets, soon=soon, notify_general=notify(tr("Takemi Studio: notify me about new lines","Takemi Studio: quero novidades")))
 
 import re
 def plain(t): return re.sub(r"<[^>]+>", "", t).replace("&amp;", "&")
@@ -183,18 +219,25 @@ def jsonld(tpl, tr, pt, PATH):
         g.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Takemi Studio", "item": home},
             {"@type": "ListItem", "position": 2, "name": "CozyFaith Studio", "item": BASE + PATH}]})
-        for p in cozy_products(tr):
+        xc = xmas(tr, pt)["xmas_cf"]
+        for p in xc:
+            if not p["url"]: continue
+            g.append({"@type": "Product", "name": plain(p["name"]) + " · Christian Christmas Watercolor Print", "image": [BASE + "assets/img/%s-1-960.jpg" % p["img"]],
+                      "url": BASE + PATH + "#x-" + p["id"], "brand": {"@id": BASE + "cozyfaith/#brand"},
+                      "offers": {"@type": "Offer", "price": "%.2f" % float(shop(p["slug"])[0]), "priceCurrency": "USD", "url": p["url"], "availability": "https://schema.org/InStock", "seller": {"@id": BASE + "#org"}}})
+        for p in cozy_products(tr) + cozy_soon(tr):
+            if not p["url"]: continue
             g.append({"@type": "Product", "name": p["schema"], "description": plain(p["desc"]),
                       "image": [BASE + "assets/img/%s-960.jpg" % p["imgs"][0][0]], "url": BASE + PATH + "#p-" + p["id"],
                       "brand": {"@id": BASE + "cozyfaith/#brand"},
-                      "offers": {"@type": "Offer", "price": p["price"], "priceCurrency": "USD", "url": p["url"],
+                      "offers": {"@type": "Offer", "price": "%.2f" % float(shop(p["slug"])[0]), "priceCurrency": "USD", "url": p["url"],
                                  "availability": "https://schema.org/InStock", "seller": {"@id": BASE + "#org"}}})
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 def render(tpl, out, pt, R, PATH, HOME, ALT, **kw):
     tr = (lambda en, p: p) if pt else (lambda en, p: en)
     html = env.get_template("templates/" + tpl).render(tr=tr, pt=pt, R=R, PATH=PATH, HOME=HOME, ALT=ALT, BASE=BASE, MAIL=MAIL,
-        products=cozy_products(tr), soon_products=cozy_soon(tr), faq=cozy_faq(tr), LD=jsonld(tpl, tr, pt, PATH), **home_data(tr, pt), **kw)
+        products=cozy_products(tr), soon_products=cozy_soon(tr), faq=cozy_faq(tr), LD=jsonld(tpl, tr, pt, PATH), **home_data(tr, pt), **xmas(tr, pt), **kw)
     assert html.count("gc.zgo.at/count.js") == 1, out
     p = os.path.join(ROOT, out); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
     open(p, "w").write(html); print("wrote", out, len(html))

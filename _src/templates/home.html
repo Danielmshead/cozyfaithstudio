@@ -1,5 +1,5 @@
+{%- from "partials/xmas.html" import buybtn, xcard, xgrid with context -%}
 {%- macro pcard(p, wide=False, d=0) -%}
-{%- set gc = {"astro":("notify-kids-astronaut","Notify me: Little Astronaut prints"),"pk":("notify-kids-kaiju","Notify me: Tiny Kaiju pixel prints"),"tk":("notify-pixel","Notify me: Tiny Kaiju emote & badge pack"),"rt":("notify-cellgroup","Notify me: kids cell-group curriculum")}[p.id] -%}
 <article class="pcard rv{% if wide %} wide{% endif %}" style="--d:{{ d }}s" id="p-{{ p.id }}" aria-labelledby="t-{{ p.id }}">
   <div class="pmedia">
     <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.g }}" data-i="0" aria-label="{{ tr('View %d previews: '|format(p.imgs|length),'Ver %d prévias: '|format(p.imgs|length)) }}{{ p.plain }}">
@@ -18,8 +18,8 @@
     <ul class="specs">{% for s in p.specs %}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
     <p class="lic-note">{{ p.lic }}</p>
     <div class="pfoot">
-      <span class="soon">{{ tr("Coming soon","Em breve") }}</span>
-      <a class="btn btn-sm" href="{{ p.mail }}" data-goatcounter-click="{{ gc[0] }}" data-goatcounter-title="{{ gc[1] }}"><svg aria-hidden="true"><use href="#i-bell"/></svg>{{ tr("Notify me","Quero ser avisado") }}</a>
+      <span class="xprice">${{ p.price }}<small>USD</small></span>
+      {{ buybtn(p, "home") }}
     </div>
   </div>
 </article>
@@ -31,8 +31,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {% if not pt %}<script>/* old CozyFaith anchors (#shop, #p-faith…) now live on /cozyfaith/ */(function(h){if(/^#(shop|about|license|faq|p-faith|p-coloring|p-ornaments)$/.test(h))location.replace('cozyfaith/'+h)})(location.hash)</script>
 {% endif %}<script>try{var t=localStorage.getItem('takemi-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<title>{{ tr("Takemi Studio · Christian Printables, Kids Wall Art, Pixel Art &amp; Streamer Emotes","Takemi Studio · Imprimíveis Cristãos, Quadros Infantis, Pixel Art e Emotes para Streamers") }}</title>
-<meta name="description" content="{{ tr('Original digital downloads: Christian printables with KJV verses, editable kids’ wall art, pixel art printables, Twitch and Discord emotes, and a kids’ small-group Bible curriculum.','Downloads digitais originais: imprimíveis cristãos com versículos, quadros infantis editáveis, pixel art para imprimir, emotes para Twitch e Discord e um currículo para células kids.') }}">
+<title>{{ tr("Watercolor Christmas Printable Wall Art: Nativity &amp; Vintage Santa Prints · Takemi Studio","Quadros de Natal em Aquarela para Imprimir: Presépio e Papai Noel Vintage · Takemi Studio") }}</title>
+<meta name="description" content="{{ tr('Watercolor-style Christmas printable wall art for $2: Christian nativity prints with KJV verses and vintage Santa prints, 300 DPI up to 24x36 in. Plus kids’ wall art, pixel art, streamer emotes and more.','Quadros de Natal estilo aquarela para imprimir por US$ 2: presépio com versículos e Papai Noel vintage, 300 DPI até 60x90 cm. E também quadros infantis, pixel art, emotes e mais.') }}">
+<meta name="keywords" content="{{ tr('christmas printable wall art, watercolor christmas print, nativity printable, christian christmas wall art, vintage santa print, christmas frame tv art, star of bethlehem print, printable christmas decor','quadro de natal para imprimir, arte de natal aquarela, presépio para imprimir, quadro cristão de natal, papai noel vintage, decoração de natal digital, quadro natal 60x90') }}">
 <link rel="canonical" href="{{ BASE }}{{ PATH }}">
 <link rel="alternate" hreflang="en" href="{{ BASE }}">
 <link rel="alternate" hreflang="pt-BR" href="{{ BASE }}pt/">
@@ -49,19 +50,20 @@
 <meta property="og:site_name" content="Takemi Studio">
 <meta property="og:locale" content="{{ 'pt_BR' if pt else 'en_US' }}">
 <meta property="og:locale:alternate" content="{{ 'en_US' if pt else 'pt_BR' }}">
-<meta property="og:title" content="{{ tr('Takemi Studio · Original designs, made with care','Takemi Studio · Arte original, feita com carinho') }}">
+<meta property="og:title" content="{{ tr('A watercolor Christmas · Takemi Studio','Um Natal em aquarela · Takemi Studio') }}">
 <meta property="og:description" content="{{ tr('Christian designs, kids’ wall art, pixel kaiju and streamer packs, and a kids’ small-group curriculum. Original collections designed and curated by Takemi Studio.','Artes cristãs, quadros infantis, pixel art e emotes para streamers, e um currículo para células kids. Coleções originais criadas e selecionadas pelo Takemi Studio.') }}">
 <meta property="og:url" content="{{ BASE }}{{ PATH }}">
-<meta property="og:image" content="{{ BASE }}assets/{{ 'og-takemi-pt.jpg' if pt else 'og-takemi.jpg' }}">
+<meta property="og:image" content="{{ BASE }}assets/{{ 'og-xmas-pt.jpg' if pt else 'og-xmas.jpg' }}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ tr('Takemi Studio: Christian printables, kids’ wall art, pixel art and streamer emotes','Takemi Studio: imprimíveis cristãos, quadros infantis, pixel art e emotes para streamers') }}">
+<meta property="og:image:alt" content="{{ tr('Takemi Studio: watercolor Christmas prints, nativity and vintage Santa','Takemi Studio: quadros de Natal em aquarela, presépio e Papai Noel vintage') }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="preload" href="{{ R }}assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ R }}assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ R }}assets/css/takemi.css">
+<link rel="stylesheet" href="{{ R }}assets/css/xmas.css">
 <script src="{{ R }}assets/js/takemi.js" defer></script>
 <script type="application/ld+json">
 {{ LD }}
@@ -77,6 +79,7 @@
     <a class="brand" href="#top" aria-label="{{ tr('Takemi Studio, back to top','Takemi Studio, voltar ao topo') }}">{% include "partials/takemi_logo.svg" %}</a>
     <nav aria-label="{{ tr('Main','Principal') }}">
       <ul class="links" id="menu">
+        <li><a href="#christmas">{{ tr("Christmas","Natal") }}</a></li>
         <li><a href="#shop">{{ tr("Shop","Loja") }}</a></li>
         <li><a href="#lines">{{ tr("Lines","Linhas") }}</a></li>
         <li><a href="cozyfaith/">CozyFaith</a></li>
@@ -99,31 +102,29 @@
 </header>
 
 <main id="main">
-  <section class="hero" id="top" aria-labelledby="hero-title">
+  <section class="hero xhero" id="top" aria-labelledby="hero-title">
     <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="snow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker"><b></b>{{ tr("Independent digital design studio","Estúdio independente de design digital") }}</p>
-        {%- set words = tr("Original designs, <span class='hl'>made with care.</span>","Arte original, <span class='hl'>feita com carinho.</span>") %}
-        <h1 id="hero-title">{% if pt %}<span class="w" style="--i:0">Arte</span> <span class="w" style="--i:1">original,</span> <span class="w hl" style="--i:2">feita</span> <span class="w hl" style="--i:3">com</span> <span class="w hl" style="--i:4">carinho.</span>{% else %}<span class="w" style="--i:0">Original</span> <span class="w" style="--i:1">designs,</span> <span class="w hl" style="--i:2">made</span> <span class="w hl" style="--i:3">with</span> <span class="w hl" style="--i:4">care.</span>{% endif %}</h1>
-        <p class="lead">{{ tr("Takemi Studio makes digital art for real life: Christian designs, kids’ wall art, pixel kaiju and streamer packs, and Bible lessons for kids’ small groups. Every collection is original, designed and curated by Takemi Studio.","O Takemi Studio cria arte digital para a vida real: artes cristãs, quadros infantis, pixel art e emotes para streamers, e lições bíblicas para células kids. Cada coleção é original, criada e selecionada pelo Takemi Studio.") }}</p>
+        <p class="xmas-ribbon"><i>✦</i>{{ tr("Christmas 2026 · every print $2","Natal 2026 · cada quadro por US$ 2") }}</p>
+        <h1 id="hero-title" style="margin-top:22px">{% if pt %}<span class="w" style="--i:0">Um</span> <span class="w" style="--i:1">Natal</span> <span class="w hl" style="--i:2">em</span> <span class="w hl" style="--i:3">aquarela.</span>{% else %}<span class="w" style="--i:0">A</span> <span class="w hl" style="--i:1">watercolor</span> <span class="w" style="--i:2">Christmas.</span>{% endif %}</h1>
+        <p class="lead">{{ tr("Two new collections of watercolor-style Christmas wall art: a Christ-centered nativity collection with King James verses, and a cozy vintage Santa collection. Print at home or at any print shop, from 5×7 up to 24×36 in.","Duas coleções novas de quadros de Natal estilo aquarela: uma coleção centrada em Cristo, com o presépio e versículos, e uma coleção aconchegante de Papai Noel vintage. Imprima em casa ou numa gráfica, de 13×18 cm até 60×90 cm.") }}</p>
         <div class="ctas">
-          <a class="btn btn-acc" href="#shop" data-goatcounter-click="hero-shop" data-goatcounter-title="Hero: Shop now">{{ tr("Shop now","Ver a loja") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="#lines">{{ tr("Explore the lines","Conhecer as linhas") }}</a>
+          <a class="btn btn-acc" href="#xmas-faith" data-goatcounter-click="hero-xmas-faith" data-goatcounter-title="Hero: Christian Christmas">{{ tr("Christian Christmas","Natal cristão") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#xmas-santa" data-goatcounter-click="hero-xmas-santa" data-goatcounter-title="Hero: Vintage Santa">{{ tr("Vintage Santa","Papai Noel vintage") }}</a>
         </div>
         <ul class="facts">
-          <li><svg aria-hidden="true"><use href="#i-pen"/></svg>{{ tr("Original art only","Só arte original") }}</li>
-          <li><svg aria-hidden="true"><use href="#i-star"/></svg>{{ tr("Designed &amp; curated","Criado com curadoria") }}</li>
-          <li><svg aria-hidden="true"><use href="#i-down"/></svg>{{ tr("Digital, print-ready files","Arquivos digitais prontos") }}</li>
+          <li><svg aria-hidden="true"><use href="#i-star"/></svg>{{ tr("16 new watercolor prints","16 quadros novos em aquarela") }}</li>
+          <li><svg aria-hidden="true"><use href="#i-down"/></svg>{{ tr("300 DPI, up to 24×36 in","300 DPI, até 60×90 cm") }}</li>
+          <li><svg aria-hidden="true"><use href="#i-pen"/></svg>{{ tr("Original Takemi Studio designs","Artes originais do Takemi Studio") }}</li>
           <li><svg aria-hidden="true"><use href="#i-book"/></svg>English + Português</li>
         </ul>
       </div>
-      <div class="stack" aria-label="{{ tr('Studio lines','Linhas do estúdio') }}">
-        <a class="tile" href="cozyfaith/"><picture><source type="image/webp" srcset="{{ R }}assets/img/hero-cozyfaith-480.webp 480w, {{ R }}assets/img/hero-cozyfaith-960.webp 960w" sizes="(min-width:1000px) 253px, 45vw"><img src="{{ R }}assets/img/hero-cozyfaith-960.jpg" alt="{{ tr('Church-arch window at dawn with a cross on a hill','Janela em arco ao amanhecer com uma cruz sobre o monte') }}" width="960" height="960"></picture><span>{{ tr("CozyFaith","CozyFaith") }}</span></a>
-        <a class="tile" href="#kids"><picture><source type="image/webp" srcset="{{ R }}assets/img/hero-kids-480.webp 480w, {{ R }}assets/img/hero-kids-960.webp 960w" sizes="(min-width:1000px) 253px, 45vw"><img src="{{ R }}assets/img/hero-kids-960.jpg" alt="{{ tr('Hot-air balloon among clouds with a crescent moon','Balão de ar quente entre nuvens, com lua crescente') }}" width="960" height="960"></picture><span>{{ tr("Kids &amp; Nursery","Infantil") }}</span></a>
-        <a class="tile" href="#pixel"><picture><source type="image/webp" srcset="{{ R }}assets/img/hero-pixel-480.webp 480w, {{ R }}assets/img/hero-pixel-960.webp 960w" sizes="(min-width:1000px) 253px, 45vw"><img src="{{ R }}assets/img/hero-pixel-960.jpg" alt="{{ tr('Pixel critter with a little crown, hearts and coins','Bichinho em pixel art com coroinha, corações e moedas') }}" width="960" height="960"></picture><span>{{ tr("Pixel &amp; Streamer","Pixel e Streamer") }}</span></a>
-        <a class="tile" href="#cellgroup"><picture><source type="image/webp" srcset="{{ R }}assets/img/hero-cellgroup-480.webp 480w, {{ R }}assets/img/hero-cellgroup-960.webp 960w" sizes="(min-width:1000px) 253px, 45vw"><img src="{{ R }}assets/img/hero-cellgroup-960.jpg" alt="{{ tr('Open Bible in sunlight with a small group around it','Bíblia aberta sob a luz, com um pequeno grupo ao redor') }}" width="960" height="960"></picture><span>{{ tr("Cell group","Célula kids") }}</span></a>
+      <div class="xstack" aria-label="{{ tr('Christmas prints','Quadros de Natal') }}">
+        <figure class="f1"><img src="{{ R }}assets/img/x-ts01{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Vintage Santa portrait print','Quadro do Papai Noel vintage') }}" width="480" height="600" fetchpriority="high"></figure>
+        <figure class="f2"><img src="{{ R }}assets/img/x-cf01{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Nativity watercolor print with Luke 2:11','Quadro do presépio em aquarela com Lucas 2:11') }}" width="480" height="600" fetchpriority="high"></figure>
+        <figure class="f3"><img src="{{ R }}assets/img/x-ts04{{ '-pt' if pt }}-1-480.webp" alt="{{ tr('Cozy snowy cabin print','Quadro da cabana na neve') }}" width="480" height="600"></figure>
       </div>
     </div>
   </section>
@@ -131,19 +132,44 @@
   <div class="marquee" aria-hidden="true">
     <div class="track">
       {%- for _ in range(2) %}
-      <ul><li>CozyFaith Studio</li><li>{{ tr("Kids &amp; Nursery","Quadros infantis") }}</li><li>{{ tr("Pixel Kaiju","Pixel Kaiju") }}</li><li>{{ tr("Streamer emotes","Emotes para streamers") }}</li><li>{{ tr("Kids’ cell group","Célula kids") }}</li><li class="soon">{{ tr("Sports · soon","Esportes · em breve") }}</li><li class="soon">{{ tr("Floral · soon","Floral · em breve") }}</li></ul>
+      <ul><li>{{ tr("Watercolor Christmas","Natal em aquarela") }}</li><li>{{ tr("Nativity","Presépio") }}</li><li>{{ tr("Vintage Santa","Papai Noel vintage") }}</li><li>CozyFaith Studio</li><li>{{ tr("Kids &amp; Nursery","Quadros infantis") }}</li><li>{{ tr("Pixel Kaiju","Pixel Kaiju") }}</li><li>{{ tr("Streamer emotes","Emotes para streamers") }}</li><li>{{ tr("Kids’ cell group","Célula kids") }}</li><li>{{ tr("Sports","Esportes") }}</li><li>{{ tr("Floral","Floral") }}</li></ul>
       {%- endfor %}
     </div>
   </div>
+
+  <section id="christmas" class="xband" aria-labelledby="xmas-title">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="xhead rv">
+        <p class="xkick">{{ tr("New · Christmas 2026","Novidade · Natal 2026") }}</p>
+        <h2 id="xmas-title">{{ tr("Watercolor Christmas <em>wall art</em>","Quadros de Natal <em>em aquarela</em>") }}</h2>
+        <p>{{ tr("Soft, gallery-style prints for the season, each one $2. Every download has 9 print sizes at 300 DPI (up to 24×36 in and A1), English and Portuguese text versions, an art-only version and a 16:9 file for Frame TVs.","Quadros delicados, com cara de galeria, para a época, cada um por US$ 2. Cada download traz 9 tamanhos em 300 DPI (até 60×90 cm e A1), versões com texto em inglês e em português, uma versão só com a arte e um arquivo 16:9 para TV Frame.") }}</p>
+        <div class="xswitch"><a href="#xmas-faith">✝ {{ tr("Christian Christmas","Natal cristão") }}</a><a href="#xmas-santa">🎅 {{ tr("Vintage Santa","Papai Noel vintage") }}</a></div>
+      </div>
+      <div class="xsplit" id="xmas-faith">
+        <div class="xhead rv"><p class="xkick">CozyFaith Studio</p><h3>{{ tr("Christ-centered <em>Christmas</em>","Natal <em>centrado em Cristo</em>") }}</h3><p>{{ tr("The nativity, the Star of Bethlehem, the shepherds, the herald angel and the wise men, each paired with a King James verse.","O presépio, a Estrela de Belém, os pastores, o anjo e os reis magos, cada um com um versículo bíblico.") }} <a href="cozyfaith/#christmas">{{ tr("See it on CozyFaith","Ver no CozyFaith") }} →</a></p></div>
+        {{ xgrid(xmas_cf) }}
+      </div>
+    </div>
+  </section>
+
+  <section id="xmas-santa" class="xband holiday" aria-labelledby="santa-title">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="xhead rv"><p class="xkick">Takemi Studio · Holiday</p><h3 id="santa-title">{{ tr("Vintage Santa &amp; <em>cozy winter</em>","Papai Noel vintage e <em>inverno aconchegante</em>") }}</h3><p>{{ tr("Old-world Father Christmas, a sleigh over a sleepy village, a snowy cabin, a fireside on Christmas Eve and a little red truck bringing home the tree.","O Papai Noel clássico, o trenó sobre uma vila adormecida, uma cabana na neve, a lareira na véspera de Natal e a caminhonete vermelha levando o pinheiro para casa.") }}</p></div>
+      {{ xgrid(xmas_ts) }}
+      <p class="xnote">{{ tr("Buttons say “Coming soon” until each print’s checkout page opens. Questions: ","Os botões mostram “Em breve” até a página de compra de cada quadro abrir. Dúvidas: ") }}<a href="mailto:{{ MAIL }}">{{ MAIL }}</a></p>
+    </div>
+  </section>
 
   <section id="shop" aria-labelledby="shop-title">
     <div class="wrap">
       <div class="head split rv">
         <div><p class="kicker"><b></b>{{ tr("Available now","Disponível agora") }} · CozyFaith Studio</p><h2 id="shop-title">{{ tr("Ready to <span class='hl'>download today</span>","Pronto para <span class='hl'>baixar hoje</span>") }}</h2></div>
-        <p>{{ tr("Christian printables, clipart and cut files from our CozyFaith line, with KJV verses and public-domain hymns. Secure checkout and instant download on Payhip.","Imprimíveis, clipart e arquivos de corte cristãos da linha CozyFaith, com versículos da KJV e hinos de domínio público. Pagamento seguro e download na hora pelo Payhip.") }}{% if pt %} {{ "Os arquivos estão em inglês." }}{% endif %}</p>
+        <p>{{ tr("Christian printables, clipart, cut files and wall art from our CozyFaith line, with KJV verses and public-domain hymns, all $2. Secure checkout and instant download on Payhip.","Imprimíveis, clipart, arquivos de corte e quadros cristãos da linha CozyFaith, com versículos da KJV e hinos de domínio público, todos por US$ 2. Pagamento seguro e download na hora pelo Payhip.") }}{% if pt %} {{ "Os arquivos estão em inglês." }}{% endif %}</p>
       </div>
       <div class="shop-grid">
-        {%- for p in products %}
+        {%- for p in products + soon_products %}
         <article class="scard rv" style="--d:{{ loop.index0*0.05 }}s" aria-labelledby="s-{{ p.id }}">
           <a class="smedia" href="cozyfaith/#p-{{ p.id }}" data-goatcounter-click="card-{{ p.slug }}" data-goatcounter-title="Home shop card: {{ p.plain }}" aria-label="{{ tr('Details: ','Detalhes: ') }}{{ p.plain }}">
             <picture><source type="image/webp" srcset="{{ R }}assets/img/{{ p.imgs[0][0] }}-480.webp 480w, {{ R }}assets/img/{{ p.imgs[0][0] }}-960.webp 960w" sizes="(min-width:1100px) 240px, (min-width:700px) 31vw, 46vw"><img src="{{ R }}assets/img/{{ p.imgs[0][0] }}-960.jpg" alt="{{ p.imgs[0][1] }}" width="960" height="960" loading="lazy" decoding="async"></picture>
@@ -153,7 +179,7 @@
             <h3 id="s-{{ p.id }}">{{ p.title }}</h3>
             <div class="sfoot">
               <span class="sprice">${{ p.price }}<small>USD</small></span>
-              <a class="btn btn-acc btn-sm" href="{{ p.url }}" rel="noopener" data-goatcounter-click="buy-{{ p.slug }}" data-goatcounter-title="Buy on Payhip (home): {{ p.plain }}">{{ tr("Buy","Comprar") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              {{ buybtn(p, "home shop") }}
             </div>
           </div>
         </article>
@@ -161,7 +187,7 @@
       </div>
       <div class="shop-more rv">
         <a class="btn btn-ghost" href="cozyfaith/" data-goatcounter-click="shop-cozyfaith-all" data-goatcounter-title="Home shop: see all CozyFaith">{{ tr("See every design and preview","Ver todos os produtos e prévias") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <span>{{ tr("Coming soon to CozyFaith: Hymns of Faith prints and He Is Risen Easter wall art.","Em breve no CozyFaith: quadros Hymns of Faith e o quadro de Páscoa He Is Risen.") }}</span>
+        <span>{{ tr("Every product is $2 USD.","Todos os produtos custam US$ 2.") }}</span>
       </div>
     </div>
   </section>
@@ -170,13 +196,13 @@
     <div class="wrap">
       <div class="head split rv">
         <div><p class="kicker"><b></b>{{ tr("The lines","As linhas") }}</p><h2 id="lines-title">{{ tr("One studio, <span class='hl'>six lines</span>","Um estúdio, <span class='hl'>seis linhas</span>") }}</h2></div>
-        <p>{{ tr("Each line has its own look and its own audience. CozyFaith Studio is open now with five products; the kids’, pixel and cell-group products below are finished and open soon.","Cada linha tem a sua identidade e o seu público. O CozyFaith Studio já está aberto, com cinco produtos; os produtos infantis, de pixel art e da célula kids abaixo já estão prontos e abrem em breve.") }}</p>
+        <p>{{ tr("Each line has its own look and its own audience, and every product is $2. Tap a line to see its products.","Cada linha tem a sua identidade e o seu público, e todos os produtos custam US$ 2. Toque numa linha para ver os produtos.") }}</p>
       </div>
       <div class="lines">
         <a class="lcard cf rv" href="cozyfaith/" data-goatcounter-click="card-cozyfaith" data-goatcounter-title="Line card: CozyFaith Studio">
           <div class="lmedia"><picture><source media="(min-width:1040px)" type="image/webp" srcset="{{ R }}assets/img/line-cozyfaith-16x9-960.webp 960w, {{ R }}assets/img/line-cozyfaith-16x9-1920.webp 1920w" sizes="440px"><source type="image/webp" srcset="{{ R }}assets/img/line-cozyfaith-4x3-480.webp 480w, {{ R }}assets/img/line-cozyfaith-4x3-960.webp 960w, {{ R }}assets/img/line-cozyfaith-4x3-1600.webp 1600w" sizes="(min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-cozyfaith-4x3-960.jpg" alt="{{ tr('CozyFaith Studio Christian printables and watercolor clipart','Imprimíveis cristãos e clipart em aquarela do CozyFaith Studio') }}" width="960" height="720" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
-            <span class="status live">{{ tr("Shop open · 5 products","Loja aberta · 5 produtos") }}</span>
+            <span class="status live">{{ tr("Shop open · Christmas collection","Loja aberta · coleção de Natal") }}</span>
             <h3>CozyFaith Studio</h3>
             <p>{{ tr("A KJV prayer journal, scripture memory cards, watercolor clipart, coloring pages and cut files inspired by Scripture, hymns and prayer, all year round.","Diário de oração, cartões de versículos, clipart em aquarela, desenhos para colorir e arquivos de corte inspirados nas Escrituras, nos hinos e na oração, o ano todo.") }}</p>
             <span class="go">{{ tr("Visit CozyFaith Studio","Visitar o CozyFaith Studio") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
@@ -185,7 +211,7 @@
         <a class="lcard kids rv" style="--d:.06s" href="#kids" data-goatcounter-click="card-kids" data-goatcounter-title="Line card: Kids &amp; Nursery">
           <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/line-kids-480.webp 480w, {{ R }}assets/img/line-kids-960.webp 960w, {{ R }}assets/img/line-kids-1600.webp 1600w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-kids-960.jpg" alt="{{ tr('Editable kids’ and nursery wall art prints','Quadros infantis editáveis para quarto de bebê e criança') }}" width="960" height="600" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
-            <span class="status">{{ tr("Coming soon","Em breve") }}</span>
+            <span class="status live">$2 · {{ tr("2 sets","2 kits") }}</span>
             <h3>{{ tr("Kids &amp; Nursery wall art","Quadros infantis") }}</h3>
             <p>{{ tr("Editable print sets for babies’ and kids’ rooms.","Kits de quadros editáveis para quartos de bebês e crianças.") }}</p>
             <span class="go">{{ tr("See the prints","Ver os quadros") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
@@ -194,7 +220,7 @@
         <a class="lcard px rv" href="#pixel" data-goatcounter-click="card-pixel" data-goatcounter-title="Line card: Pixel &amp; Streamer">
           <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/line-pixel-480.webp 480w, {{ R }}assets/img/line-pixel-960.webp 960w, {{ R }}assets/img/line-pixel-1600.webp 1600w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-pixel-960.jpg" alt="{{ tr('Pixel art kaiju prints and streamer emotes','Quadros de kaiju em pixel art e emotes para streamers') }}" width="960" height="600" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
-            <span class="status">{{ tr("Coming soon","Em breve") }}</span>
+            <span class="status live">$2</span>
             <h3>{{ tr("Gamer &amp; Kaiju pixel art","Pixel art gamer e kaiju") }}</h3>
             <p>{{ tr("Pixel kaiju art plus emote and badge packs for streamers.","Pixel art de kaiju e packs de emotes e selos para streamers.") }}</p>
             <span class="go">{{ tr("See the pack","Ver o pack") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
@@ -203,28 +229,28 @@
         <a class="lcard cg rv" style="--d:.06s" href="#cellgroup" data-goatcounter-click="card-cellgroup" data-goatcounter-title="Line card: Kids cell group">
           <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/line-cellgroup-480.webp 480w, {{ R }}assets/img/line-cellgroup-960.webp 960w, {{ R }}assets/img/line-cellgroup-1600.webp 1600w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-cellgroup-960.jpg" alt="{{ tr('Kids’ small-group Bible curriculum pages','Páginas do currículo bíblico para células kids') }}" width="960" height="600" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
-            <span class="status">{{ tr("Pilot · coming soon","Piloto · em breve") }}</span>
+            <span class="status live">{{ tr("Pilot · $2","Piloto · US$ 2") }}</span>
             <h3>{{ tr("Kids’ cell-group curriculum","Currículo para célula kids") }}</h3>
             <p>{{ tr("Bible lessons for kids’ small groups, with a family devotional.","Lições bíblicas para células infantis, com devocional em família.") }}</p>
             <span class="go">{{ tr("See the pilot","Ver o piloto") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
-        <a class="lcard sp rv" style="--d:.12s" href="{{ soon.sports }}" data-goatcounter-click="notify-sports" data-goatcounter-title="Notify me: Sports line (card)">
+        <a class="lcard sp rv" style="--d:.12s" href="#p-sp" data-goatcounter-click="card-sports" data-goatcounter-title="Line card: Sports">
           <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-ball"/></svg></div></div>
           <div class="lbody">
-            <span class="status">{{ tr("Coming soon","Em breve") }}</span>
+            <span class="status live">$2 · {{ tr("set of 4","kit com 4") }}</span>
             <h3>{{ tr("Sports","Esportes") }}</h3>
-            <p>{{ tr("Original sports-themed designs. In the works.","Artes originais com tema esportivo. Em produção.") }}</p>
-            <span class="go mail-go">{{ tr("Notify me by email","Quero ser avisado por e-mail") }} <svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <p>{{ tr("Watercolor-style sports prints for a young athlete’s room.","Quadros esportivos estilo aquarela para o quarto do pequeno atleta.") }}</p>
+            <span class="go">{{ tr("See the set","Ver o kit") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
-        <a class="lcard fl half rv" href="{{ soon.floral }}" data-goatcounter-click="notify-floral" data-goatcounter-title="Notify me: Floral / for moms line (card)">
+        <a class="lcard fl half rv" href="#p-fl" data-goatcounter-click="card-floral" data-goatcounter-title="Line card: Floral">
           <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-flower"/></svg></div></div>
           <div class="lbody">
-            <span class="status">{{ tr("Coming soon","Em breve") }}</span>
+            <span class="status live">$2 · {{ tr("set of 4","kit com 4") }}</span>
             <h3>{{ tr("Floral · for moms","Floral · para mães") }}</h3>
-            <p>{{ tr("Soft floral designs made with moms in mind. In the works.","Artes florais delicadas, pensadas para as mães. Em produção.") }}</p>
-            <span class="go mail-go">{{ tr("Notify me by email","Quero ser avisado por e-mail") }} <svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <p>{{ tr("Soft watercolor-style florals made with moms in mind.","Florais delicados estilo aquarela, pensados para as mães.") }}</p>
+            <span class="go">{{ tr("See the set","Ver o kit") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
         <a class="lcard half notify rv" style="--d:.06s" href="{{ notify_general }}" data-goatcounter-click="notify-general" data-goatcounter-title="Notify me: new lines (card)">
@@ -251,7 +277,7 @@
         {{ pcard(p, d=loop.index0*0.08) }}
         {%- endfor %}
       </div>
-      <p class="sec-note">{{ tr("Names shown on the previews are samples. Not for sale yet: tap “Notify me” and we’ll email you when they open.","Os nomes nas prévias são apenas exemplos. Ainda não estão à venda: toque em “Quero ser avisado” e mandamos um e-mail quando abrirem.") }}</p>
+      <p class="sec-note">{{ tr("“Your Name” on the previews shows where your child’s name goes. Buttons say “Coming soon” until checkout opens.","“Seu Nome” nas prévias mostra onde vai o nome da criança. Os botões mostram “Em breve” até a compra abrir.") }}</p>
     </div>
   </section>
 
@@ -273,7 +299,21 @@
         <p>{{ tr("A simple weekly rhythm for church small groups: the family reads together at home, and the group meets for a ready-to-teach lesson.","Um ritmo semanal simples para as células da igreja: a família lê junto em casa, e a célula se reúne para uma lição pronta para aplicar.") }}</p>
       </div>
       <div class="cg-band">{{ pcard(rooted, wide=True) }}</div>
-      <p class="sec-note">{{ tr("Pilot edition: weeks 1–4. The name of this line may still change.","Edição piloto: semanas 1 a 4. O nome desta linha ainda pode mudar.") }}</p>
+      <p class="sec-note">{{ tr("Pilot edition: weeks 1–4.","Edição piloto: semanas 1 a 4.") }}</p>
+    </div>
+  </section>
+
+  <section id="sets" aria-labelledby="sets-title">
+    <div class="wrap">
+      <div class="head split rv">
+        <div><p class="kicker"><b></b>{{ tr("Sports · Floral","Esportes · Floral") }}</p><h2 id="sets-title">{{ tr("Small sets, <span class='hl'>big walls</span>","Kits pequenos, <span class='hl'>paredes grandes</span>") }}</h2></div>
+        <p>{{ tr("Two new sets of four watercolor-style prints, with English and Portuguese text versions and print files up to 24×36 in.","Dois kits novos com quatro quadros estilo aquarela, com versões em inglês e em português e arquivos até 60×90 cm.") }}</p>
+      </div>
+      <div class="pgrid">
+        {%- for p in sets %}
+        {{ pcard(p, d=loop.index0*0.08) }}
+        {%- endfor %}
+      </div>
     </div>
   </section>
 

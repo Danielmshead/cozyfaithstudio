@@ -3,3 +3,4 @@ preview-motion.*
 preview-*.mp4
 preview-*.gif
 _src/.cache/
+__pycache__/

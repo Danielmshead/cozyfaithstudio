@@ -1,0 +1,63 @@
+/* Christmas 2026 theme layer (shared by the Takemi home and CozyFaith pages). Self-contained: own tokens. */
+:root{--x-red:#9b1b30;--x-wine:#7a2335;--x-pine:#2f4a3a;--x-gold:#b08a48;--x-cream:#fbf7ef;--x-ink:#1f2a44;--x-line:rgba(31,42,68,.12)}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow::before,.snow::after{content:"";position:absolute;inset:-100% 0 0 0;background-image:radial-gradient(3px 3px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 90px 120px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 160px 60px,rgba(255,255,255,.9) 50%,transparent 51%),radial-gradient(2px 2px at 230px 170px,#fff 50%,transparent 51%),radial-gradient(4px 4px at 300px 90px,rgba(255,255,255,.85) 50%,transparent 51%);background-size:340px 220px;animation:xsnow 18s linear infinite;opacity:.75}
+.snow::after{background-size:520px 360px;animation-duration:30s;opacity:.5;filter:blur(1px)}
+@keyframes xsnow{to{transform:translateY(50%)}}
+@media (prefers-reduced-motion:reduce){.snow::before,.snow::after{animation:none}}
+.xmas-ribbon{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:var(--x-red);color:#fff;font:600 .82rem/1 Inter,Geist,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 10px 24px -12px rgba(155,27,48,.7)}
+.xmas-ribbon i{font-style:normal;color:#f3d48a}
+/* hero print stack */
+.xstack{position:relative;aspect-ratio:1/1.05;width:min(100%,560px);margin-inline:auto}
+.xstack figure{position:absolute;margin:0;padding:10px;background:#fff;border-radius:6px;box-shadow:0 30px 60px -28px rgba(20,14,10,.55),0 0 0 1px rgba(0,0,0,.04);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.xstack img{display:block;width:100%;height:auto;border-radius:2px}
+.xstack .f1{width:52%;left:0;top:10%;transform:rotate(-6deg);z-index:2}
+.xstack .f2{width:56%;left:24%;top:0;transform:rotate(2deg);z-index:3}
+.xstack .f3{width:50%;right:0;top:18%;transform:rotate(7deg);z-index:1}
+.xstack:hover .f1{transform:rotate(-8deg) translateX(-8px)}.xstack:hover .f3{transform:rotate(9deg) translateX(8px)}
+.xstack figcaption{font:500 .74rem/1.2 Inter,Geist,system-ui,sans-serif;color:#6b6257;text-align:center;padding-top:8px}
+/* collection band */
+.xband{position:relative;padding:clamp(64px,9vw,120px) 0;background:linear-gradient(180deg,#f7f1e6,#fbf7ef 40%,#f4ece0);color:var(--x-ink);overflow:hidden;isolation:isolate}
+.xband.holiday{background:linear-gradient(180deg,#f3ece2,#fbf7ef 45%,#efe6da)}
+.xband.night{background:radial-gradient(120% 80% at 50% 0,#22304f 0,#141a2c 55%,#0f1322 100%);color:#f5efe4}
+.xband .wrap{position:relative;z-index:1}
+.xhead{display:grid;gap:14px;max-width:760px;margin-bottom:clamp(28px,4vw,44px)}
+.xhead .xkick{font:600 .8rem/1 Inter,Geist,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--x-gold)}
+.xhead h2,.xhead h3{font:500 clamp(2rem,1.3rem + 2.6vw,3.4rem)/1.05 "Cormorant Garamond",Cormorant,Georgia,serif;letter-spacing:-.01em;margin:0;color:inherit}
+.xhead h2 em,.xhead h3 em{font-style:italic;color:var(--x-wine)}
+.xband.holiday .xhead h2 em,.xband.holiday .xhead h3 em{color:var(--x-red)}
+.xband.night .xhead h2 em,.xband.night .xhead h3 em{color:#e7c27a}
+.xhead p{margin:0;font-size:1.02rem;line-height:1.6;opacity:.86}
+.xpoints{display:flex;flex-wrap:wrap;gap:8px 10px;list-style:none;padding:0;margin:6px 0 0}
+.xpoints li{font:500 .82rem/1 Inter,Geist,system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--x-line)}
+.xband.night .xpoints li{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.xgrid{display:grid;gap:clamp(12px,1.6vw,20px);grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.xgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1080px){.xgrid{grid-template-columns:repeat(4,1fr)}}
+.xcard{display:flex;flex-direction:column;background:#fff;border-radius:14px;padding:8px;box-shadow:0 18px 40px -26px rgba(30,20,10,.45),0 0 0 1px var(--x-line);color:var(--x-ink);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.xcard:hover{transform:translateY(-5px);box-shadow:0 28px 50px -26px rgba(30,20,10,.55),0 0 0 1px rgba(176,138,72,.5)}
+.xmedia{position:relative;display:block;aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:#f6f1e8}
+.xmedia img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.xcard:hover .xmedia img{transform:scale(1.04)}
+.xzoom{position:absolute;right:8px;bottom:8px;padding:6px 9px;border-radius:999px;background:rgba(20,16,12,.62);color:#fff;font:500 .7rem/1 Inter,Geist,system-ui,sans-serif;opacity:0;transition:opacity .3s}
+.xcard:hover .xzoom,.xmedia:focus-visible .xzoom{opacity:1}
+.xbody{display:flex;flex-direction:column;gap:6px;padding:12px 6px 6px;flex:1}
+.xsub{font:500 .72rem/1.3 Inter,Geist,system-ui,sans-serif;letter-spacing:.04em;color:#8a7a62;text-transform:uppercase}
+.xbody h4{margin:0;font:600 1.18rem/1.15 "Cormorant Garamond",Cormorant,Georgia,serif;color:var(--x-ink)}
+.xfoot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.xprice{font:700 1.25rem/1 Inter,Geist,system-ui,sans-serif;color:var(--x-ink)}.xprice small{font:500 .62rem/1 ui-monospace,monospace;opacity:.6;margin-left:3px}
+.xbtn,.xsoon{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:9px 14px;border-radius:11px;font:600 .86rem/1 Inter,Geist,system-ui,sans-serif;text-decoration:none}
+.xbtn{background:var(--x-red);color:#fff;transition:transform .25s,box-shadow .25s}.xbtn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(155,27,48,.8)}
+.xbtn svg{width:15px;height:15px}
+.xsoon{background:#f3ede3;color:#6b5d48;box-shadow:inset 0 0 0 1px rgba(107,93,72,.25);cursor:default}
+.xband.night .xcard{background:#fffdf8}
+.xnote{margin-top:22px;font-size:.88rem;opacity:.75}
+.xsplit{display:grid;gap:14px;margin-top:clamp(40px,6vw,70px)}
+.xswitch{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.xswitch a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#fff;color:var(--x-ink);text-decoration:none;font:600 .9rem/1 Inter,Geist,system-ui,sans-serif;box-shadow:0 0 0 1px var(--x-line)}
+.xswitch a:hover{box-shadow:0 0 0 1.5px var(--x-gold)}
+/* shop cards price/button on the Takemi + CozyFaith grids (reuses the same buttons) */
+.pfoot .xprice,.buy .xprice{font-size:1.35rem}
+:root[data-theme="dark"] .xband:not(.night){background:linear-gradient(180deg,#1b1714,#15120f);color:#f2ece2}
+:root[data-theme="dark"] .xband:not(.night) .xhead h2 em{color:#e3a0ad}
+:root[data-theme="dark"] .xpoints li{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
