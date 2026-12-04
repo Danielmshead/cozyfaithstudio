@@ -4,12 +4,14 @@ Room photos: _src/rooms/{tv,fireplace,tree}.jpg (original images made for Takemi
 import os, sys, glob
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 Image.MAX_IMAGE_PIXELS = None
-OUT = "assets/img/"; ROOMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rooms")
+OUT = "assets/img/"; ROOMS = "/workspace/products/wallart-v3/rooms"  # v3: festive Christmas interiors (art-direction-v3.md §7)
 X = "/workspace/products/christmas-2026/print_files/"; N = "/workspace/products/nursery/"
 # room: (frame centre x, frame top y, frame height) in the 1024x768 room image
-SPOTS = {"tv": (660, 80, 262), "fireplace": (530, 30, 245), "tree": (712, 92, 270)}
+SPOTS = {"tv": (205, 72, 228), "fireplace": (455, 22, 168), "tree": (525, 132, 246)}
+# where the room light comes from, relative to the frame (fire + candles below; lamp right; tree right)
+LIGHT = {"tv": "right", "fireplace": "below", "tree": "right"}
 S = 1.5  # output scale: 1536x1152 master
-V2 = "/workspace/products/wallart-v2/print_files/"
+V2 = "/workspace/products/wallart-v3/print_files/"
 V2IDS = {d.split("_")[0]: d for d in os.listdir(V2)} if os.path.isdir(V2) else {}
 def src(key, pt, nt=False):
     """nt = the no-text version (language-free)"""
@@ -43,15 +45,22 @@ def framed(art, h, wood, mat_on=True):
     sh = Image.new("L", (W, h), 0); ImageDraw.Draw(sh).rectangle((fw, fw, W - fw, fw + 3), fill=60); ImageDraw.Draw(sh).rectangle((fw, fw, fw + 3, h - fw), fill=40)
     f = Image.composite(Image.new("RGB", (W, h), (120, 110, 95)), f, sh.filter(ImageFilter.GaussianBlur(2)))
     return f
-def place(room, art, spot, wood, mat_on=True):
+def lit(fr, side):
+    """room light on the print: warm and brighter toward the source, falling off away from it"""
+    w, h = fr.size; g = Image.linear_gradient("L").resize((w, h))  # 0 top -> 255 bottom
+    if side == "right": g = g.rotate(90, expand=True).resize((w, h))
+    dark = ImageEnhance.Brightness(fr).enhance(.72)
+    warm = Image.blend(fr, Image.new("RGB", fr.size, (255, 196, 130)), .10)
+    return Image.composite(warm, dark, g.point(lambda v: int(70 + v * .72)))
+def place(room, art, spot, wood, mat_on=True, side="below"):
     cx, top, h = (round(v * S) for v in spot)
-    fr = framed(art, h, wood, mat_on)
+    fr = lit(framed(art, h, wood, mat_on), side)
     x, y = cx - fr.width // 2, top
-    shadow = Image.new("L", room.size, 0); ImageDraw.Draw(shadow).rectangle((x + 6, y + 12, x + fr.width + 6, y + h + 14), fill=150)
+    dx = -8 if side == "right" else 0; dy = -6 if side == "below" else 8
+    shadow = Image.new("L", room.size, 0); ImageDraw.Draw(shadow).rectangle((x + dx, y + dy, x + fr.width + dx, y + h + dy), fill=140)
     shadow = shadow.filter(ImageFilter.GaussianBlur(14))
     room = Image.composite(Image.new("RGB", room.size, (40, 28, 18)), room, shadow)
     # warm room light on the print: slight warmth + falloff
-    fr = Image.blend(fr, Image.new("RGB", fr.size, (255, 214, 160)), .07); fr = ImageEnhance.Brightness(fr).enhance(.96)
     room.paste(fr, (x, y)); return room
 def save(im, name):
     for w in (480, 960):
@@ -72,5 +81,5 @@ if __name__ == "__main__":
             art = Image.open(src(key, pt, nt) if key in FULLBLEED else src(key, pt)); art.thumbnail((1200, 1500), Image.LANCZOS)
             wood = WOOD.get(key[:4], (150, 112, 74))
             for r, spot in SPOTS.items():
-                save(place(rooms[r].copy(), art, spot, wood, key not in FULLBLEED), f"room-{key}{'-pt' if pt else ''}{'-nt' if nt else ''}-{r}")
+                save(place(rooms[r].copy(), art, spot, wood, key not in FULLBLEED, LIGHT[r]), f"room-{key}{'-pt' if pt else ''}{'-nt' if nt else ''}-{r}")
         print("rooms", key, flush=True)

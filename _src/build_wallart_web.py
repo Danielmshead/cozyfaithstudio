@@ -1,6 +1,6 @@
-"""Web previews for the full-bleed wall art (v2): every painting in a "with text" and a "no text" version.
+"""Web previews for the full-bleed wall art (v3): every painting in a "with text" and a "no text" version.
 Run from the repo root: python3 _src/build_wallart_web.py [key ...]   (keys: cf01..cf08, ts01..ts08, risen, hymn)
-Source print files: /workspace/products/wallart-v2/print_files/<design>/<version>/<design>_<size>.jpg
+Source print files: /workspace/products/wallart-v3/print_files/<design>/<version>/<design>_<size>.jpg
 Output names: x-<id>[-pt|-nt]-{1,2,3}, risen[-pt|-nt]-{1,2,3}, hymn[-nt]-{1,2,3}  (-nt = no text, language-free)"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
@@ -8,7 +8,7 @@ sys.path.insert(0, "/workspace/products/christmas-2026/_tools")
 from package import watermark
 from compose import font as F
 Image.MAX_IMAGE_PIXELS = None
-P = "/workspace/products/wallart-v2/print_files/"; OUT = "assets/img/"
+P = "/workspace/products/wallart-v3/print_files/"; OUT = "assets/img/"
 HYMNS = ["hymn_it_is_well", "hymn_amazing_grace", "hymn_come_thou_fount", "hymn_blessed_assurance", "hymn_holy_holy_holy", "hymn_rock_of_ages"]
 CF = "cf01_nativity cf02_star cf03_shepherds cf04_angel cf05_wisemen cf06_mary cf07_manger cf08_wreath".split()
 TS = "ts01_santa_portrait ts02_sleigh ts03_santa_forest ts04_cabin ts05_reindeer ts06_fireside ts07_village ts08_truck".split()
