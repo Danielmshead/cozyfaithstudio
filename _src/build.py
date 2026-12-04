@@ -8,6 +8,9 @@ from jinja2 import Environment, FileSystemLoader
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 BASE = "https://danielmshead.github.io/cozyfaithstudio/"
 MAIL = "head.dev.gg@gmail.com"
+# Products with an empty payhip_url in products.json: "show" = card with price and a "Get it — $2" email button; "hide" = omitted.
+UNLISTED_MODE = os.environ.get("UNLISTED_MODE", "show")
+assert UNLISTED_MODE in ("show", "hide")
 env = Environment(loader=FileSystemLoader(HERE), autoescape=False, keep_trailing_newline=True)
 
 def notify(subject):
@@ -81,7 +84,7 @@ def _cozy_products(tr):
     ]
 
 def cozy_soon(tr):
-    """Finished products whose Payhip listing is pending: price shown, button says Coming soon until products.json has a URL."""
+    """Finished products without a Payhip URL yet: shown with an email order button (UNLISTED_MODE='show') or omitted ('hide')."""
     return _priced(_cozy_soon(tr))
 
 def _cozy_soon(tr):
@@ -127,7 +130,8 @@ def home_data(tr, pt):
                      "Licença de uso pessoal: imprima em casa ou numa gráfica para decorar a sua casa ou dar de presente. Não é permitido revender os arquivos nem as impressões.")
     nursery_specs = [tr("Edit the name and message in the free Adobe Acrobat Reader","Edite o nome e a mensagem no Adobe Acrobat Reader, que é gratuito"),
                      tr("4 editable PDFs: 5×7, 8×10, A5 and A4","4 PDFs editáveis: 5×7, 8×10, A5 e A4"),
-                     tr("Plus 24 PNG + 24 JPG files at 300 DPI","Mais 24 PNG + 24 JPG em 300 DPI")]
+                     tr("Plus 24 PNG + 24 JPG files at 300 DPI","Mais 24 PNG + 24 JPG em 300 DPI"),
+                     tr("Large wall sizes too: 11×14, 16×20, 18×24 and 24×36 in, A3, A2 and A1","Também em tamanhos grandes: 28×35, 40×50, 45×60 e 60×90 cm, A3, A2 e A1")]
     kids = [
       dict(id="astro", g="astro", slug="little-astronaut", title=tr("Little <em>Astronaut</em>","Pequeno <em>Astronauta</em>"), plain=tr("Little Astronaut","Pequeno Astronauta"),
         tag=tr("Editable nursery prints · set of 6","Quadros infantis editáveis · kit com 6"),
@@ -197,15 +201,14 @@ def home_data(tr, pt):
                                ("fl%s-2"%s, tr("Floral print in a frame","Quadro floral emoldurado")),
                                ("fl%s-3"%s, tr("Sizes included","Tamanhos incluídos"))])]
     _priced(sets)
-    soon = dict(sports=notify(tr("Notify me: Sports line","Quero ser avisado: linha Esportes")), floral=notify(tr("Notify me: Floral / for moms line","Quero ser avisado: linha Floral / para mães")))
-    return dict(kids=kids, emote=emote, rooted=rooted, sets=sets, soon=soon, notify_general=notify(tr("Takemi Studio: notify me about new lines","Takemi Studio: quero novidades")))
+    return dict(kids=kids, emote=emote, rooted=rooted, sets=sets)
 
 import re
 def plain(t): return re.sub(r"<[^>]+>", "", t).replace("&amp;", "&")
 
 def jsonld(tpl, tr, pt, PATH):
     """Structured data: Organization + WebSite on every page; on CozyFaith also a breadcrumb and a Product per
-    Payhip listing (price only for real, live listings; coming-soon items get no Product/Offer)."""
+    Payhip listing (price only for real, live listings; items without a Payhip URL get no Product/Offer)."""
     lang = "pt-BR" if pt else "en"
     org = {"@type": "Organization", "@id": BASE + "#org", "name": "Takemi Studio", "url": BASE, "logo": BASE + "icon-512.png",
            "email": MAIL, "description": tr("Independent digital design studio: Christian printables, kids’ wall art, pixel art and streamer emotes, designed and curated by Takemi Studio.", "Estúdio independente de design digital: imprimíveis cristãos, quadros infantis, pixel art e emotes para streamers, criados e selecionados pelo Takemi Studio."), "brand": {"@type": "Brand", "@id": BASE + "cozyfaith/#brand", "name": "CozyFaith Studio", "url": BASE + "cozyfaith/"},
@@ -236,8 +239,19 @@ def jsonld(tpl, tr, pt, PATH):
 
 def render(tpl, out, pt, R, PATH, HOME, ALT, **kw):
     tr = (lambda en, p: p) if pt else (lambda en, p: en)
-    html = env.get_template("templates/" + tpl).render(tr=tr, pt=pt, R=R, PATH=PATH, HOME=HOME, ALT=ALT, BASE=BASE, MAIL=MAIL,
-        products=cozy_products(tr), soon_products=cozy_soon(tr), faq=cozy_faq(tr), LD=jsonld(tpl, tr, pt, PATH), **home_data(tr, pt), **xmas(tr, pt), **kw)
+    data = dict(products=cozy_products(tr), soon_products=cozy_soon(tr), **home_data(tr, pt), **xmas(tr, pt))
+    s = "-pt" if pt else ""
+    ROOM = {"hymn-prints": "hymn", "he-is-risen": "risen", "little-astronaut": "astro" + s, "tiny-kaiju-prints": "pk" + s, "sports-set": "sp" + s, "floral-set": "fl" + s}
+    for v in data.values():
+        for p in (v if isinstance(v, list) else [v]):
+            if isinstance(p, dict) and p.get("slug") in ROOM: p["room"] = ROOM[p["slug"]]
+    if UNLISTED_MODE == "hide":
+        for k, v in list(data.items()):
+            if isinstance(v, list): data[k] = [p for p in v if not isinstance(p, dict) or p.get("url")]
+            elif isinstance(v, dict) and "slug" in v and not v.get("url"): data[k] = None
+    html = env.get_template("templates/" + tpl).render(tr=tr, pt=pt, R=R, PATH=PATH, HOME=HOME, ALT=ALT, BASE=BASE, MAIL=MAIL, UNLISTED_MODE=UNLISTED_MODE,
+        faq=cozy_faq(tr), LD=jsonld(tpl, tr, pt, PATH), **data, **kw)
+    assert not re.search(r"coming soon|em breve", re.sub(r"<[^>]+>", " ", html), re.I), out
     assert html.count("gc.zgo.at/count.js") == 1, out
     p = os.path.join(ROOT, out); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
     open(p, "w").write(html); print("wrote", out, len(html))

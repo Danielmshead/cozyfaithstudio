@@ -1,5 +1,5 @@
 {
- "_how_to": "One entry per product. Paste the Payhip listing URL into payhip_url and run `python3 _src/build.py`: the card switches from 'Coming soon / Em breve' to a Buy button (GoatCounter event buy-<slug>). price is shown on the site in USD.",
+ "_how_to": "One entry per product. Paste the Payhip listing URL into payhip_url and run `python3 _src/build.py`: the 'Get it — $2' email button (GoatCounter get-<slug>) becomes a Payhip Buy button (GoatCounter buy-<slug>). UNLISTED_MODE in build.py: 'show' (default) lists products without a URL with the email button; 'hide' omits them. price is shown on the site in USD.",
  "products": {
   "cozy-faith-christmas": {
    "price": "2.00",

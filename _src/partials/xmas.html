@@ -3,16 +3,17 @@
 {%- if p.url -%}
 <a class="xbtn" href="{{ p.url }}" rel="noopener" data-goatcounter-click="buy-{{ p.slug }}" data-goatcounter-title="Buy on Payhip ({{ where }}): {{ p.plain }}">{{ tr("Buy","Comprar") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 {%- else -%}
-<span class="xsoon" role="note" data-goatcounter-click="soon-{{ p.slug }}" data-goatcounter-title="Coming soon ({{ where }}): {{ p.plain }}">{{ tr("Coming soon","Em breve") }}</span>
+<a class="xbtn xget" href="mailto:{{ MAIL }}?subject={{ (tr('Order: ','Pedido: ') ~ p.plain ~ ' (US$ ' ~ p.price ~ ')')|urlencode }}" data-goatcounter-click="get-{{ p.slug }}" data-goatcounter-title="Get it by email ({{ where }}): {{ p.plain }}">{{ tr("Get it — $","Quero — US$") }}{{ p.price }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 {%- endif -%}
 {%- endmacro -%}
 {%- macro xcard(p, d=0) -%}
 <article class="xcard rv" style="--d:{{ d }}s" id="x-{{ p.id }}" aria-labelledby="xt-{{ p.id }}">
-  <a class="xmedia" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="x-{{ p.id }}" data-i="0" aria-label="{{ tr('View 3 previews: ','Ver 3 prévias: ') }}{{ p.plain }}">
+  <a class="xmedia" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="x-{{ p.id }}" data-i="0" aria-label="{{ tr('View %d previews: ','Ver %d prévias: ')|format(p.imgs|length + (3 if p.room else 0)) }}{{ p.plain }}">
     <picture><source type="image/webp" srcset="{{ R }}assets/img/{{ p.img }}-1-480.webp 480w, {{ R }}assets/img/{{ p.img }}-1-960.webp 960w" sizes="(min-width:1100px) 260px, (min-width:700px) 30vw, 46vw"><img src="{{ R }}assets/img/{{ p.img }}-1-960.jpg" alt="{{ p.imgs[0][1] }}" width="960" height="1200" loading="lazy" decoding="async"></picture>
-    <span class="xzoom" aria-hidden="true">{{ tr("3 previews","3 prévias") }}</span>
+    <span class="xzoom" aria-hidden="true">{{ tr("%d previews","%d prévias")|format(p.imgs|length + (3 if p.room else 0)) }}</span>
   </a>
   <div hidden>{% for n,a in p.imgs %}<a class="pth" href="{{ R }}assets/img/{{ n }}-1440.webp" data-g="x-{{ p.id }}" data-i="{{ loop.index0 }}" data-alt="{{ a }}"></a>{% endfor %}</div>
+  {{ rooms(p, "x-" ~ p.id, p.imgs|length) }}
   <div class="xbody">
     <span class="xsub">{{ p.sub }}</span>
     <h4 id="xt-{{ p.id }}">{{ p.name }}</h4>
@@ -22,4 +23,15 @@
 {%- endmacro -%}
 {%- macro xgrid(items) -%}
 <div class="xgrid">{% for p in items %}{{ xcard(p, d=(loop.index0 % 4) * 0.05) }}{% endfor %}</div>
+{%- endmacro -%}
+
+{%- macro rooms(p, g, n) -%}
+{%- if p.room -%}
+{%- set R3 = [("tv", tr("TV room","Sala de TV"), tr("in a cozy TV room","numa sala de TV aconchegante"), 64), ("fireplace", tr("Fireplace","Lareira"), tr("above a fireplace with Christmas stockings","acima da lareira com meias de Natal"), 52), ("tree", tr("Christmas tree","Árvore de Natal"), tr("next to a decorated Christmas tree","ao lado de uma árvore de Natal decorada"), 70)] -%}
+<div hidden>{% for k, lab, where, x in R3 %}<a class="pth" href="{{ R }}assets/img/room-{{ p.room }}-{{ k }}-1440.webp" data-g="{{ g }}" data-i="{{ n + loop.index0 }}" data-alt="{{ p.plain }} {{ where }} ({{ tr('room preview','prévia no ambiente') }})"></a>{% endfor %}</div>
+<div class="rooms" role="group" aria-label="{{ tr('See it on a wall','Veja na parede') }}: {{ p.plain }}">
+  <button type="button" aria-pressed="true" data-room="">{{ tr("Print","Quadro") }}</button>
+  {%- for k, lab, where, x in R3 %}<button type="button" aria-pressed="false" data-room="{{ R }}assets/img/room-{{ p.room }}-{{ k }}" data-i="{{ n + loop.index0 }}" data-x="{{ x }}" data-goatcounter-click="room-{{ k }}-{{ p.slug }}" data-goatcounter-title="Room preview {{ k }}: {{ p.plain }}">{{ lab }}</button>{% endfor %}
+</div>
+{%- endif -%}
 {%- endmacro -%}

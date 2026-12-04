@@ -1,4 +1,4 @@
-{%- from "partials/xmas.html" import buybtn, xcard, xgrid with context -%}
+{%- from "partials/xmas.html" import buybtn, xcard, xgrid, rooms with context -%}
 <!doctype html>
 <html lang="{{ 'pt-BR' if pt else 'en' }}">
 <head>
@@ -36,11 +36,12 @@
 <link rel="stylesheet" href="{{ R }}assets/css/site.css">
 <link rel="stylesheet" href="{{ R }}assets/css/xmas.css">
 <script src="{{ R }}assets/js/site.js" defer></script>
+<script src="{{ R }}assets/js/rooms.js" defer></script>
 <script type="application/ld+json">
 {{ LD }}
 </script>
 </head>
-<body>
+<body class="cf-x">
 <a class="skip" href="#main">{{ tr("Skip to content","Pular para o conteúdo") }}</a>
 <div class="progress" aria-hidden="true"></div>
 {% include "partials/icons.svg" %}
@@ -70,9 +71,11 @@
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-bg" aria-hidden="true"><div class="aurora"></div><div class="rays"></div><canvas id="stars"></canvas></div>
+    <div class="snow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="pill rv"><i>✦</i>{{ tr("Christmas 2026 · watercolor nativity prints, $2 each","Natal 2026 · quadros do presépio em aquarela, US$ 2 cada") }}</p>
+        <p class="xcount rv" data-xcount data-one="{{ tr('1 day until Christmas','Falta 1 dia para o Natal') }}" data-many="{{ tr('%d days until Christmas','Faltam %d dias para o Natal') }}" data-day="{{ tr('Merry Christmas!','Feliz Natal!') }}"></p>
         <h1 id="hero-title" class="rv" style="--d:.08s">{{ tr("A watercolor Christmas, <em class='xh'>centered on Christ.</em>","Um Natal em aquarela, <em class='xh'>centrado em Cristo.</em>") }}</h1>
         <p class="lead rv" style="--d:.16s">{{ tr("Eight new watercolor-style prints of the Christmas story, each paired with a King James verse: the nativity, the Star of Bethlehem, the shepherds, the herald angel, the wise men and more. Print them up to 24×36 in.","Oito quadros novos estilo aquarela com a história do Natal, cada um com um versículo: o presépio, a Estrela de Belém, os pastores, o anjo, os reis magos e mais. Imprima até 60×90 cm.") }}</p>
         <div class="ctas rv" style="--d:.24s">
@@ -103,8 +106,10 @@
     </div>
   </div>
 
+  <div class="xribbon-div" aria-hidden="true"></div>
   <section id="christmas" class="xband night" aria-labelledby="xmas-title">
     <div class="snow" aria-hidden="true"></div>
+    <div class="xlights" aria-hidden="true"></div>
     <div class="wrap">
       <div class="xhead rv">
         <p class="xkick">{{ tr("New · Christmas 2026","Novidade · Natal 2026") }}</p>
@@ -113,7 +118,7 @@
         <ul class="xpoints"><li>Luke 2:11</li><li>Matthew 2:10</li><li>Luke 2:8</li><li>Luke 2:14</li><li>Matthew 2:2</li><li>Isaiah 9:6</li><li>Matthew 1:23</li><li>John 1:5</li></ul>
       </div>
       {{ xgrid(xmas_cf) }}
-      <p class="xnote">{{ tr("Buttons say “Coming soon” until each print’s checkout page opens. Questions: ","Os botões mostram “Em breve” até a página de compra de cada quadro abrir. Dúvidas: ") }}<a href="mailto:{{ MAIL }}" style="color:inherit">{{ MAIL }}</a></p>
+      <p class="xnote">{{ tr("Every print is $2 USD. Questions or a custom size: ","Cada quadro custa US$ 2. Dúvidas ou tamanho especial: ") }}<a href="mailto:{{ MAIL }}" style="color:inherit">{{ MAIL }}</a></p>
     </div>
   </section>
 
@@ -135,15 +140,16 @@
         {%- for p in products + soon_products %}
         <article class="pcard rv" style="--d:{{ loop.index0 * 0.08 }}s" id="p-{{ p.id }}" aria-labelledby="t-{{ p.id }}">
           <div class="pmedia">
-            <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.id }}" data-i="0" aria-label="{{ tr('View %d previews of '|format(p.imgs|length), 'Ver %d prévias de '|format(p.imgs|length)) }}{{ p.plain }}">
+            <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.id }}" data-i="0" aria-label="{{ tr('View %d previews of '|format(p.imgs|length + (3 if p.room else 0)), 'Ver %d prévias de '|format(p.imgs|length + (3 if p.room else 0))) }}{{ p.plain }}">
               <picture>
                 <source type="image/webp" srcset="{{ R }}assets/img/{{ p.imgs[0][0] }}-480.webp 480w, {{ R }}assets/img/{{ p.imgs[0][0] }}-960.webp 960w" sizes="(min-width:1100px) 380px, (min-width:700px) 46vw, 92vw">
                 <img src="{{ R }}assets/img/{{ p.imgs[0][0] }}-960.jpg" alt="{{ p.imgs[0][1] }}" width="960" height="960" loading="lazy" decoding="async">
               </picture>
-              <span class="zoom"><svg aria-hidden="true"><use href="#i-zoom"/></svg>{{ tr('View %d previews'|format(p.imgs|length), 'Ver %d prévias'|format(p.imgs|length)) }}</span>
+              <span class="zoom"><svg aria-hidden="true"><use href="#i-zoom"/></svg>{{ tr('View %d previews'|format(p.imgs|length + (3 if p.room else 0)), 'Ver %d prévias'|format(p.imgs|length + (3 if p.room else 0))) }}</span>
             </a>
           </div>
           <div class="pthumbs">{% for n,a in p.imgs %}<a class="pth" href="{{ R }}assets/img/{{ n }}-1440.webp" data-g="{{ p.id }}" data-i="{{ loop.index0 }}" data-alt="{{ a }}"><img src="{{ R }}assets/img/{{ n }}-240.webp" alt="{{ a }}" width="240" height="240" loading="lazy" decoding="async"></a>{% endfor %}</div>
+          {{ rooms(p, p.id, p.imgs|length) }}
           <div class="pbody">
             <span class="ptag">{{ p.tag }}</span>
             <h3 id="t-{{ p.id }}">{{ p.title }}</h3>

@@ -1,15 +1,16 @@
-{%- from "partials/xmas.html" import buybtn, xcard, xgrid with context -%}
+{%- from "partials/xmas.html" import buybtn, xcard, xgrid, rooms with context -%}
 {%- macro pcard(p, wide=False, d=0) -%}
 <article class="pcard rv{% if wide %} wide{% endif %}" style="--d:{{ d }}s" id="p-{{ p.id }}" aria-labelledby="t-{{ p.id }}">
   <div class="pmedia">
-    <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.g }}" data-i="0" aria-label="{{ tr('View %d previews: '|format(p.imgs|length),'Ver %d prévias: '|format(p.imgs|length)) }}{{ p.plain }}">
+    <a class="pmain" href="{{ R }}assets/img/{{ p.imgs[0][0] }}-1440.webp" data-g="{{ p.g }}" data-i="0" aria-label="{{ tr('View %d previews: '|format(p.imgs|length + (3 if p.room else 0)),'Ver %d prévias: '|format(p.imgs|length + (3 if p.room else 0))) }}{{ p.plain }}">
       <picture>
         <source type="image/webp" srcset="{{ R }}assets/img/{{ p.imgs[0][0] }}-480.webp 480w, {{ R }}assets/img/{{ p.imgs[0][0] }}-960.webp 960w" sizes="{% if wide %}(min-width:900px) 46vw, 92vw{% else %}(min-width:1100px) 600px, (min-width:700px) 46vw, 92vw{% endif %}">
         <img src="{{ R }}assets/img/{{ p.imgs[0][0] }}-960.jpg" alt="{{ p.imgs[0][1] }}" width="960" height="960" loading="lazy" decoding="async">
       </picture>
-      <span class="zoom"><svg aria-hidden="true"><use href="#i-zoom"/></svg>{{ tr('View %d previews'|format(p.imgs|length),'Ver %d prévias'|format(p.imgs|length)) }}</span>
+      <span class="zoom"><svg aria-hidden="true"><use href="#i-zoom"/></svg>{{ tr('View %d previews'|format(p.imgs|length + (3 if p.room else 0)),'Ver %d prévias'|format(p.imgs|length + (3 if p.room else 0))) }}</span>
     </a>
     <div class="pthumbs">{% for n,a in p.imgs %}<a class="pth" href="{{ R }}assets/img/{{ n }}-1440.webp" data-g="{{ p.g }}" data-i="{{ loop.index0 }}" data-alt="{{ a }}"><img src="{{ R }}assets/img/{{ n }}-240.webp" alt="{{ a }}" width="240" height="240" loading="lazy" decoding="async"></a>{% endfor %}</div>
+    {{ rooms(p, p.g, p.imgs|length) }}
   </div>
   <div class="pbody">
     <span class="ptag">{{ p.tag }}</span>
@@ -65,11 +66,12 @@
 <link rel="stylesheet" href="{{ R }}assets/css/takemi.css">
 <link rel="stylesheet" href="{{ R }}assets/css/xmas.css">
 <script src="{{ R }}assets/js/takemi.js" defer></script>
+<script src="{{ R }}assets/js/rooms.js" defer></script>
 <script type="application/ld+json">
 {{ LD }}
 </script>
 </head>
-<body>
+<body class="tk-x">
 <a class="skip" href="#main">{{ tr("Skip to content","Pular para o conteúdo") }}</a>
 <div class="progress" aria-hidden="true"></div>
 {% include "partials/icons.svg" %}
@@ -105,9 +107,10 @@
   <section class="hero xhero" id="top" aria-labelledby="hero-title">
     <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="snow" aria-hidden="true"></div>
+    <div class="xlights" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="xmas-ribbon"><i>✦</i>{{ tr("Christmas 2026 · every print $2","Natal 2026 · cada quadro por US$ 2") }}</p>
+        <p class="xmas-ribbon"><i>✦</i>{{ tr("Christmas 2026 · every print $2","Natal 2026 · cada quadro por US$ 2") }}</p><p class="xcount" data-xcount data-one="{{ tr('1 day until Christmas','Falta 1 dia para o Natal') }}" data-many="{{ tr('%d days until Christmas','Faltam %d dias para o Natal') }}" data-day="{{ tr('Merry Christmas!','Feliz Natal!') }}"></p>
         <h1 id="hero-title" style="margin-top:22px">{% if pt %}<span class="w" style="--i:0">Um</span> <span class="w" style="--i:1">Natal</span> <span class="w hl" style="--i:2">em</span> <span class="w hl" style="--i:3">aquarela.</span>{% else %}<span class="w" style="--i:0">A</span> <span class="w hl" style="--i:1">watercolor</span> <span class="w" style="--i:2">Christmas.</span>{% endif %}</h1>
         <p class="lead">{{ tr("Two new collections of watercolor-style Christmas wall art: a Christ-centered nativity collection with King James verses, and a cozy vintage Santa collection. Print at home or at any print shop, from 5×7 up to 24×36 in.","Duas coleções novas de quadros de Natal estilo aquarela: uma coleção centrada em Cristo, com o presépio e versículos, e uma coleção aconchegante de Papai Noel vintage. Imprima em casa ou numa gráfica, de 13×18 cm até 60×90 cm.") }}</p>
         <div class="ctas">
@@ -137,8 +140,11 @@
     </div>
   </div>
 
+{% if xmas_cf %}
+  <div class="xribbon-div" aria-hidden="true"></div>
   <section id="christmas" class="xband" aria-labelledby="xmas-title">
     <div class="snow" aria-hidden="true"></div>
+    <div class="xlights" aria-hidden="true"></div>
     <div class="wrap">
       <div class="xhead rv">
         <p class="xkick">{{ tr("New · Christmas 2026","Novidade · Natal 2026") }}</p>
@@ -152,15 +158,19 @@
       </div>
     </div>
   </section>
+  {% endif %}
 
+{% if xmas_ts %}
   <section id="xmas-santa" class="xband holiday" aria-labelledby="santa-title">
     <div class="snow" aria-hidden="true"></div>
+    <div class="xlights" aria-hidden="true"></div>
     <div class="wrap">
       <div class="xhead rv"><p class="xkick">Takemi Studio · Holiday</p><h3 id="santa-title">{{ tr("Vintage Santa &amp; <em>cozy winter</em>","Papai Noel vintage e <em>inverno aconchegante</em>") }}</h3><p>{{ tr("Old-world Father Christmas, a sleigh over a sleepy village, a snowy cabin, a fireside on Christmas Eve and a little red truck bringing home the tree.","O Papai Noel clássico, o trenó sobre uma vila adormecida, uma cabana na neve, a lareira na véspera de Natal e a caminhonete vermelha levando o pinheiro para casa.") }}</p></div>
       {{ xgrid(xmas_ts) }}
-      <p class="xnote">{{ tr("Buttons say “Coming soon” until each print’s checkout page opens. Questions: ","Os botões mostram “Em breve” até a página de compra de cada quadro abrir. Dúvidas: ") }}<a href="mailto:{{ MAIL }}">{{ MAIL }}</a></p>
+      <p class="xnote">{{ tr("Every print is $2 USD, with instant download once you check out. Questions or a custom size: ","Cada quadro custa US$ 2, com download logo após a compra. Dúvidas ou tamanho especial: ") }}<a href="mailto:{{ MAIL }}">{{ MAIL }}</a></p>
     </div>
   </section>
+  {% endif %}
 
   <section id="shop" aria-labelledby="shop-title">
     <div class="wrap">
@@ -195,7 +205,7 @@
   <section id="lines" aria-labelledby="lines-title">
     <div class="wrap">
       <div class="head split rv">
-        <div><p class="kicker"><b></b>{{ tr("The lines","As linhas") }}</p><h2 id="lines-title">{{ tr("One studio, <span class='hl'>six lines</span>","Um estúdio, <span class='hl'>seis linhas</span>") }}</h2></div>
+        <div><p class="kicker"><b></b>{{ tr("The lines","As linhas") }}</p><h2 id="lines-title">{{ tr("One studio, <span class='hl'>seven lines</span>","Um estúdio, <span class='hl'>sete linhas</span>") }}</h2></div>
         <p>{{ tr("Each line has its own look and its own audience, and every product is $2. Tap a line to see its products.","Cada linha tem a sua identidade e o seu público, e todos os produtos custam US$ 2. Toque numa linha para ver os produtos.") }}</p>
       </div>
       <div class="lines">
@@ -208,6 +218,7 @@
             <span class="go">{{ tr("Visit CozyFaith Studio","Visitar o CozyFaith Studio") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
+        {% if kids %}
         <a class="lcard kids rv" style="--d:.06s" href="#kids" data-goatcounter-click="card-kids" data-goatcounter-title="Line card: Kids &amp; Nursery">
           <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/line-kids-480.webp 480w, {{ R }}assets/img/line-kids-960.webp 960w, {{ R }}assets/img/line-kids-1600.webp 1600w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-kids-960.jpg" alt="{{ tr('Editable kids’ and nursery wall art prints','Quadros infantis editáveis para quarto de bebê e criança') }}" width="960" height="600" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
@@ -217,6 +228,8 @@
             <span class="go">{{ tr("See the prints","Ver os quadros") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
+        {% endif %}
+        {% if emote %}
         <a class="lcard px rv" href="#pixel" data-goatcounter-click="card-pixel" data-goatcounter-title="Line card: Pixel &amp; Streamer">
           <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/line-pixel-480.webp 480w, {{ R }}assets/img/line-pixel-960.webp 960w, {{ R }}assets/img/line-pixel-1600.webp 1600w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-pixel-960.jpg" alt="{{ tr('Pixel art kaiju prints and streamer emotes','Quadros de kaiju em pixel art e emotes para streamers') }}" width="960" height="600" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
@@ -226,6 +239,8 @@
             <span class="go">{{ tr("See the pack","Ver o pack") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
+        {% endif %}
+        {% if rooted %}
         <a class="lcard cg rv" style="--d:.06s" href="#cellgroup" data-goatcounter-click="card-cellgroup" data-goatcounter-title="Line card: Kids cell group">
           <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/line-cellgroup-480.webp 480w, {{ R }}assets/img/line-cellgroup-960.webp 960w, {{ R }}assets/img/line-cellgroup-1600.webp 1600w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/line-cellgroup-960.jpg" alt="{{ tr('Kids’ small-group Bible curriculum pages','Páginas do currículo bíblico para células kids') }}" width="960" height="600" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
@@ -235,8 +250,10 @@
             <span class="go">{{ tr("See the pilot","Ver o piloto") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
+        {% endif %}
+        {% if sets %}
         <a class="lcard sp rv" style="--d:.12s" href="#p-sp" data-goatcounter-click="card-sports" data-goatcounter-title="Line card: Sports">
-          <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-ball"/></svg></div></div>
+          <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/sp{{ '-pt' if pt }}-1-480.webp 480w, {{ R }}assets/img/sp{{ '-pt' if pt }}-1-960.webp 960w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/sp{{ '-pt' if pt }}-1-960.jpg" alt="{{ tr('Game Day sports prints: soccer, basketball, baseball and sneakers','Quadros esportivos: futebol, basquete, beisebol e tênis') }}" width="960" height="960" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
             <span class="status live">$2 · {{ tr("set of 4","kit com 4") }}</span>
             <h3>{{ tr("Sports","Esportes") }}</h3>
@@ -244,8 +261,10 @@
             <span class="go">{{ tr("See the set","Ver o kit") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
+        {% endif %}
+        {% if sets %}
         <a class="lcard fl half rv" href="#p-fl" data-goatcounter-click="card-floral" data-goatcounter-title="Line card: Floral">
-          <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-flower"/></svg></div></div>
+          <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/fl{{ '-pt' if pt }}-1-480.webp 480w, {{ R }}assets/img/fl{{ '-pt' if pt }}-1-960.webp 960w" sizes="(min-width:1040px) 400px, (min-width:700px) 50vw, 100vw"><img src="{{ R }}assets/img/fl{{ '-pt' if pt }}-1-960.jpg" alt="{{ tr('Bloom floral prints: peonies, wildflowers, tulips and magnolia','Quadros florais: peônias, flores do campo, tulipas e magnólia') }}" width="960" height="960" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
             <span class="status live">$2 · {{ tr("set of 4","kit com 4") }}</span>
             <h3>{{ tr("Floral · for moms","Floral · para mães") }}</h3>
@@ -253,19 +272,23 @@
             <span class="go">{{ tr("See the set","Ver o kit") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
-        <a class="lcard half notify rv" style="--d:.06s" href="{{ notify_general }}" data-goatcounter-click="notify-general" data-goatcounter-title="Notify me: new lines (card)">
-          <div class="lmedia"><div class="lart" aria-hidden="true"><svg><use href="#i-bell"/></svg></div></div>
+        {% endif %}
+        {% if xmas_ts %}
+        <a class="lcard half xl rv" style="--d:.06s" href="#xmas-santa" data-goatcounter-click="card-holiday" data-goatcounter-title="Line card: Takemi Holiday">
+          <div class="lmedia"><picture><source type="image/webp" srcset="{{ R }}assets/img/x-ts02{{ '-pt' if pt }}-2-1440.webp"><img src="{{ R }}assets/img/x-ts02{{ '-pt' if pt }}-1-960.jpg" alt="{{ tr('Vintage Santa sleigh watercolor print in a frame','Quadro do trenó do Papai Noel em aquarela, emoldurado') }}" width="960" height="1200" loading="lazy" decoding="async"></picture></div>
           <div class="lbody">
-            <span class="status">{{ tr("Stay in the loop","Fique por dentro") }}</span>
-            <h3>{{ tr("Hear when a line opens","Saiba quando uma linha abrir") }}</h3>
-            <p>{{ tr("Send us a quick email and we’ll write back when new lines open.","Mande um e-mail rápido e avisamos quando novas linhas abrirem.") }}</p>
-            <span class="go mail-go">{{ MAIL }} <svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span class="status live">$2 · {{ tr("8 prints","8 quadros") }}</span>
+            <h3>{{ tr("Takemi Holiday","Takemi Holiday") }}</h3>
+            <p>{{ tr("Vintage Santa and cozy winter prints for the season.","Quadros de Papai Noel vintage e inverno aconchegante para a época.") }}</p>
+            <span class="go">{{ tr("See the prints","Ver os quadros") }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
+        {% endif %}
       </div>
     </div>
   </section>
 
+{% if kids %}
   <section id="kids" class="alt sec-kids" aria-labelledby="kids-title">
     <div class="wrap">
       <div class="head split rv">
@@ -277,10 +300,12 @@
         {{ pcard(p, d=loop.index0*0.08) }}
         {%- endfor %}
       </div>
-      <p class="sec-note">{{ tr("“Your Name” on the previews shows where your child’s name goes. Buttons say “Coming soon” until checkout opens.","“Seu Nome” nas prévias mostra onde vai o nome da criança. Os botões mostram “Em breve” até a compra abrir.") }}</p>
+      <p class="sec-note">{{ tr("“Your Name” on the previews shows where your child’s name goes.","“Seu Nome” nas prévias mostra onde vai o nome da criança.") }}</p>
     </div>
   </section>
+  {% endif %}
 
+{% if emote %}
   <section id="pixel" class="sec-px" aria-labelledby="pixel-title">
     <div class="wrap">
       <div class="head split rv">
@@ -291,7 +316,9 @@
       <a class="xlink rv" href="#p-pk"><img src="{{ R }}assets/img/pk{{ '-pt' if pt }}-1-240.webp" alt="" width="56" height="56" loading="lazy"><div><strong>{{ tr("Tiny Kaiju for kids’ rooms","Tiny Kaiju para o quarto das crianças") }}</strong><span>{{ tr("The same pixel kaiju, as an editable print set.","O mesmo kaiju em pixel art, num kit de quadros editáveis.") }}</span></div><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
+  {% endif %}
 
+{% if rooted %}
   <section id="cellgroup" class="alt sec-cg" aria-labelledby="cg-title">
     <div class="wrap">
       <div class="head split rv">
@@ -302,7 +329,9 @@
       <p class="sec-note">{{ tr("Pilot edition: weeks 1–4.","Edição piloto: semanas 1 a 4.") }}</p>
     </div>
   </section>
+  {% endif %}
 
+{% if sets %}
   <section id="sets" aria-labelledby="sets-title">
     <div class="wrap">
       <div class="head split rv">
@@ -316,6 +345,7 @@
       </div>
     </div>
   </section>
+  {% endif %}
 
   <section id="studio" aria-labelledby="studio-title">
     <div class="wrap">
@@ -337,7 +367,7 @@
     <div class="wrap">
       <p class="kicker rv"><b></b>{{ tr("Contact","Contato") }}</p>
       <h2 id="contact-title" class="rv">{{ tr("Say <span class='hl'>hello</span>","Fale <span class='hl'>com a gente</span>") }}</h2>
-      <p class="rv">{{ tr("Questions, licenses, or want to hear when a line opens? Email us.","Dúvidas, licenças ou quer saber quando uma linha abrir? Mande um e-mail.") }}</p>
+      <p class="rv">{{ tr("Questions, licenses or a custom size? Email us.","Dúvidas, licenças ou um tamanho especial? Mande um e-mail.") }}</p>
       <a class="mail rv" href="mailto:{{ MAIL }}">{{ MAIL }}</a>
       <div class="ctas rv">
         <a class="btn btn-acc" href="mailto:{{ MAIL }}?subject={{ tr('Hello%20Takemi%20Studio','Ol%C3%A1%20Takemi%20Studio') }}"><svg aria-hidden="true"><use href="#i-mail"/></svg>{{ tr("Send an email","Enviar um e-mail") }}</a>

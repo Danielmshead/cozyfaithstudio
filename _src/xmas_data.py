@@ -30,7 +30,7 @@ def collection(rows, tr, pt, line):
     for did, slug, en, ptn, sub_en, sub_pt in rows:
         price, url = shop(slug); key = "x-%s%s" % (did.split("_", 1)[0], "-pt" if pt else "")
         name = tr(en, ptn)
-        out.append(dict(id=did.split("_", 1)[0], slug=slug, plain=name.replace("&amp;", "&"), name=name, sub=tr(sub_en, sub_pt), price=price_label(slug), url=url, img=key,
+        out.append(dict(id=did.split("_", 1)[0], slug=slug, plain=name.replace("&amp;", "&"), name=name, sub=tr(sub_en, sub_pt), price=price_label(slug), url=url, img=key, room=key,
                         imgs=[(key + "-1", tr("%s watercolor-style Christmas print (watermarked preview)" % en, "Quadro de Natal estilo aquarela %s (prévia com marca d’água)" % ptn)),
                               (key + "-2", tr("%s print in a frame (watermarked preview)" % en, "Quadro %s emoldurado (prévia com marca d’água)" % ptn)),
                               (key + "-3", tr("%s as 16:9 Frame TV art (watermarked preview)" % en, "%s em 16:9 para TV Frame (prévia com marca d’água)" % ptn))],
