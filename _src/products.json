@@ -1,126 +1,126 @@
 {
- "_how_to": "One entry per product. Paste the Payhip listing URL into payhip_url and run `python3 _src/build.py`: the 'Get it — $2' email button (GoatCounter get-<slug>) becomes a Payhip Buy button (GoatCounter buy-<slug>). UNLISTED_MODE in build.py: 'show' (default) lists products without a URL with the email button; 'hide' omits them. price is shown on the site in USD. Wall art (xmas-*, hymn-prints, he-is-risen) can also take \"variants\": {\"text|8x10\": url, \"notext|A3\": url, \"text\": url, \"notext\": url}. The card picks the most specific link for the chosen version + size, then payhip_url, then the email order button. For the Christmas wall art, hymn prints and He Is Risen, list one Payhip product that delivers both the With-Text and No-Text ZIPs and paste that single URL into payhip_url — no variants map is needed.",
- "products": {
-  "cozy-faith-christmas": {
-   "price": "2.00",
-   "payhip_url": "https://payhip.com/b/A2MvY",
-   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
-  },
-  "coloring-pages": {
-   "price": "2.00",
-   "payhip_url": "https://payhip.com/b/4oIN0",
-   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
-  },
-  "ornament-svg-bundle": {
-   "price": "2.00",
-   "payhip_url": "https://payhip.com/b/YhR7n",
-   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
-  },
-  "memory-cards": {
-   "price": "2.00",
-   "payhip_url": "https://payhip.com/b/a1goR",
-   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
-  },
-  "abide-prayer-journal": {
-   "price": "2.00",
-   "payhip_url": "https://payhip.com/b/Mo1xY",
-   "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
-  },
-  "xmas-nativity": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-star": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-shepherds": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-angel": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-wisemen": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-mary": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-manger": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-wreath": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-santa-portrait": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-sleigh": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-santa-forest": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-cabin": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-reindeer": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-fireside": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-village": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "xmas-truck": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "hymn-prints": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "he-is-risen": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "little-astronaut": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "tiny-kaiju-prints": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "tiny-kaiju-emotes": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "rooted-kids-cell-pilot": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "sports-set": {
-   "price": "2.00",
-   "payhip_url": ""
-  },
-  "floral-set": {
-   "price": "2.00",
-   "payhip_url": ""
+  "_how_to": "One entry per product. Paste the Payhip listing URL into payhip_url and run `python3 _src/build.py`: the 'Get it — $2' email button (GoatCounter get-<slug>) becomes a Payhip Buy button (GoatCounter buy-<slug>). UNLISTED_MODE in build.py: 'show' (default) lists products without a URL with the email button; 'hide' omits them. price is shown on the site in USD. Wall art (xmas-*, hymn-prints, he-is-risen) can also take \"variants\": {\"text|8x10\": url, \"notext|A3\": url, \"text\": url, \"notext\": url}. The card picks the most specific link for the chosen version + size, then payhip_url, then the email order button. For the Christmas wall art, hymn prints and He Is Risen, list one Payhip product that delivers both the With-Text and No-Text ZIPs and paste that single URL into payhip_url — no variants map is needed.",
+  "products": {
+    "cozy-faith-christmas": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/A2MvY",
+      "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+    },
+    "coloring-pages": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/4oIN0",
+      "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+    },
+    "ornament-svg-bundle": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/YhR7n",
+      "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+    },
+    "memory-cards": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/a1goR",
+      "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+    },
+    "abide-prayer-journal": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/Mo1xY",
+      "note": "Live on Payhip. Site shows $2; set the Payhip price to 2.00 USD too."
+    },
+    "xmas-nativity": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/fwIM2"
+    },
+    "xmas-star": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/UOg4V"
+    },
+    "xmas-shepherds": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/2w5N6"
+    },
+    "xmas-angel": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/puIrK"
+    },
+    "xmas-wisemen": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/Zs2HX"
+    },
+    "xmas-mary": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/513KZ"
+    },
+    "xmas-manger": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/tMSQF"
+    },
+    "xmas-wreath": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/3mfgR"
+    },
+    "xmas-santa-portrait": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/P2ylO"
+    },
+    "xmas-sleigh": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/XIL9n"
+    },
+    "xmas-santa-forest": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/RjO71"
+    },
+    "xmas-cabin": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/zWhd3"
+    },
+    "xmas-reindeer": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/QZbip"
+    },
+    "xmas-fireside": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/Dh6H5"
+    },
+    "xmas-village": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/Sc4pV"
+    },
+    "xmas-truck": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/bC9hK"
+    },
+    "hymn-prints": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/S8B1X"
+    },
+    "he-is-risen": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/zXrbo"
+    },
+    "little-astronaut": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/V0kmD"
+    },
+    "tiny-kaiju-prints": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/83Oo0"
+    },
+    "tiny-kaiju-emotes": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/DBiSt"
+    },
+    "rooted-kids-cell-pilot": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/8to5j"
+    },
+    "sports-set": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/DxWf6"
+    },
+    "floral-set": {
+      "price": "2.00",
+      "payhip_url": "https://payhip.com/b/3hk70"
+    }
   }
- }
 }

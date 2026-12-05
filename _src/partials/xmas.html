@@ -22,7 +22,7 @@
   <label class="sz"><span>{{ tr("Print size","Tamanho") }}</span>
     <select aria-label="{{ tr('Print size','Tamanho do quadro') }}: {{ p.plain|e }}">{% for v, en, ptl in SZ %}<option value="{{ v }}"{% if loop.first %} selected{% endif %}>{{ tr(en, ptl) }}</option>{% endfor %}</select>
   </label>
-  <p class="wnote">{{ tr("Same price for every size and version. Your download has all 9 sizes; we note the one you picked.","Mesmo preço para qualquer tamanho e versão. O download traz os 9 tamanhos; anotamos o que você escolheu.") }}</p>
+  <p class="wnote">{{ tr("You get both versions and all 9 sizes in one purchase. Use these to preview; they don't change what you buy.","A compra já inclui as duas versões e os 9 tamanhos. Use os botões para ver a prévia; eles não mudam o que você leva.") }}</p>
 </div>
 {%- endif -%}
 {%- endmacro -%}

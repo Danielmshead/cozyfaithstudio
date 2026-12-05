@@ -91,25 +91,25 @@ def cozy_soon(tr):
 def _cozy_soon(tr):
     lic = tr("License: personal use and small church, classroom or homeschool use.","Licença: uso pessoal e uso em igreja pequena, sala de aula ou ensino em casa.")
     return [
-      dict(id="hymn", slug="hymn-prints", plain="Hymns of Faith: 6 Classic Hymn Prints", lic=lic, wall=True, k="hymn", knt="hymn-nt",
+      dict(id="hymn", slug="hymn-prints", schema="Hymns of Faith: 6 Classic Hymn Prints", plain="Hymns of Faith: 6 Classic Hymn Prints", lic=lic, wall=True, k="hymn", knt="hymn-nt",
         tag=tr("Printable wall art","Quadros para imprimir"), title="Hymns of Faith: <em>6 Classic Hymn Prints</em>",
         imgs=[("hymn-1", tr("Hymns of Faith: six full-bleed hymn paintings (watermarked)","Hymns of Faith: seis pinturas de hinos, borda a borda (com marca d’água)")),
               ("hymn-2", tr("It Is Well With My Soul print in a frame, no white border (watermarked)","Quadro It Is Well With My Soul emoldurado, sem margem branca (com marca d’água)")),
               ("hymn-3", tr("Print ratios included: 2:3, 4:5, 11:14 and ISO A (watermarked)","Proporções incluídas: 2:3, 4:5, 11:14 e ISO A (com marca d’água)"))],
-        desc=tr("Six beloved public-domain hymns over new full-bleed paintings in a classic oil style: It Is Well With My Soul (sea at sunrise), Amazing Grace (a valley path), Come, Thou Fount (a forest spring), Blessed Assurance (a wheat field), Holy, Holy, Holy (mountains at dawn) and Rock of Ages (a sea cliff). Choose the version with the hymn lines or the painting alone.",
-                "Seis hinos amados, de domínio público, sobre novas pinturas borda a borda em estilo óleo clássico: It Is Well With My Soul (mar ao nascer do sol), Amazing Grace (um caminho no vale), Come, Thou Fount (uma fonte na floresta), Blessed Assurance (um campo de trigo), Holy, Holy, Holy (montanhas ao amanhecer) e Rock of Ages (um penhasco à beira-mar). Escolha a versão com a letra do hino ou só a pintura."),
-        specs=[tr("6 paintings, each with the hymn lines (English) or with no text","6 pinturas, com a letra do hino (em inglês) ou sem texto"),
+        desc=tr("Six beloved public-domain hymns over new full-bleed paintings in a classic oil style: It Is Well With My Soul (sea at sunrise), Amazing Grace (a valley path), Come, Thou Fount (a forest spring), Blessed Assurance (a wheat field), Holy, Holy, Holy (mountains at dawn) and Rock of Ages (a sea cliff). One purchase includes the version with the hymn lines and the painting alone.",
+                "Seis hinos amados, de domínio público, sobre novas pinturas borda a borda em estilo óleo clássico: It Is Well With My Soul (mar ao nascer do sol), Amazing Grace (um caminho no vale), Come, Thou Fount (uma fonte na floresta), Blessed Assurance (um campo de trigo), Holy, Holy, Holy (montanhas ao amanhecer) e Rock of Ages (um penhasco à beira-mar). A compra inclui a versão com a letra do hino e a pintura sozinha."),
+        specs=[tr("6 paintings, each included with the hymn lines (English) and with no text","6 pinturas, cada uma com a letra do hino (em inglês) e sem texto"),
                tr("Full bleed: the painting runs edge to edge, no white border","Borda a borda: a pintura vai até a borda, sem margem branca"),
                tr("9 sizes at 300 DPI: 8×10 to 24×36 in and A4 to A1","9 tamanhos em 300 DPI: de 20×25 a 60×90 cm e de A4 a A1")],
         mail=notify(tr("Hymns of Faith prints","Quadros Hymns of Faith"))),
-      dict(id="risen", slug="he-is-risen", plain=tr("He Is Risen: Matthew 28:6 KJV Wall Art","Ele Ressuscitou: quadro de Mateus 28:6"), lic=lic, wall=True, k=tr("risen","risen-pt"), knt="risen-nt",
+      dict(id="risen", slug="he-is-risen", schema=tr("He Is Risen: Matthew 28:6 KJV Wall Art","Ele Ressuscitou: quadro de Mateus 28:6"), plain=tr("He Is Risen: Matthew 28:6 KJV Wall Art","Ele Ressuscitou: quadro de Mateus 28:6"), lic=lic, wall=True, k=tr("risen","risen-pt"), knt="risen-nt",
         tag=tr("Easter wall art","Quadro de Páscoa"), title=tr("He Is Risen: <em>Matthew 28:6</em> Wall Art","Ele Ressuscitou: <em>Mateus 28:6</em>"),
         imgs=[(tr("risen-1","risen-pt-1"), tr("He Is Risen Matthew 28:6 KJV painting: empty tomb and white lilies (watermarked)","Quadro Ele Ressuscitou, Mateus 28:6: túmulo vazio e lírios brancos (com marca d’água)")),
               (tr("risen-2","risen-pt-2"), tr("He Is Risen print in a frame, no white border (watermarked)","Quadro Ele Ressuscitou emoldurado, sem margem branca (com marca d’água)")),
               (tr("risen-3","risen-pt-3"), tr("Print ratios included: 2:3, 4:5, 11:14 and ISO A (watermarked)","Proporções incluídas: 2:3, 4:5, 11:14 e ISO A (com marca d’água)"))],
-        desc=tr("Matthew 28:6 from the King James Version, “He is not here: for he is risen, as he said”, set into a new full-bleed painting of the empty tomb at sunrise, with white lilies and the three crosses on the hill. Or choose the painting with no text.",
-                "Mateus 28:6, “Ele não está aqui, porque ressuscitou, como havia dito”, dentro de uma nova pintura borda a borda do túmulo vazio ao nascer do sol, com lírios brancos e as três cruzes no monte. Ou escolha a pintura sem texto."),
-        specs=[tr("With the verse (English KJV, plus a Portuguese version) or with no text","Com o versículo (em português e na KJV em inglês) ou sem texto"),
+        desc=tr("Matthew 28:6 from the King James Version, “He is not here: for he is risen, as he said”, set into a new full-bleed painting of the empty tomb at sunrise, with white lilies and the three crosses on the hill. One purchase includes the version with the verse and the painting with no text.",
+                "Mateus 28:6, “Ele não está aqui, porque ressuscitou, como havia dito”, dentro de uma nova pintura borda a borda do túmulo vazio ao nascer do sol, com lírios brancos e as três cruzes no monte. A compra inclui a versão com o versículo e a pintura sem texto."),
+        specs=[tr("Includes the verse (English KJV, plus a Portuguese version) and a no-text version","Inclui o versículo (em português e na KJV em inglês) e uma versão sem texto"),
                tr("Full bleed: the painting runs edge to edge, no white border","Borda a borda: a pintura vai até a borda, sem margem branca"),
                tr("9 sizes at 300 DPI: 8×10 to 24×36 in and A4 to A1","9 tamanhos em 300 DPI: de 20×25 a 60×90 cm e de A4 a A1")],
         mail=notify(tr("He Is Risen Easter print","Quadro Ele Ressuscitou"))),
@@ -207,9 +207,33 @@ def home_data(tr, pt):
 import re
 def plain(t): return re.sub(r"<[^>]+>", "", t).replace("&amp;", "&")
 
+def ld_product(p, path, brand, name_suffix=""):
+    """One schema.org Product + Offer for a live Payhip listing. Falls back if schema/plain/imgs vary."""
+    url = (p.get("url") or "").strip()
+    if not url:
+        return None
+    name = plain(p.get("schema") or p.get("plain") or p.get("name") or p.get("title") or "")
+    if name_suffix and name_suffix not in name:
+        name = name + name_suffix
+    if p.get("img"):
+        img = BASE + "assets/img/%s-1-960.jpg" % p["img"]
+        frag = "#x-" + p["id"]
+    else:
+        img = BASE + "assets/img/%s-960.jpg" % p["imgs"][0][0]
+        frag = "#p-" + p["id"]
+    rec = {"@type": "Product", "name": name, "image": [img],
+           "url": BASE + path + frag, "brand": brand,
+           "offers": {"@type": "Offer", "price": "%.2f" % float(shop(p["slug"])[0]), "priceCurrency": "USD",
+                      "url": url, "availability": "https://schema.org/InStock", "seller": {"@id": BASE + "#org"}}}
+    if p.get("desc"):
+        rec["description"] = plain(p["desc"])
+    elif p.get("wall"):
+        rec["description"] = plain(p.get("sub") or name) + ". " + "One purchase includes both versions (with text and no text) and all 9 sizes at 300 DPI."
+    return rec
+
 def jsonld(tpl, tr, pt, PATH):
-    """Structured data: Organization + WebSite on every page; on CozyFaith also a breadcrumb and a Product per
-    Payhip listing (price only for real, live listings; items without a Payhip URL get no Product/Offer)."""
+    """Structured data: Organization + WebSite on every page; a Product/Offer per live Payhip listing
+    on the page where it is sold (price 2.00 USD, offer url = Payhip). Items without a Payhip URL are omitted."""
     lang = "pt-BR" if pt else "en"
     org = {"@type": "Organization", "@id": BASE + "#org", "name": "Takemi Studio", "url": BASE, "logo": BASE + "icon-512.png",
            "email": MAIL, "description": tr("Independent digital design studio: Christian printables, kids’ wall art, pixel art and streamer emotes, designed and curated by Takemi Studio.", "Estúdio independente de design digital: imprimíveis cristãos, quadros infantis, pixel art e emotes para streamers, criados e selecionados pelo Takemi Studio."), "brand": {"@type": "Brand", "@id": BASE + "cozyfaith/#brand", "name": "CozyFaith Studio", "url": BASE + "cozyfaith/"},
@@ -218,24 +242,35 @@ def jsonld(tpl, tr, pt, PATH):
     page = {"@type": "CollectionPage" if tpl == "cozyfaith.html" else "WebPage", "@id": BASE + PATH + "#page", "url": BASE + PATH,
             "inLanguage": lang, "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#org"}}
     g = [org, site, page]
+    cf_brand = {"@id": BASE + "cozyfaith/#brand"}
+    tk_brand = {"@type": "Brand", "name": "Takemi Studio", "@id": BASE + "#org"}
+    cf_suf = tr(" · Christian Christmas Painting Print", " · Quadro cristão de Natal")
+    ts_suf = tr(" · Christmas Wall Art Print", " · Quadro de Natal")
+    def add(p, brand, suffix=""):
+        rec = ld_product(p, PATH, brand, suffix)
+        if rec: g.append(rec)
     if tpl == "cozyfaith.html":
         home = BASE + ("pt/" if pt else "")
         g.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Takemi Studio", "item": home},
             {"@type": "ListItem", "position": 2, "name": "CozyFaith Studio", "item": BASE + PATH}]})
-        xc = xmas(tr, pt)["xmas_cf"]
-        for p in xc:
-            if not p["url"]: continue
-            g.append({"@type": "Product", "name": plain(p["name"]) + " · Christian Christmas Painting Print", "image": [BASE + "assets/img/%s-1-960.jpg" % p["img"]],
-                      "url": BASE + PATH + "#x-" + p["id"], "brand": {"@id": BASE + "cozyfaith/#brand"},
-                      "offers": {"@type": "Offer", "price": "%.2f" % float(shop(p["slug"])[0]), "priceCurrency": "USD", "url": p["url"], "availability": "https://schema.org/InStock", "seller": {"@id": BASE + "#org"}}})
+        for p in xmas(tr, pt)["xmas_cf"]:
+            add(p, cf_brand, cf_suf)
         for p in cozy_products(tr) + cozy_soon(tr):
-            if not p["url"]: continue
-            g.append({"@type": "Product", "name": p["schema"], "description": plain(p["desc"]),
-                      "image": [BASE + "assets/img/%s-960.jpg" % p["imgs"][0][0]], "url": BASE + PATH + "#p-" + p["id"],
-                      "brand": {"@id": BASE + "cozyfaith/#brand"},
-                      "offers": {"@type": "Offer", "price": "%.2f" % float(shop(p["slug"])[0]), "priceCurrency": "USD", "url": p["url"],
-                                 "availability": "https://schema.org/InStock", "seller": {"@id": BASE + "#org"}}})
+            add(p, cf_brand)
+    else:
+        xm = xmas(tr, pt); hd = home_data(tr, pt)
+        for p in xm["xmas_cf"]:
+            add(p, cf_brand, cf_suf)
+        for p in xm["xmas_ts"]:
+            add(p, tk_brand, ts_suf)
+        for p in hd["kids"] + [hd["emote"], hd["rooted"]] + hd["sets"]:
+            if p: add(p, tk_brand)
+        # CozyFaith shop teasers on this page: canonical Product URL is the full card on /cozyfaith/
+        cf_path = ("pt/" if pt else "") + "cozyfaith/"
+        for p in cozy_products(tr) + cozy_soon(tr):
+            rec = ld_product(p, cf_path, cf_brand)
+            if rec: g.append(rec)
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 def render(tpl, out, pt, R, PATH, HOME, ALT, **kw):
