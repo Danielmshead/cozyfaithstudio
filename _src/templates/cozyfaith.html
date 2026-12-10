@@ -58,6 +58,7 @@
         <li><a href="{{ HOME }}">← Takemi Studio</a></li>
         <li><a href="#christmas">{{ tr("Christmas","Natal") }}</a></li>
         <li><a href="#shop">{{ tr("Designs","Produtos") }}</a></li>
+        <li><a href="{{ '../../products/' if pt else '../products/' }}" hreflang="en" lang="en">All printables</a></li>
         <li><a href="#about">{{ tr("About","Sobre") }}</a></li>
         <li><a href="#license">{{ tr("License &amp; FAQ","Licença e dúvidas") }}</a></li>
         <li><a href="#contact">{{ tr("Contact","Contato") }}</a></li>
@@ -252,7 +253,7 @@
     <div class="f-grid">
       <img src="{{ R }}assets/logo-light.svg" alt="CozyFaith Studio" width="156" height="48" loading="lazy">
       <nav aria-label="{{ tr('Footer','Rodapé') }}">
-        <a href="{{ HOME }}">Takemi Studio</a><a href="#shop">{{ tr("Designs","Produtos") }}</a><a href="#license">{{ tr("License &amp; FAQ","Licença e dúvidas") }}</a><a href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-footer" data-goatcounter-title="Payhip shop (CozyFaith footer)">{{ tr("Payhip shop","Loja no Payhip") }}</a><a href="{{ ALT if pt else './' }}" hreflang="en" lang="en"{% if not pt %} aria-current="true"{% endif %} data-goatcounter-click="lang-to-en" data-goatcounter-title="Language toggle (CozyFaith footer): English">EN</a><a href="{{ './' if pt else ALT }}" hreflang="pt-BR" lang="pt-BR"{% if pt %} aria-current="true"{% endif %} data-goatcounter-click="lang-to-pt" data-goatcounter-title="Language toggle (CozyFaith footer): Português">PT</a><a href="mailto:head.dev.gg@gmail.com">head.dev.gg@gmail.com</a>
+        <a href="{{ HOME }}">Takemi Studio</a><a href="#shop">{{ tr("Designs","Produtos") }}</a><a href="{{ '../../products/' if pt else '../products/' }}" hreflang="en" lang="en">All printables</a><a href="#license">{{ tr("License &amp; FAQ","Licença e dúvidas") }}</a><a href="https://payhip.com/CozyFaithStudio" rel="noopener" data-goatcounter-click="shop-payhip-footer" data-goatcounter-title="Payhip shop (CozyFaith footer)">{{ tr("Payhip shop","Loja no Payhip") }}</a><a href="{{ ALT if pt else './' }}" hreflang="en" lang="en"{% if not pt %} aria-current="true"{% endif %} data-goatcounter-click="lang-to-en" data-goatcounter-title="Language toggle (CozyFaith footer): English">EN</a><a href="{{ './' if pt else ALT }}" hreflang="pt-BR" lang="pt-BR"{% if pt %} aria-current="true"{% endif %} data-goatcounter-click="lang-to-pt" data-goatcounter-title="Language toggle (CozyFaith footer): Português">PT</a><a href="mailto:head.dev.gg@gmail.com">head.dev.gg@gmail.com</a>
       </nav>
     </div>
     <p class="legal">{{ tr("© 2026 Takemi Studio. CozyFaith Studio is a Takemi Studio line. Original designs, designed and curated by Takemi Studio. Images on this site are watermarked previews. Scripture quotations are from the King James Version (public domain).","© 2026 Takemi Studio. CozyFaith Studio é uma linha do Takemi Studio. Artes originais, criadas e selecionadas pelo Takemi Studio. As imagens deste site são prévias com marca d’água. As citações bíblicas são da King James Version (domínio público).") }}</p>

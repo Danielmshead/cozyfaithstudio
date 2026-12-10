@@ -2,30 +2,121 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://danielmshead.github.io/cozyfaithstudio/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://danielmshead.github.io/cozyfaithstudio/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://danielmshead.github.io/cozyfaithstudio/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://danielmshead.github.io/cozyfaithstudio/"/>
   </url>
   <url>
     <loc>https://danielmshead.github.io/cozyfaithstudio/pt/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://danielmshead.github.io/cozyfaithstudio/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://danielmshead.github.io/cozyfaithstudio/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://danielmshead.github.io/cozyfaithstudio/"/>
   </url>
   <url>
     <loc>https://danielmshead.github.io/cozyfaithstudio/cozyfaith/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://danielmshead.github.io/cozyfaithstudio/cozyfaith/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://danielmshead.github.io/cozyfaithstudio/pt/cozyfaith/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://danielmshead.github.io/cozyfaithstudio/cozyfaith/"/>
   </url>
   <url>
     <loc>https://danielmshead.github.io/cozyfaithstudio/pt/cozyfaith/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://danielmshead.github.io/cozyfaithstudio/cozyfaith/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://danielmshead.github.io/cozyfaithstudio/pt/cozyfaith/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://danielmshead.github.io/cozyfaithstudio/cozyfaith/"/>
+  </url>
+
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/hymn-wall-art-printables/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/he-is-risen-matthew-28-6-easter-wall-art/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/lamentations-3-22-23-new-every-morning-scripture-print/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/easter-resurrection-story-coloring-pages-for-kids/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/scripture-memory-cards-kjv-52-weeks/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/kjv-prayer-journal-bible-study-printable/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/christian-christmas-watercolor-clipart-nativity/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/christmas-nativity-bible-story-coloring-pages-30/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/christian-ornament-svg-bundle-nativity-cricut/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/born-this-day-nativity-christmas-wall-art/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/rejoice-star-of-bethlehem-christmas-wall-art/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/keeping-watch-shepherds-christmas-wall-art/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/glory-to-god-herald-angel-christmas-wall-art/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/come-to-worship-wise-men-christmas-wall-art/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/prince-of-peace-mary-and-jesus-christmas-wall-art/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/emmanuel-manger-christmas-wall-art/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://danielmshead.github.io/cozyfaithstudio/products/the-light-shineth-advent-wreath-christmas-wall-art/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
   </url>
 </urlset>

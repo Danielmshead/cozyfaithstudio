@@ -312,3 +312,7 @@ for en, ptp in pairs:
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % BASE)
 print("wrote sitemap.xml, robots.txt")
+
+# per-product SEO pages + sitemap entries (must run after the sitemap above is written)
+import build_products_pages
+build_products_pages.main()
