@@ -175,7 +175,7 @@ PRODUCTS = [
 ]
 # Pending products: pages are generated once "url" is set (publish on Payhip, then fill in the URL here)
 PENDING = [
- dict(slug="bible-story-coloring-pages-for-kids-kjv", sku="", url="", price="4.79", line="cozyfaith", board="Christian Coloring Pages",
+ dict(slug="bible-story-coloring-pages-for-kids-kjv", sku="AhLBX", url="https://payhip.com/b/AhLBX", price="4.79", line="cozyfaith", board="Christian Coloring Pages",
   name="Bible Story Coloring Pages for Kids, 15 Labeled Old and New Testament Scenes with KJV Verses",
   h1="Bible Story Coloring Pages for Kids: 15 Labeled Scenes with KJV Verses",
   seo_title="Bible Story Coloring Pages for Kids PDF, 15 Pages with KJV Verses | CozyFaith",
@@ -189,7 +189,7 @@ PENDING = [
   pin_desc="15 printable Bible story coloring pages for kids from Creation to the Good Samaritan, each labeled with a KJV verse. Noah, David, Daniel, Jonah, Zacchaeus and more. Letter and A4 PDF plus PNG. #biblecoloringpages #sundayschool #kidsbibleactivity #homeschool",
   payhip_title="Bible Story Coloring Pages for Kids, 15 Labeled Old and New Testament Scenes with KJV Verses, Sunday School PDF Printable",
   payhip_desc="x"),
- dict(slug="christmas-nativity-coloring-pages-for-kids-kjv", sku="", url="", price="3.99", line="cozyfaith", board="Christian Coloring Pages",
+ dict(slug="christmas-nativity-coloring-pages-for-kids-kjv", sku="N8la0", url="https://payhip.com/b/N8la0", price="3.99", line="cozyfaith", board="Christian Coloring Pages",
   name="Christmas Nativity Coloring Pages for Kids, 15 Bible Story Pages with KJV Verses",
   h1="Christmas Nativity Coloring Pages for Kids: 15 Bible Story Pages with KJV Verses",
   seo_title="Christmas Nativity Coloring Pages for Kids PDF, KJV Verses | CozyFaith",
