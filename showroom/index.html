@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Showroom: Christmas Living Room | CozyFaith Studio</title>
+<meta name="description" content="Walk through a cozy Christmas living room and see CozyFaith printable wall art framed on the wall before you buy.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0a08">
+<link rel="icon" href="../assets/cozyfaith-favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://takemistudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="stage" aria-label="3D view of a Christmas living room with framed art"></div>
+
+<header class="top">
+  <a class="brand" href="../cozyfaith/"><span class="mark">CozyFaith</span><span class="sub">Studio</span></a>
+  <span class="room-name">Showroom &middot; Christmas Living Room</span>
+  <a class="back" href="../cozyfaith/" data-goatcounter-click="showroom-back-to-catalog">Back to catalog</a>
+</header>
+
+<nav id="views" class="views" aria-label="Viewpoints"></nav>
+<p class="hint">Drag to look around &middot; pinch or scroll to move closer &middot; tap a frame to pick it</p>
+
+<aside class="panel" aria-label="Choose art">
+  <button id="sheet-toggle" class="sheet-toggle" type="button" aria-label="Show or hide the art picker"><span></span></button>
+  <div class="panel-body">
+    <div class="product">
+      <div>
+        <h2 id="p-title">&nbsp;</h2>
+        <p id="p-sub" class="muted">&nbsp;</p>
+      </div>
+      <div class="buy-row">
+        <span id="p-price" class="price"></span>
+        <a id="buy" class="buy" href="https://payhip.com/CozyFaithStudio" target="_blank" rel="noopener">Buy on Payhip</a>
+      </div>
+      <p class="fine">Instant digital download. Print at home or at a print shop. Frame not included.</p>
+    </div>
+    <div class="slot-row">
+      <label class="slot-label" for="slot">Frame</label>
+      <select id="slot"></select>
+    </div>
+    <div class="options">
+      <div class="seg" role="group" aria-label="Version">
+        <button type="button" data-version="text">With verse</button>
+        <button type="button" data-version="art">Art only</button>
+      </div>
+      <div class="seg" role="group" aria-label="Frame finish">
+        <button type="button" data-finish="black">Black</button>
+        <button type="button" data-finish="oak">Oak</button>
+        <button type="button" data-finish="white">White</button>
+      </div>
+      <label class="check"><input id="mat" type="checkbox" checked> Mat</label>
+    </div>
+    <div id="picker" class="picker"></div>
+    <p class="fine"><a href="../cozyfaith/">See the full catalog</a> &middot; <a href="https://payhip.com/CozyFaithStudio" target="_blank" rel="noopener">Shop on Payhip</a></p>
+  </div>
+</aside>
+
+<div id="loader" class="loader" role="status">
+  <div class="loader-inner">
+    <p class="loader-mark">CozyFaith Studio</p>
+    <p class="loader-title">Preparing the Christmas living room</p>
+    <div class="load-track"><div id="load-bar" class="load-bar"></div></div>
+    <p class="loader-tip">Drag to look around. Pick a print and see it framed on the wall.</p>
+  </div>
+</div>
+
+<div class="fallback">
+  <p>This 3D showroom needs WebGL, which your browser does not have turned on.</p>
+  <p><a href="../cozyfaith/">Browse the catalog instead</a></p>
+</div>
+<div class="failed-msg">
+  <p>The showroom could not load. Please refresh, or <a href="../cozyfaith/">browse the catalog</a>.</p>
+</div>
+<noscript><p class="noscript">The 3D showroom needs JavaScript. <a href="../cozyfaith/">Browse the catalog</a>.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+{
+ "products": [
+  {
+   "id": "cf01",
+   "slug": "xmas-nativity",
+   "title": "Born This Day",
+   "subtitle": "Nativity · Luke 2:11",
+   "group": "Scripture Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/fwIM2",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/cf01-text.webp",
+    "art": "assets/art/cf01-art.webp"
+   },
+   "thumb": "assets/art/cf01-thumb.webp"
+  },
+  {
+   "id": "cf02",
+   "slug": "xmas-star",
+   "title": "Rejoice",
+   "subtitle": "Star of Bethlehem · Matthew 2:10",
+   "group": "Scripture Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/UOg4V",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/cf02-text.webp",
+    "art": "assets/art/cf02-art.webp"
+   },
+   "thumb": "assets/art/cf02-thumb.webp"
+  },
+  {
+   "id": "cf03",
+   "slug": "xmas-shepherds",
+   "title": "Keeping Watch",
+   "subtitle": "Shepherds · Luke 2:8",
+   "group": "Scripture Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/2w5N6",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/cf03-text.webp",
+    "art": "assets/art/cf03-art.webp"
+   },
+   "thumb": "assets/art/cf03-thumb.webp"
+  },
+  {
+   "id": "cf04",
+   "slug": "xmas-angel",
+   "title": "Glory to God",
+   "subtitle": "Herald angel · Luke 2:14",
+   "group": "Scripture Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/puIrK",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/cf04-text.webp",
+    "art": "assets/art/cf04-art.webp"
+   },
+   "thumb": "assets/art/cf04-thumb.webp"
+  },
+  {
+   "id": "cf05",
+   "slug": "xmas-wisemen",
+   "title": "Come to Worship",
+   "subtitle": "Wise men · Matthew 2:2",
+   "group": "Scripture Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/Zs2HX",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/cf05-text.webp",
+    "art": "assets/art/cf05-art.webp"
+   },
+   "thumb": "assets/art/cf05-thumb.webp"
+  },
+  {
+   "id": "cf06",
+   "slug": "xmas-mary",
+   "title": "Prince of Peace",
+   "subtitle": "Mary and the Christ child · Isaiah 9:6",
+   "group": "Scripture Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/513KZ",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/cf06-text.webp",
+    "art": "assets/art/cf06-art.webp"
+   },
+   "thumb": "assets/art/cf06-thumb.webp"
+  },
+  {
+   "id": "cf07",
+   "slug": "xmas-manger",
+   "title": "Emmanuel",
+   "subtitle": "The manger · Matthew 1:23",
+   "group": "Scripture Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/tMSQF",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/cf07-text.webp",
+    "art": "assets/art/cf07-art.webp"
+   },
+   "thumb": "assets/art/cf07-thumb.webp"
+  },
+  {
+   "id": "cf08",
+   "slug": "xmas-wreath",
+   "title": "The Light Shineth",
+   "subtitle": "Advent wreath · John 1:5",
+   "group": "Scripture Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/3mfgR",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/cf08-text.webp",
+    "art": "assets/art/cf08-art.webp"
+   },
+   "thumb": "assets/art/cf08-thumb.webp"
+  },
+  {
+   "id": "ts01",
+   "slug": "xmas-santa-portrait",
+   "title": "Merry Christmas Santa",
+   "subtitle": "Vintage Santa portrait",
+   "group": "Traditional Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/P2ylO",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/ts01-text.webp",
+    "art": "assets/art/ts01-art.webp"
+   },
+   "thumb": "assets/art/ts01-thumb.webp"
+  },
+  {
+   "id": "ts02",
+   "slug": "xmas-sleigh",
+   "title": "Santa's Sleigh Over the Village",
+   "subtitle": "Sleigh & reindeer",
+   "group": "Traditional Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/XIL9n",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/ts02-text.webp",
+    "art": "assets/art/ts02-art.webp"
+   },
+   "thumb": "assets/art/ts02-thumb.webp"
+  },
+  {
+   "id": "ts03",
+   "slug": "xmas-santa-forest",
+   "title": "Santa's Winter Walk",
+   "subtitle": "Santa with a sack of toys",
+   "group": "Traditional Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/RjO71",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/ts03-text.webp",
+    "art": "assets/art/ts03-art.webp"
+   },
+   "thumb": "assets/art/ts03-thumb.webp"
+  },
+  {
+   "id": "ts04",
+   "slug": "xmas-cabin",
+   "title": "Cozy Christmas Cabin",
+   "subtitle": "Snowy cabin",
+   "group": "Traditional Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/zWhd3",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/ts04-text.webp",
+    "art": "assets/art/ts04-art.webp"
+   },
+   "thumb": "assets/art/ts04-thumb.webp"
+  },
+  {
+   "id": "ts05",
+   "slug": "xmas-reindeer",
+   "title": "Merry & Bright Reindeer",
+   "subtitle": "Reindeer with a wreath",
+   "group": "Traditional Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/QZbip",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/ts05-text.webp",
+    "art": "assets/art/ts05-art.webp"
+   },
+   "thumb": "assets/art/ts05-thumb.webp"
+  },
+  {
+   "id": "ts06",
+   "slug": "xmas-fireside",
+   "title": "By the Chimney With Care",
+   "subtitle": "Christmas Eve fireside",
+   "group": "Traditional Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/Dh6H5",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/ts06-text.webp",
+    "art": "assets/art/ts06-art.webp"
+   },
+   "thumb": "assets/art/ts06-thumb.webp"
+  },
+  {
+   "id": "ts07",
+   "slug": "xmas-village",
+   "title": "'Tis the Season Village",
+   "subtitle": "Victorian Christmas village",
+   "group": "Traditional Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/Sc4pV",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/ts07-text.webp",
+    "art": "assets/art/ts07-art.webp"
+   },
+   "thumb": "assets/art/ts07-thumb.webp"
+  },
+  {
+   "id": "ts08",
+   "slug": "xmas-truck",
+   "title": "Farm Fresh Christmas Trees",
+   "subtitle": "Vintage red truck",
+   "group": "Traditional Christmas",
+   "price": "2.00",
+   "url": "https://payhip.com/b/bC9hK",
+   "aspect": 0.7998,
+   "images": {
+    "text": "assets/art/ts08-text.webp",
+    "art": "assets/art/ts08-art.webp"
+   },
+   "thumb": "assets/art/ts08-thumb.webp"
+  }
+ ]
+}
