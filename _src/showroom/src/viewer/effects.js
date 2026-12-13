@@ -15,7 +15,7 @@ export function rng(seed = 1) {
 }
 
 // ---------------------------------------------------------------- fire
-export function createFire({ width = 0.7, height = 0.55, quality = 'high', barkMaterial = null } = {}) {
+export function createFire({ width = 0.7, height = 0.55, quality = 'high', barkMaterial = null, intensity = 3.2 } = {}) {
   const group = new THREE.Group();
   const uniforms = { uTime: { value: 0 } };
   const flameMat = (seed, strength) => new THREE.ShaderMaterial({
@@ -73,7 +73,8 @@ export function createFire({ width = 0.7, height = 0.55, quality = 'high', barkM
     log.castShadow = true; log.receiveShadow = true;
     group.add(log);
   }
-  const light = new THREE.PointLight(0xff8f45, 3.2, 8, 2);
+  const light = new THREE.PointLight(0xff8a3c, intensity, 9, 2);
+  if (quality === 'high') { light.castShadow = true; light.shadow.mapSize.set(512, 512); light.shadow.bias = -0.003; light.shadow.radius = 5; light.shadow.camera.near = 0.1; }
   light.position.set(0, 0.32, 0.02);
   group.add(light);
   const baseIntensity = light.intensity;
@@ -81,7 +82,7 @@ export function createFire({ width = 0.7, height = 0.55, quality = 'high', barkM
     group, light,
     update(t) {
       uniforms.uTime.value = t;
-      const flick = 0.82 + 0.09 * Math.sin(t * 7.3) + 0.06 * Math.sin(t * 13.7 + 1.3) + 0.05 * Math.sin(t * 23.1 + 0.4);
+      const flick = 0.8 + 0.1 * Math.sin(t * 7.3) + 0.06 * Math.sin(t * 13.7 + 1.3) + 0.05 * Math.sin(t * 23.1 + 0.4);
       light.intensity = baseIntensity * flick;
       endMat.emissiveIntensity = 0.45 + 0.25 * flick;
     },
@@ -89,7 +90,7 @@ export function createFire({ width = 0.7, height = 0.55, quality = 'high', barkM
 }
 
 // ---------------------------------------------------------------- fir twig (shared by tree + garland)
-export function createTwigGeometry({ needles = 16, length = 0.15, needleLen = 0.045 } = {}) {
+export function createTwigGeometry({ needles = 16, length = 0.15, needleLen = 0.045, needleRadius = 0.0028 } = {}) {
   const parts = [];
   const r = rng(7);
   const stem = new THREE.CylinderGeometry(0.0025, 0.004, length, 4, 1);
@@ -99,7 +100,7 @@ export function createTwigGeometry({ needles = 16, length = 0.15, needleLen = 0.
     const t = (i + 0.5) / needles;
     const side = i % 2 ? 1 : -1;
     // flattened 3-sided needle
-    const g = new THREE.ConeGeometry(0.0028, needleLen * (0.75 + 0.35 * (1 - t)), 3, 1);
+    const g = new THREE.ConeGeometry(needleRadius, needleLen * (0.75 + 0.35 * (1 - t)), 3, 1, true);
     g.scale(1, 1, 0.55);
     g.translate(0, needleLen * 0.45, 0);
     const up = (r() - 0.35) * 0.9;
@@ -110,7 +111,7 @@ export function createTwigGeometry({ needles = 16, length = 0.15, needleLen = 0.
     g.translate(0, 0, t * length);
     parts.push(g);
     // a second, upward row makes the twig read as a full fir sprig
-    const g2 = new THREE.ConeGeometry(0.0026, needleLen * 0.8, 3, 1);
+    const g2 = new THREE.ConeGeometry(needleRadius * 0.93, needleLen * 0.8, 3, 1, true);
     g2.scale(1, 1, 0.55);
     g2.translate(0, needleLen * 0.4, 0);
     g2.rotateX(-0.7 - r() * 0.3);
@@ -127,7 +128,7 @@ export function createTwigGeometry({ needles = 16, length = 0.15, needleLen = 0.
 }
 
 function needleMaterial() {
-  return new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0, envMapIntensity: 0.7 });
+  return new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0, envMapIntensity: 0.7, side: THREE.DoubleSide });
 }
 
 // ---------------------------------------------------------------- string lights
@@ -166,145 +167,210 @@ export class TwinkleLights {
 }
 
 // ---------------------------------------------------------------- Christmas tree
-export function createChristmasTree({ height = 2.3, radius = 0.85, quality = 'high', seed = 11 } = {}) {
+// Lush fir built from ~10k instanced sprigs in layered whorls plus an inner filler layer, so no trunk or
+// core primitive is visible. Warm 2200K micro lights sit both on the surface and deeper inside for glow.
+export function createChristmasTree({ height = 2.35, radius = 0.86, quality = 'high', seed = 11 } = {}) {
   const group = new THREE.Group();
   const r = rng(seed);
   const profile = (y) => {
-    const h = THREE.MathUtils.clamp((y - 0.28) / (height - 0.28), 0, 1);
-    return radius * Math.pow(1 - h, 1.05) + 0.03;
+    const h = THREE.MathUtils.clamp((y - 0.22) / (height - 0.22), 0, 1);
+    return radius * Math.pow(1 - h, 1.0) * (0.96 + 0.04 * Math.sin(y * 23.0)) + 0.025;
   };
-  // trunk + stand
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, height * 0.92, 10),
-    new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: 0.9 }));
-  trunk.position.y = height * 0.46; trunk.castShadow = true;
+  // short trunk only at the very bottom (hidden by the skirt and gifts)
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.4, 10),
+    new THREE.MeshStandardMaterial({ color: 0x2a1d14, roughness: 0.9 }));
+  trunk.position.y = 0.2;
   group.add(trunk);
 
-  // dense inner body so no gaps show through
-  const body = new THREE.Mesh(new THREE.ConeGeometry(radius * 0.72, height * 0.9, 24, 6, true),
-    new THREE.MeshStandardMaterial({ color: 0x0b1a0f, roughness: 1 }));
-  body.position.y = height * 0.5 + 0.06; body.castShadow = true;
-  group.add(body);
-
-  const twigGeo = createTwigGeometry({});
+  const twigGeo = createTwigGeometry({ length: 0.19, needleLen: quality === 'low' ? 0.046 : 0.042, needles: quality === 'low' ? 11 : 16, needleRadius: 0.0036 });
   const transforms = [];
   const dummy = new THREE.Object3D();
-  const density = quality === 'low' ? 0.55 : 1;
-  const whorlStep = 0.085;
-  for (let y = 0.3; y < height - 0.12; y += whorlStep) {
+  const density = quality === 'low' ? 0.4 : 1;
+  const addTwig = (p, yaw, pitch, roll, sc) => {
+    dummy.position.copy(p);
+    dummy.rotation.set(pitch, yaw, roll, 'YXZ');
+    dummy.scale.setScalar(sc);
+    dummy.updateMatrix();
+    transforms.push(dummy.matrix.clone());
+  };
+  for (let y = 0.24; y < height - 0.1; y += 0.065) {
     const R = profile(y);
-    const branches = Math.max(5, Math.round((7 + R * 12) * (0.9 + r() * 0.2)));
+    const branches = Math.max(5, Math.round((8 + R * 16) * (0.9 + r() * 0.2)));
     const off = r() * Math.PI * 2;
     for (let b = 0; b < branches; b++) {
-      const a = off + (b / branches) * Math.PI * 2 + (r() - 0.5) * 0.35;
-      const len = R * (0.85 + r() * 0.25);
+      const a = off + (b / branches) * Math.PI * 2 + (r() - 0.5) * 0.4;
+      const len = R * (0.88 + r() * 0.2);
       const dir = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
-      const steps = Math.max(2, Math.round(len / 0.055));
+      const baseYaw = Math.atan2(dir.x, dir.z);
+      const steps = Math.max(2, Math.round(len / 0.05));
       for (let s = 1; s <= steps; s++) {
         const u = s / steps;
         if (r() > density) continue;
-        // branch droops then lifts at the tip
-        const p = new THREE.Vector3(dir.x * len * u, y - 0.05 * Math.sin(u * Math.PI) + 0.06 * u * u, dir.z * len * u);
-        for (const side of [-1, 1]) {
-          dummy.position.copy(p);
-          const yaw = Math.atan2(dir.x, dir.z) + side * (0.55 + r() * 0.5);
-          dummy.rotation.set(-0.15 - r() * 0.35 + u * 0.25, yaw, (r() - 0.5) * 1.2, 'YXZ');
-          const sc = 0.85 + r() * 0.4 - 0.25 * (1 - u);
-          dummy.scale.setScalar(sc);
-          dummy.updateMatrix();
-          transforms.push(dummy.matrix.clone());
+        const p = new THREE.Vector3(dir.x * len * u, y - 0.045 * Math.sin(u * Math.PI) + 0.05 * u * u, dir.z * len * u);
+        for (const side of [-1, 1, 0]) {
+          if (side === 0 && r() > 0.5) continue;
+          const yaw = baseYaw + side * (0.6 + r() * 0.55);
+          addTwig(p, yaw, -0.1 - r() * 0.45 + u * 0.2 + (side === 0 ? -0.5 : 0), (r() - 0.5) * 1.4, 0.8 + r() * 0.45 - 0.2 * (1 - u));
         }
       }
-      // twig at the tip pointing outward
-      dummy.position.set(dir.x * len, y + 0.05, dir.z * len);
-      dummy.rotation.set(-0.2, Math.atan2(dir.x, dir.z), 0, 'YXZ');
-      dummy.scale.setScalar(1.0);
-      dummy.updateMatrix();
-      transforms.push(dummy.matrix.clone());
+      addTwig(new THREE.Vector3(dir.x * len, y + 0.05, dir.z * len), baseYaw, -0.15, 0, 1.05);
+    }
+    // inner filler: sprigs pointing every way between trunk and surface (kills the dark core)
+    const fill = Math.round((10 + R * 30) * density);
+    for (let i = 0; i < fill; i++) {
+      const a = r() * Math.PI * 2, rr = R * (0.2 + r() * 0.55);
+      addTwig(new THREE.Vector3(Math.cos(a) * rr, y + (r() - 0.5) * 0.06, Math.sin(a) * rr), r() * Math.PI * 2, -0.6 + r() * 1.0, r() * 3, 1.0);
     }
   }
-  // crown
-  for (let i = 0; i < 10; i++) {
-    dummy.position.set(0, height - 0.18 + i * 0.012, 0);
-    dummy.rotation.set(-1.1 + r() * 0.3, (i / 10) * Math.PI * 2, 0, 'YXZ');
-    dummy.scale.setScalar(0.8);
-    dummy.updateMatrix();
-    transforms.push(dummy.matrix.clone());
+  for (let i = 0; i < 14; i++) {
+    addTwig(new THREE.Vector3(0, height - 0.2 + i * 0.012, 0), (i / 14) * Math.PI * 2, -1.15 + r() * 0.3, 0, 0.75);
   }
-  const twigs = new THREE.InstancedMesh(twigGeo, needleMaterial(), transforms.length);
+  const twigs = new THREE.InstancedMesh(twigGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.58, envMapIntensity: 0.6, side: THREE.DoubleSide }), transforms.length);
   const c = new THREE.Color();
   transforms.forEach((m, i) => {
     twigs.setMatrixAt(i, m);
-    c.setHSL(0.33 + (r() - 0.5) * 0.05, 0.42 + r() * 0.15, 0.10 + r() * 0.07);
+    // noble-fir greens: some blue-green, some yellow-green tips
+    const tone = r();
+    c.setHSL(0.37 + (tone - 0.5) * 0.08, 0.34 + r() * 0.16, 0.075 + r() * 0.06);
     twigs.setColorAt(i, c);
   });
   twigs.castShadow = true; twigs.receiveShadow = true;
   group.add(twigs);
+  group.userData.twigCount = transforms.length;
 
-  // string lights wrapped as a loose spiral just inside the outer surface
+  // warm micro lights: on the surface and inside for depth
   const bulbs = [];
-  const nBulbs = quality === 'low' ? 170 : 260;
+  const nBulbs = quality === 'low' ? 260 : 480;
   for (let i = 0; i < nBulbs; i++) {
-    const u = i / nBulbs;
-    const y = 0.32 + u * (height - 0.5);
-    const a = u * Math.PI * 2 * 11 + (r() - 0.5) * 0.6;
-    const R = profile(y) * (0.86 + r() * 0.12);
-    bulbs.push(new THREE.Vector3(Math.cos(a) * R, y + (r() - 0.5) * 0.06, Math.sin(a) * R));
+    const y = 0.3 + Math.pow(r(), 0.9) * (height - 0.42);
+    const a = r() * Math.PI * 2;
+    const deep = r() < 0.3;
+    const R = profile(y) * (deep ? 0.45 + r() * 0.3 : 0.84 + r() * 0.14);
+    bulbs.push(new THREE.Vector3(Math.cos(a) * R, y, Math.sin(a) * R));
   }
-  const lights = new TwinkleLights(bulbs, { strength: 6, seed: seed + 1 });
+  const lights = new TwinkleLights(bulbs, { strength: 7, seed: seed + 1, radius: 0.0085, color: new THREE.Color(1.0, 0.52, 0.18) });
   group.add(lights.mesh);
 
-  // ornaments
-  const ornGeo = new THREE.SphereGeometry(1, 20, 14);
+  // ornaments: gold, deep red gloss, champagne glass and small matte cream ones
+  const ornGeo = new THREE.SphereGeometry(1, 24, 16);
   const mats = [
-    new THREE.MeshPhysicalMaterial({ color: 0xc9a14a, metalness: 1, roughness: 0.22 }),
-    new THREE.MeshPhysicalMaterial({ color: 0x7a0f17, metalness: 0.1, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08 }),
-    new THREE.MeshPhysicalMaterial({ color: 0xe9e1d2, metalness: 0.0, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.15, sheen: 0.4 }),
+    new THREE.MeshPhysicalMaterial({ color: 0xc8a050, metalness: 1, roughness: 0.2 }),
+    new THREE.MeshPhysicalMaterial({ color: 0x6e0d16, metalness: 0.15, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06 }),
+    new THREE.MeshPhysicalMaterial({ color: 0xe8d6b5, metalness: 0.8, roughness: 0.35 }),
+    new THREE.MeshPhysicalMaterial({ color: 0xece4d6, metalness: 0, roughness: 0.85, sheen: 0.5 }),
   ];
-  const per = quality === 'low' ? 18 : 26;
+  const capMat = new THREE.MeshStandardMaterial({ color: 0xb8964f, metalness: 1, roughness: 0.3 });
+  const capGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.3, 10);
+  const per = quality === 'low' ? 14 : 22;
   mats.forEach((mat, k) => {
     const inst = new THREE.InstancedMesh(ornGeo, mat, per);
+    const caps = new THREE.InstancedMesh(capGeo, capMat, per);
     for (let i = 0; i < per; i++) {
-      const y = 0.38 + Math.pow(r(), 0.8) * (height - 0.65);
+      const y = 0.4 + Math.pow(r(), 0.85) * (height - 0.7);
       const a = r() * Math.PI * 2;
-      const R = profile(y) * (0.82 + r() * 0.1);
-      const s = 0.03 + r() * 0.022 - (y / height) * 0.01;
-      dummy.position.set(Math.cos(a) * R, y - 0.03, Math.sin(a) * R);
-      dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(s); dummy.updateMatrix();
+      const R = profile(y) * (0.8 + r() * 0.1);
+      const sz = (k === 3 ? 0.026 : 0.032) + r() * 0.02 - (y / height) * 0.008;
+      dummy.position.set(Math.cos(a) * R, y - 0.035, Math.sin(a) * R);
+      dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(sz); dummy.updateMatrix();
       inst.setMatrixAt(i, dummy.matrix);
+      dummy.position.y += sz * 1.05; dummy.updateMatrix();
+      caps.setMatrixAt(i, dummy.matrix);
     }
     inst.castShadow = true;
-    group.add(inst);
+    group.add(inst, caps);
   });
 
-  // star: simple faceted gold star
+  // brass star topper
   const star = new THREE.Shape();
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
-    const rr = i % 2 ? 0.045 : 0.11;
-    const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
-    if (i === 0) star.moveTo(x, y); else star.lineTo(x, y);
+    const rr = i % 2 ? 0.04 : 0.1;
+    if (i === 0) star.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); else star.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
   }
   star.closePath();
-  const starMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(star, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 1 }),
-    new THREE.MeshPhysicalMaterial({ color: 0xd9b25c, metalness: 1, roughness: 0.18, emissive: 0xffc070, emissiveIntensity: 0.7 }));
-  starMesh.position.set(0, height + 0.06, -0.01);
+  const starMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(star, { depth: 0.015, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.008, bevelSegments: 2 }),
+    new THREE.MeshPhysicalMaterial({ color: 0xd2a855, metalness: 1, roughness: 0.2, emissive: 0xff9a40, emissiveIntensity: 0.5 }));
+  starMesh.position.set(0, height + 0.05, -0.008);
   group.add(starMesh);
 
-  // warm glow from inside the tree
-  const glow = new THREE.PointLight(0xffb066, 1.1, 3.0, 2);
-  glow.position.set(0, height * 0.45, 0.2);
+  const glow = new THREE.PointLight(0xffa04a, 1.3, 3.2, 2);
+  glow.position.set(0, height * 0.42, 0.3);
   group.add(glow);
-  const glow2 = new THREE.PointLight(0xffb066, 0.6, 2.5, 2);
-  glow2.position.set(0.1, height * 0.75, 0.15);
+  const glow2 = new THREE.PointLight(0xffa04a, 0.7, 2.4, 2);
+  glow2.position.set(0.1, height * 0.72, 0.2);
   group.add(glow2);
 
   return {
     group, lights,
     update(t) {
       lights.update(t);
-      glow.intensity = 1.1 * (0.9 + 0.1 * Math.sin(t * 0.9));
+      glow.intensity = 1.3 * (0.92 + 0.08 * Math.sin(t * 0.8));
     },
   };
+}
+
+// ---------------------------------------------------------------- wrapped gift with satin ribbon and bow
+export function createGift({ w = 0.3, h = 0.22, d = 0.26, paper = 0x6b1f24, ribbon = 0xd4b46a, metallic = true, seed = 1 } = {}) {
+  const g = new THREE.Group();
+  const r = rng(seed);
+  const paperMat = new THREE.MeshPhysicalMaterial({ color: paper, roughness: 0.6, sheen: 0.3 });
+  const ribMat = new THREE.MeshPhysicalMaterial({ color: ribbon, roughness: 0.28, metalness: metallic ? 0.55 : 0, sheen: metallic ? 0 : 1, sheenColor: new THREE.Color(ribbon) });
+  const RB = (w2, h2, d2, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w2, h2, d2), mat); m.castShadow = true; m.receiveShadow = true; return m; };
+  const box = RB(w, h, d, paperMat); box.position.y = h / 2; g.add(box);
+  const rw = Math.min(w, d) * 0.12;
+  const b1 = RB(w + 0.004, h + 0.004, rw, ribMat); b1.position.y = h / 2; g.add(b1);
+  const b2 = RB(rw, h + 0.004, d + 0.004, ribMat); b2.position.y = h / 2; g.add(b2);
+  // bow: two flattened loops + knot + two tails
+  const loopR = Math.min(w, d) * 0.16;
+  for (const sgn of [-1, 1]) {
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(loopR, rw * 0.22, 8, 20), ribMat);
+    loop.scale.set(1, 0.75, 0.55);
+    loop.position.set(sgn * loopR * 0.95, h + loopR * 0.55, 0);
+    loop.rotation.set(0, 0, sgn * 0.5);
+    loop.castShadow = true; g.add(loop);
+    const tail = RB(rw * 0.9, 0.004, loopR * 1.8, ribMat);
+    tail.position.set(sgn * rw * 0.8, h + 0.003, loopR * 0.8);
+    tail.rotation.set(0.05, sgn * 0.5, 0);
+    g.add(tail);
+  }
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(rw * 0.7, 12, 8), ribMat);
+  knot.scale.set(1, 0.7, 1); knot.position.y = h + rw * 0.4; g.add(knot);
+  g.rotation.y = (r() - 0.5) * 0.9;
+  return g;
+}
+
+// ---------------------------------------------------------------- lamps (warm 2400K pools of light)
+export function createTableLamp({ quality = 'high', baseColor = 0xb9a58c, shadeColor = 0xf1e3c8, intensity = 2.2, height = 0.62 } = {}) {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.SphereGeometry(0.11, 32, 20), new THREE.MeshPhysicalMaterial({ color: baseColor, roughness: 0.35, clearcoat: 0.6 }));
+  base.scale.set(1, 1.25, 1); base.position.y = 0.14; base.castShadow = true; g.add(base);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, height * 0.35, 8), new THREE.MeshStandardMaterial({ color: 0xb08d4f, metalness: 1, roughness: 0.3 }));
+  neck.position.y = 0.28 + height * 0.17; g.add(neck);
+  const shadeMat = new THREE.MeshStandardMaterial({ color: shadeColor, roughness: 0.95, side: THREE.DoubleSide, emissive: 0xffa858, emissiveIntensity: 0.45 });
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.19, 0.24, 40, 1, true), shadeMat);
+  shade.position.y = height - 0.06; g.add(shade);
+  const light = new THREE.PointLight(0xffa457, intensity, 5, 2);
+  light.position.y = height - 0.08;
+  if (quality === 'high') { light.castShadow = true; light.shadow.mapSize.set(512, 512); light.shadow.bias = -0.002; light.shadow.radius = 6; light.shadow.camera.near = 0.15; }
+  g.add(light);
+  return g;
+}
+
+export function createFloorLamp({ quality = 'high', intensity = 2.4 } = {}) {
+  const g = new THREE.Group();
+  const brass = new THREE.MeshStandardMaterial({ color: 0xa88445, metalness: 1, roughness: 0.32 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.025, 32), new THREE.MeshStandardMaterial({ color: 0x1b1816, metalness: 0.5, roughness: 0.4 }));
+  base.position.y = 0.012; base.castShadow = true; g.add(base);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1.45, 10), brass);
+  pole.position.y = 0.74; pole.castShadow = true; g.add(pole);
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.24, 0.3, 40, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xeee0c6, roughness: 0.95, side: THREE.DoubleSide, emissive: 0xffa858, emissiveIntensity: 0.45 }));
+  shade.position.y = 1.5; g.add(shade);
+  const light = new THREE.PointLight(0xffa457, intensity, 6, 2);
+  light.position.y = 1.47;
+  if (quality === 'high') { light.castShadow = true; light.shadow.mapSize.set(512, 512); light.shadow.bias = -0.002; light.shadow.radius = 6; light.shadow.camera.near = 0.15; }
+  g.add(light);
+  return g;
 }
 
 // ---------------------------------------------------------------- garland along a curve

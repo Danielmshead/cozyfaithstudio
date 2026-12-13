@@ -120,7 +120,7 @@ async function boot() {
   const panel = document.querySelector('.panel');
   const updateInset = () => {
     const mobile = matchMedia('(max-width: 760px)').matches;
-    if (document.body.classList.contains('no-ui')) viewer.setInset(0, 0);
+    if (document.body.classList.contains('no-ui') || (!mobile && document.body.classList.contains('panel-collapsed'))) viewer.setInset(0, 0);
     else if (mobile) {
       const rect = panel.getBoundingClientRect();
       viewer.setInset(0, Math.max(0, innerHeight - rect.top));
@@ -129,13 +129,21 @@ async function boot() {
     }
   };
   panel.addEventListener('transitionend', updateInset);
+  const collapseBtn = $('#panel-collapse');
+  collapseBtn.addEventListener('click', () => {
+    const c = document.body.classList.toggle('panel-collapsed');
+    collapseBtn.setAttribute('aria-expanded', String(!c));
+    collapseBtn.querySelector('span').textContent = c ? 'Show prints' : 'Hide';
+    updateInset();
+  });
+  if (params.get('panel') === 'closed' && !matchMedia('(max-width: 760px)').matches) collapseBtn.click();
   addEventListener('resize', updateInset);
   updateInset();
   render();
   viewer.start();
   requestAnimationFrame(() => {
     document.body.classList.add('ready');
-    setTimeout(() => $('#loader').remove(), 1200);
+    setTimeout(() => { const l = $('#loader'); if (l) l.remove(); }, 1200);
   });
 }
 

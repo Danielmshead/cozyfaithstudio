@@ -14,7 +14,7 @@ OUT = os.path.abspath("showroom/assets")
 # fabrics and walls use only the scanned normal map (their albedo reads dirty); see rooms/christmasLivingRoom.js
 NORMAL_ONLY = {"painted_plaster_wall", "poly_wool_herringbone", "knitted_fleece"}
 MODEL_TEX = {"mid_century_lounge_chair": 1024, "modern_wooden_cabinet": 1024, "potted_plant_02": 1024,
-             "coffee_table_round_01": 1024, "Ottoman_01": 512, "ceramic_vase_01": 512, "Lantern_01": 512,
+             "Ottoman_01": 512, "ceramic_vase_01": 512, "Lantern_01": 512,
              "side_table_tall_01": 512}
 
 def models():

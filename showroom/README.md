@@ -4,7 +4,17 @@ Live: https://danielmshead.github.io/cozyfaithstudio/showroom/
 
 A WebGL (three.js r187) room where visitors pick a CozyFaith print, see it framed on the wall and click through to Payhip.
 
+## Version 2 (2026-12-13): cozy evening rework
+- Seating group faces the fireplace: cognac leather sofa, lounge chair, two ottomans, big wool rug, wood coffee table
+  with candles in amber glass, mugs, books and a brass bowl; table lamp, floor lamp, console with lamp.
+- Panelled wainscoting, warm plaster, timber ceiling beams, chunky mantel, firewood stack, heavier curtains.
+- Lighting: low ambient, fire as the key light (flicker; shadows on the high tier), 2400K lamps, narrow picture lights.
+- New tree: dense instanced sprigs plus an inner filler layer (no trunk/cone visible), 480 warm micro lights.
+- Gifts with satin ribbons and bows; knit tree skirt.
+- Desktop panel can be collapsed (Hide / Show prints), or start closed with `?panel=closed`.
+
 ## URL options
+- `?panel=closed` starts with the picker panel collapsed (desktop).
 - `?product=cf03` opens with that print above the fireplace (ids in `assets/art/catalog.json`).
 - `?room=<id>` picks a room (only `christmas-living-room` exists now).
 - `?quality=low|high` forces a quality tier (default: low on touch/small screens, high otherwise).
