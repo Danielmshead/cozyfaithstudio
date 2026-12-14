@@ -1,13 +1,13 @@
-// Shared 3D viewer: renderer, post-processing, camera + touch/mouse controls, viewpoints, frame picking.
+// Shared 3D viewer: renderer, post-processing, first-person navigation (Navigator), viewpoints, frame picking.
 // Rooms plug in through a config object (see rooms/christmasLivingRoom.js).
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Assets } from './assets.js';
 import { ArtFrame } from './ArtFrame.js';
+import { Navigator } from './Navigator.js';
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -50,15 +50,7 @@ export class Viewer {
     this.manager.onProgress = (_url, loaded, total) => onProgress(loaded / Math.max(1, total));
     this.assets = new Assets(r, this.manager, baseUrl);
 
-    const controls = new OrbitControls(this.camera, r.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.enablePan = false;
-    controls.rotateSpeed = 0.55;
-    controls.zoomSpeed = 0.7;
-    controls.minPolarAngle = Math.PI * 0.22;
-    controls.maxPolarAngle = Math.PI * 0.62;
-    this.controls = controls;
+    this.nav = new Navigator(this);
 
     // post-processing: HDR render -> soft bloom on the light sources only -> ACES tone mapping + sRGB
     const size = new THREE.Vector2();
@@ -71,10 +63,6 @@ export class Viewer {
     this.composer.addPass(new OutputPass());
 
     this.raycaster = new THREE.Raycaster();
-    this.pointerDown = null;
-    r.domElement.addEventListener('pointerdown', (e) => { this.pointerDown = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-    r.domElement.addEventListener('pointerup', (e) => this.onPointerUp(e));
-    controls.addEventListener('start', () => { this.cancelTween(); this.emit('interact'); });
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(container);
@@ -113,7 +101,7 @@ export class Viewer {
   async loadRoom(roomFactory) {
     const room = await roomFactory(this);
     this.room = room;
-    this.bounds = room.bounds; // { min:[x,y,z], max:[x,y,z] } camera stays inside
+    this.nav.setRoom(room.walk); // floor-plane colliders and walkable area
     for (const slot of room.slots) {
       const f = new ArtFrame(slot, this.assets);
       this.frames.set(slot.id, f);
@@ -134,50 +122,27 @@ export class Viewer {
     return { ...v, minDistance: 0.9, maxDistance: (f.slot.viewDistance || 2.1) + 0.6 };
   }
 
+  /** glide (or jump) to a preset view or a frame's viewpoint; the camera ends at eye level-ish and walking resumes from there */
   setView(name, instant = false) {
     let v = typeof name === 'string' ? (this.views[name] || this.frameView(name)) : name;
     if (v.portrait && this.camera.aspect < 0.9) v = { ...v, ...v.portrait };
     this.currentView = name;
-    const to = { pos: new THREE.Vector3().fromArray(v.position), target: new THREE.Vector3().fromArray(v.target) };
-    this.controls.minDistance = v.minDistance ?? 0.6;
-    this.controls.maxDistance = v.maxDistance ?? 4.5;
-    if (instant) {
-      this.tween = null;
-      this.controls.enabled = true;
-      this.camera.position.copy(to.pos);
-      this.controls.target.copy(to.target);
-      this.controls.update();
-      return;
-    }
-    this.tween = {
-      fromPos: this.camera.position.clone(), fromTarget: this.controls.target.clone(),
-      toPos: to.pos, toTarget: to.target, t: 0, dur: 1.35,
-    };
-    this.controls.enabled = false;
+    this.nav.glideTo(v.position[0], v.position[2], { y: v.position[1], lookAt: v.target, instant, maxSnap: 3, force: true });
   }
 
-  cancelTween() { if (this.tween) { this.tween = null; this.controls.enabled = true; } }
-
-  onPointerUp(e) {
-    const d = this.pointerDown;
-    this.pointerDown = null;
-    if (!d) return;
-    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 450) return;
+  /** a click or tap that was not a drag: a frame wins, otherwise walk to the floor spot */
+  tapAt(clientX, clientY) {
     const rect = this.renderer.domElement.getBoundingClientRect();
-    const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+    const ndc = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
     this.raycaster.setFromCamera(ndc, this.camera);
     const hits = this.raycaster.intersectObjects([...this.frames.values()].map((f) => f.group), true);
     const hit = hits.find((h) => h.object.userData.slotId);
-    if (hit) this.emit('frameclick', hit.object.userData.slotId);
+    if (hit) { this.emit('frameclick', hit.object.userData.slotId); return; }
+    this.nav.tapFloor(clientX, clientY);
   }
 
-  clampCamera() {
-    if (!this.bounds) return;
-    const p = this.camera.position, mn = this.bounds.min, mx = this.bounds.max;
-    p.x = THREE.MathUtils.clamp(p.x, mn[0], mx[0]);
-    p.y = THREE.MathUtils.clamp(p.y, mn[1], mx[1]);
-    p.z = THREE.MathUtils.clamp(p.z, mn[2], mx[2]);
-  }
+  userMoved() { this.currentView = null; this.emit('interact'); }
+  glideDone() { this.emit('glidedone'); }
 
   adapt(dt) {
     // after things settle, lower the resolution if the device cannot hold ~50 fps
@@ -195,23 +160,17 @@ export class Viewer {
     }
   }
 
+  /** advance the simulation without drawing (automated tests) */
+  step(t, dt) {
+    this.nav.update(dt);
+    for (const u of this.updaters) u(t, dt);
+    for (const f of this.frames.values()) f.update(dt);
+  }
+
   /** one frame at time t; also used by the automated preview recorder (?capture=1) */
   renderFrame(t, dt) {
-      if (this.tween) {
-        const tw = this.tween;
-        tw.t = Math.min(1, tw.t + dt / tw.dur);
-        const k = ease(tw.t);
-        this.camera.position.lerpVectors(tw.fromPos, tw.toPos, k);
-        this.controls.target.lerpVectors(tw.fromTarget, tw.toTarget, k);
-        this.camera.lookAt(this.controls.target);
-        if (tw.t >= 1) { this.tween = null; this.controls.enabled = true; this.controls.update(); }
-      } else {
-        this.controls.update();
-        this.clampCamera();
-      }
-      for (const u of this.updaters) u(t, dt);
-      for (const f of this.frames.values()) f.update(dt);
-      this.composer.render(dt);
+    this.step(t, dt);
+    this.composer.render(dt);
   }
 
   start() {

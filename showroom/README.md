@@ -4,8 +4,28 @@ Live: https://danielmshead.github.io/cozyfaithstudio/showroom/
 
 A WebGL (three.js r187) room where visitors pick a CozyFaith print, see it framed on the wall and click through to Payhip.
 
+## Version 3 (2026-12-13): first-person walking
+The room is now explored on foot; orbit controls are gone. Eye height 1.6 m.
+
+| Input | Action |
+|---|---|
+| W / A / S / D or Up / Down | walk forward / strafe left / back / strafe right (Up/Down = forward/back) |
+| Left / Right arrows, Q / E | turn |
+| Shift | run |
+| Mouse drag | look around (no pointer lock) |
+| Mouse wheel | step forward / back |
+| Click the floor (a ring shows where) | glide there along a path around the furniture |
+| Click a frame | glide to it and select it |
+| View buttons | glide to a preset spot, then keep walking from there |
+| Touch: joystick (bottom-left) | walk |
+| Touch: drag elsewhere | look |
+| Touch: tap the floor | glide there |
+
+Collisions are 2D on the floor plane (src/rooms/christmasLivingRoom.js, the `walk` object: area + box/circle colliders). Click-to-move and preset views use an A* planner on a 5 cm grid, so the camera never cuts through furniture. The hint pill is dismissible (remembered for the session).
+- `?debug=walk` draws the colliders on the floor (for tuning).
+
 ## Version 2 (2026-12-13): cozy evening rework
-- Seating group faces the fireplace: cognac leather sofa, lounge chair, two ottomans, big wool rug, wood coffee table
+- Seating group faces the fireplace: cognac leather sofa, lounge chair, two ottomans (v3 moved both so there is a walkable corridor to the fireplace), big wool rug, wood coffee table
   with candles in amber glass, mugs, books and a brass bowl; table lamp, floor lamp, console with lamp.
 - Panelled wainscoting, warm plaster, timber ceiling beams, chunky mantel, firewood stack, heavier curtains.
 - Lighting: low ambient, fire as the key light (flicker; shadows on the high tier), 2400K lamps, narrow picture lights.

@@ -115,7 +115,20 @@ async function boot() {
   }));
   $('#mat').addEventListener('change', (e) => { viewer.frames.get(state.selected).setMat(e.target.checked); viewer.refreshShadows(); });
   $('#sheet-toggle').addEventListener('click', () => document.body.classList.toggle('sheet-open'));
-  viewer.on('interact', () => { document.body.classList.add('interacted'); });
+  // first-person navigation UI: hint, joystick, and the view buttons un-highlight once the visitor walks away
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const hint = $('#hint');
+  $('#hint-text').textContent = coarse
+    ? 'Joystick to walk \u00b7 drag to look \u00b7 tap the floor to move \u00b7 tap a frame to pick it'
+    : 'WASD to walk \u00b7 drag to look \u00b7 click the floor to move \u00b7 scroll to step \u00b7 click a frame to pick it';
+  try { if (sessionStorage.getItem('showroom-hint') === 'x') hint.classList.add('dismissed'); } catch (err) { /* private mode */ }
+  $('#hint-x').addEventListener('click', () => { hint.classList.add('dismissed'); try { sessionStorage.setItem('showroom-hint', 'x'); } catch (err) { /* ignore */ } });
+  viewer.nav.bindJoystick($('#joystick'));
+  slotSel.addEventListener('change', () => slotSel.blur());
+  viewer.on('interact', () => {
+    document.body.classList.add('interacted');
+    document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('active'));
+  });
 
   const panel = document.querySelector('.panel');
   const updateInset = () => {

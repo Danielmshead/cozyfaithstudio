@@ -28,10 +28,10 @@ export const views = {
   room: { label: 'Room', position: [2.55, 1.62, 2.75], target: [-0.35, 0.85, -1.55], minDistance: 1.2, maxDistance: 6.0,
     portrait: { position: [1.6, 1.55, 2.95], target: [0.35, 0.95, -2.2] } },
   sofa: { label: 'Sofa & fire', position: [1.95, 1.18, 2.0], target: [-0.55, 0.8, -1.35], minDistance: 1.0, maxDistance: 4.8 },
-  fireplace: { label: 'Fireplace', position: [0.1, 1.42, -0.15], target: [0, 1.25, -2.7], minDistance: 1.0, maxDistance: 3.4 },
+  fireplace: { label: 'Fireplace', position: [0.0, 1.45, 0.1], target: [0, 1.25, -2.7], minDistance: 1.0, maxDistance: 3.4 },
   gallery: { label: 'Gallery wall', position: [-0.6, 1.45, 0.35], target: [-3.6, 1.35, 0.1], minDistance: 1.0, maxDistance: 3.4 },
-  tree: { label: 'Tree', position: [0.25, 1.4, -0.95], target: [2.45, 1.15, -2.25], minDistance: 0.8, maxDistance: 3.6 },
-  sideboard: { label: 'Console', position: [1.15, 1.42, 0.9], target: [3.6, 1.25, 0.9], minDistance: 1.0, maxDistance: 3.0 },
+  tree: { label: 'Tree', position: [0.55, 1.4, -1.5], target: [2.45, 1.15, -2.25], minDistance: 0.8, maxDistance: 3.6 },
+  sideboard: { label: 'Console', position: [1.9, 1.42, 0.9], target: [3.6, 1.25, 0.9], minDistance: 1.0, maxDistance: 3.0 },
 };
 
 export const defaults = { mantel: 'cf01', 'gallery-center': 'cf06', 'gallery-left': 'cf02', 'gallery-right': 'cf04', sideboard: 'ts04' };
@@ -356,8 +356,8 @@ export async function createRoom(viewer) {
     'ceramic_vase_01', 'Lantern_01', 'side_table_tall_01', 'side_table_tall_01', 'Ottoman_01'].map((n) => assets.model(n)));
   // the lounge chairs face toward +z in the source model; angle them toward the table
   root.add(place(chair, { x: -1.75, z: -1.25, rotY: -Math.PI * 0.5 + 0.35 }));
-  root.add(place(ottoman2, { x: 1.25, z: -0.75, rotY: -0.4, scale: 0.75 }));
-  root.add(place(ottoman, { x: -1.25, z: -0.45, rotY: 0.3, scale: 0.7 }));
+  root.add(place(ottoman2, { x: 1.7, z: -0.6, rotY: -0.4, scale: 0.75 }));
+  root.add(place(ottoman, { x: -1.7, z: -0.35, rotY: 0.3, scale: 0.7 }));
   root.add(place(cabinet, { x: X0 + 0.27, z: 0.1, rotY: Math.PI / 2, fitWidth: 1.9 }));
   root.add(place(plant, { x: X1 - 0.45, z: 2.4, fitHeight: 1.15 }));
   root.add(place(sideTable, { x: -1.4, z: 1.0 }));
@@ -442,9 +442,29 @@ export async function createRoom(viewer) {
 
   scene.traverse((o) => { if (o.isMesh && o.material && o.material.transparent) o.castShadow = false; });
 
+  // floor-plane colliders for first-person walking (x/z in metres; boxes are x0..x1 / z0..z1, circles are x,z,r)
+  const walk = {
+    area: { minX: X0 + 0.3, maxX: X1 - 0.3, minZ: Z0 + 0.45, maxZ: Z1 - 0.3 }, // allowed eye positions
+    colliders: [
+      { x0: -1.08, x1: 1.08, z0: Z0 - 1, z1: CH.front + 0.34 },       // chimney, hearth and mantel
+      { x0: 1.1, x1: 1.62, z0: Z0 - 1, z1: CH.front + 0.45 },         // firewood stack
+      { x: 2.45, z: -2.25, r: 0.95 },                                  // tree and skirt
+      ...giftSpecs.map(([x, z, w, , d]) => ({ x, z, r: Math.max(w, d) * 0.72 + 0.03 })),
+      { x0: -1.14, x1: 1.14, z0: 0.44, z1: 1.47 },                    // sofa
+      { x0: -0.66, x1: 0.66, z0: -0.97, z1: -0.24 },                  // coffee table
+      { x: -1.75, z: -1.25, r: 0.5 },                                 // lounge chair
+      { x: -1.7, z: -0.35, r: 0.36 }, { x: 1.7, z: -0.6, r: 0.36 }, // ottomans
+      { x0: X0, x1: X0 + 0.6, z0: -0.88, z1: 1.08 },                  // cabinet under the gallery wall
+      { x0: X1 - 0.6, x1: X1, z0: 0.12, z1: 1.68 },                   // console table
+      { x: X1 - 0.45, z: 2.4, r: 0.38 },                              // plant
+      { x: -1.4, z: 1.0, r: 0.32 }, { x: -3.2, z: -2.75, r: 0.32 },   // side tables
+      { x: -2.6, z: -2.0, r: 0.24 },                                  // floor lamp
+    ],
+  };
+
   return {
     meta, slots, views, defaults, startView: 'room',
-    bounds: { min: [X0 + 0.35, 0.45, Z0 + 0.55], max: [X1 - 0.35, H - 0.35, Z1 - 0.3] },
+    walk,
     update(t) { for (const u of updaters) u(t); },
     onResize(v) { night.setPixelRatio(v.renderer.getPixelRatio() * (v.renderer.domElement.height / 900)); },
   };
