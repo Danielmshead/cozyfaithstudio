@@ -5,7 +5,8 @@ import json, os, sys, urllib.request
 RAW = os.environ.get("SHOWROOM_RAW", "/workspace/takemi-showroom/raw")
 UA = {"User-Agent": "takemi-showroom/1.0 (danielmshead.github.io/cozyfaithstudio)"}
 MODELS = ["mid_century_lounge_chair", "modern_wooden_cabinet", "potted_plant_02", "coffee_table_round_01",
-          "Ottoman_01", "ceramic_vase_01", "Lantern_01", "side_table_tall_01"]
+          "Ottoman_01", "ceramic_vase_01", "Lantern_01", "side_table_tall_01",
+          "sofa_02", "throw_pillows_01"]
 TEXTURES = {"herringbone_parquet": "1k", "painted_plaster_wall": "1k", "stacked_stone_wall": "1k",
             "poly_wool_herringbone": "1k", "knitted_fleece": "1k", "black_oak_veneer": "1k",
             "oak_veneer_01": "1k", "bark_brown_02": "1k", "brown_leather": "1k", "rosewood_veneer1": "1k"}

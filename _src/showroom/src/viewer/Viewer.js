@@ -5,6 +5,26 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+// final grade in display space: gentle S-curve, warm highlights / cool-neutral shadows, saturation, vignette, fine grain
+const GradeShader = {
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVignette: { value: 0.32 }, uGrain: { value: 0.018 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: [
+    'uniform sampler2D tDiffuse; uniform float uTime, uVignette, uGrain; varying vec2 vUv;',
+    'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+    'void main(){',
+    '  vec3 c = texture2D(tDiffuse, vUv).rgb;',
+    '  float l = dot(c, vec3(0.2126, 0.7152, 0.0722));',
+    '  c = mix(vec3(l), c, 1.06);',
+    '  c = c * c * (3.0 - 2.0 * c) * 0.22 + c * 0.78;',
+    '  c *= mix(vec3(0.97, 0.99, 1.03), vec3(1.02, 1.0, 0.97), smoothstep(0.15, 0.8, l));',
+    '  vec2 q = vUv - 0.5; c *= 1.0 - uVignette * smoothstep(0.25, 0.85, dot(q, q) * 2.2);',
+    '  c += (h(vUv * 1000.0 + fract(uTime) * 37.0) - 0.5) * uGrain;',
+    '  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);',
+    '}'].join('\n'),
+};
 import { Assets } from './assets.js';
 import { ArtFrame } from './ArtFrame.js';
 import { Navigator } from './Navigator.js';
@@ -35,7 +55,7 @@ export class Viewer {
     r.setPixelRatio(this.pixelRatio);
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.12;
+    r.toneMappingExposure = 1.38; // v4: the baked room read too dark vs v3
     r.shadowMap.enabled = true;
     r.shadowMap.type = THREE.PCFShadowMap;
     r.shadowMap.autoUpdate = false; // the room's shadow casters are static; refreshed on demand
@@ -61,6 +81,8 @@ export class Viewer {
     this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.5, 2.2);
     this.composer.addPass(this.bloom);
     this.composer.addPass(new OutputPass());
+    this.grade = new ShaderPass(GradeShader);
+    this.composer.addPass(this.grade);
 
     this.raycaster = new THREE.Raycaster();
 
@@ -170,6 +192,7 @@ export class Viewer {
   /** one frame at time t; also used by the automated preview recorder (?capture=1) */
   renderFrame(t, dt) {
     this.step(t, dt);
+    this.grade.uniforms.uTime.value = t;
     this.composer.render(dt);
   }
 

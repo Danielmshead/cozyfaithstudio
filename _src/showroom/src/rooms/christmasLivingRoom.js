@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { place } from '../viewer/assets.js';
+import { applyBake, roomProbe, fireUniforms } from '../viewer/bake.js';
 import { createFire, createChristmasTree, createGarland, createCandle, createWindowNight, createGift, createTableLamp, createFloorLamp, rng } from '../viewer/effects.js';
 
 const W = 7.2, D = 6.4, H = 2.8;
@@ -70,7 +71,7 @@ function contactShadow(x, z, w, d, opacity = 0.55, rotY = 0, y = 0.016) {
     g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
     blobTex = new THREE.CanvasTexture(c);
   }
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity, depthWrite: false, color: 0x0d0805 }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity, depthWrite: false, color: 0x0d0805 })); m.userData.blob = true;
   m.rotation.set(-Math.PI / 2, 0, rotY); m.position.set(x, y, z); m.renderOrder = 1;
   return m;
 }
@@ -220,9 +221,9 @@ export async function createRoom(viewer) {
   // mantel styling: garland, brass candlesticks with tapers, pillar candles
   const mz = CH.front + 0.2, my = 1.28;
   const garland = createGarland(new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-1.02, 0.78, mz + 0.05), new THREE.Vector3(-1.04, 1.05, mz + 0.04), new THREE.Vector3(-0.95, my + 0.04, mz),
+    new THREE.Vector3(-1.0, 1.1, mz + 0.1), new THREE.Vector3(-1.05, 1.2, mz + 0.06), new THREE.Vector3(-0.95, my + 0.04, mz),
     new THREE.Vector3(-0.45, my + 0.06, mz - 0.01), new THREE.Vector3(0, my + 0.05, mz), new THREE.Vector3(0.45, my + 0.06, mz - 0.01),
-    new THREE.Vector3(0.95, my + 0.04, mz), new THREE.Vector3(1.04, 1.05, mz + 0.04), new THREE.Vector3(1.02, 0.78, mz + 0.05)]), { quality });
+    new THREE.Vector3(0.95, my + 0.04, mz), new THREE.Vector3(1.05, 1.2, mz + 0.06), new THREE.Vector3(1.0, 1.1, mz + 0.1)]), { quality });
   root.add(garland.group); updaters.push(garland.update);
   [[-0.72, 0.3], [-0.6, 0.24], [0.62, 0.28]].forEach(([x, hgt], i) => {
     const stick = new THREE.Mesh(new THREE.LatheGeometry([[0.035, 0], [0.04, 0.01], [0.012, 0.03], [0.01, 0.1], [0.02, 0.12], [0.012, 0.14]].map(([a, b]) => new THREE.Vector2(a, b)), 20), brass);
@@ -310,7 +311,7 @@ export async function createRoom(viewer) {
   }
   // chunky knit blanket folded on the left seat
   { const k1 = rb(0.5, 0.09, 0.42, 0.04, knit); k1.position.set(-0.55, 0.555, -0.18); k1.rotation.y = 0.15; sofa.add(k1); }
-  sofa.position.set(0, 0, 0.95);
+  sofa.position.set(0, 0, 0.95); sofa.name = 'sofa';
   root.add(sofa);
 
   // big wool rug under the whole group
@@ -442,6 +443,26 @@ export async function createRoom(viewer) {
 
   scene.traverse((o) => { if (o.isMesh && o.material && o.material.transparent) o.castShadow = false; });
 
+  // baked global illumination (Blender Cycles): replaces the procedural static meshes, keeps everything dynamic live
+  let baked = null;
+  if (new URLSearchParams(location.search).get('bake') !== '0') {
+    try {
+      baked = await applyBake(viewer, root, { model: 'assets/bake/room_static.glb', lightmap: high ? 'assets/bake/lightmap.webp' : 'assets/bake/lightmap_1k.webp', scale: 2.0, intensity: 1.0, envIntensity: 0.55 });
+    } catch (err) { console.warn('baked lighting unavailable, using realtime lights', err); }
+  }
+  if (baked) {
+    scene.traverse((o) => {
+      if (!o.isLight) return;
+      o.castShadow = false;                         // static shadows are in the lightmap
+      if (o.isHemisphereLight) o.intensity *= 0.25; // the room probe now provides the fill
+      if (o.isDirectionalLight) o.intensity *= 0.5;
+    });
+    viewer.renderer.shadowMap.enabled = false;
+    scene.environment = roomProbe(viewer, new THREE.Vector3(0.2, 1.35, 0.3));
+    scene.environmentIntensity = 1.0;
+    updaters.push(() => { fireUniforms.uFlicker.value = fire.light.intensity / (high ? 9 : 7); });
+  }
+
   // floor-plane colliders for first-person walking (x/z in metres; boxes are x0..x1 / z0..z1, circles are x,z,r)
   const walk = {
     area: { minX: X0 + 0.3, maxX: X1 - 0.3, minZ: Z0 + 0.45, maxZ: Z1 - 0.3 }, // allowed eye positions
@@ -450,7 +471,7 @@ export async function createRoom(viewer) {
       { x0: 1.1, x1: 1.62, z0: Z0 - 1, z1: CH.front + 0.45 },         // firewood stack
       { x: 2.45, z: -2.25, r: 0.95 },                                  // tree and skirt
       ...giftSpecs.map(([x, z, w, , d]) => ({ x, z, r: Math.max(w, d) * 0.72 + 0.03 })),
-      { x0: -1.14, x1: 1.14, z0: 0.44, z1: 1.47 },                    // sofa
+      { x0: -1.07, x1: 1.07, z0: 0.46, z1: 1.44 },                    // sofa (Poly Haven sofa_02 x1.15, baked)
       { x0: -0.66, x1: 0.66, z0: -0.97, z1: -0.24 },                  // coffee table
       { x: -1.75, z: -1.25, r: 0.5 },                                 // lounge chair
       { x: -1.7, z: -0.35, r: 0.36 }, { x: 1.7, z: -0.6, r: 0.36 }, // ottomans
@@ -463,7 +484,7 @@ export async function createRoom(viewer) {
   };
 
   return {
-    meta, slots, views, defaults, startView: 'room',
+    meta, slots, views, defaults, startView: 'room', baked: !!baked,
     walk,
     update(t) { for (const u of updaters) u(t); },
     onResize(v) { night.setPixelRatio(v.renderer.getPixelRatio() * (v.renderer.domElement.height / 900)); },

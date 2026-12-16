@@ -22,6 +22,7 @@ export class Navigator {
     this.pos = new THREE.Vector2(0, 0);
     this.y = EYE; this.yaw = 0; this.pitch = 0;
     this.vel = new THREE.Vector2();
+    this.bobAmp = 0; this.bobPhase = 0;
     this.keys = new Set();
     this.joy = { x: 0, y: 0 };
     this.wheel = 0;
@@ -334,11 +335,16 @@ export class Navigator {
       const sp = (run ? 3.1 : 1.65) * Math.min(1, mag);
       const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
       const tx = (-sin * f + cos * s) * sp, tz = (-cos * f - sin * s) * sp;
-      this.vel.x += (tx - this.vel.x) * (1 - Math.exp(-11 * dt)); this.vel.y += (tz - this.vel.y) * (1 - Math.exp(-11 * dt));
+      const acc = 1 - Math.exp(-(moving ? 7 : 9) * dt); // eased start and stop
+      this.vel.x += (tx - this.vel.x) * acc; this.vel.y += (tz - this.vel.y) * acc;
       if (Math.hypot(this.vel.x, this.vel.y) < 0.01 && !moving) this.vel.set(0, 0);
       let dx = this.vel.x * dt, dz = this.vel.y * dt;
       if (this.wheel) { const step = Math.sign(this.wheel) * Math.min(Math.abs(this.wheel), 3.6 * dt); this.wheel -= step; dx += -sin * step; dz += -cos * step; }
       if (dx || dz) this.moveBy(dx, dz);
+      // subtle head bob that fades in with walking speed (about 1.6 steps per second at walking pace)
+      const spd = Math.hypot(this.vel.x, this.vel.y);
+      this.bobAmp += (Math.min(1, spd / 1.65) - this.bobAmp) * (1 - Math.exp(-5 * dt));
+      this.bobPhase += dt * spd * 6.0;
       if (moving || this.wheel) this.y += (EYE - this.y) * (1 - Math.exp(-4 * dt));
     }
     if (this.ring.visible) { const p = 1 + 0.06 * Math.sin(performance.now() / 260); this.ring.scale.set(p, 1, p); }
@@ -347,7 +353,8 @@ export class Navigator {
 
   apply() {
     if (this.override) return;
-    this.cam.position.set(this.pos.x, this.y, this.pos.y);
-    this.cam.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+    const b = this.bobAmp || 0, ph = this.bobPhase || 0;
+    this.cam.position.set(this.pos.x, this.y + 0.012 * b * Math.sin(ph), this.pos.y);
+    this.cam.rotation.set(this.pitch + 0.0025 * b * Math.sin(ph + 0.6), this.yaw, 0.0035 * b * Math.sin(ph * 0.5), 'YXZ');
   }
 }

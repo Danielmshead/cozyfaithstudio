@@ -78,6 +78,7 @@ export function createFire({ width = 0.7, height = 0.55, quality = 'high', barkM
   light.position.set(0, 0.32, 0.02);
   group.add(light);
   const baseIntensity = light.intensity;
+  group.userData.dynamic = true; // kept live (not baked)
   return {
     group, light,
     update(t) {
@@ -91,38 +92,41 @@ export function createFire({ width = 0.7, height = 0.55, quality = 'high', barkM
 
 // ---------------------------------------------------------------- fir twig (shared by tree + garland)
 export function createTwigGeometry({ needles = 16, length = 0.15, needleLen = 0.045, needleRadius = 0.0028 } = {}) {
-  const parts = [];
+  // low-poly fir sprig: stem + flat triangular needles (1 tri each, double-sided material)
+  const pos = [];
   const r = rng(7);
-  const stem = new THREE.CylinderGeometry(0.0025, 0.004, length, 4, 1);
-  stem.rotateX(Math.PI / 2); stem.translate(0, 0, length / 2);
-  parts.push(stem);
+  const tri = (a, b, c) => { pos.push(...a, ...b, ...c); };
+  // stem: 2 crossed quads would cost more; a single thin quad strip along z
+  const sw = 0.0035;
+  const s0 = [-sw, 0, 0], s1 = [sw, 0, 0], s2 = [sw * 0.6, 0, length], s3 = [-sw * 0.6, 0, length];
+  tri(s0, s1, s2); tri(s0, s2, s3);
+  const rot = (v, ax, ay, az) => {
+    let [x, y, z] = v;
+    // rotateX
+    let y1 = y * Math.cos(ax) - z * Math.sin(ax), z1 = y * Math.sin(ax) + z * Math.cos(ax); y = y1; z = z1;
+    // rotateZ
+    let x1 = x * Math.cos(az) - y * Math.sin(az); y1 = x * Math.sin(az) + y * Math.cos(az); x = x1; y = y1;
+    // rotateY
+    x1 = x * Math.cos(ay) + z * Math.sin(ay); z1 = -x * Math.sin(ay) + z * Math.cos(ay); x = x1; z = z1;
+    return [x, y, z];
+  };
+  const needle = (L, w, ax, ay, az, tz) => {
+    const a = rot([0, 0, 0], ax, ay, az), b = rot([-w, 0, L * 0.55], ax, ay, az), c = rot([0, 0, L], ax, ay, az), d = rot([w, 0, L * 0.55], ax, ay, az);
+    for (const q of [a, b, c, d]) q[2] += tz;
+    tri(a, b, c); tri(a, c, d);
+  };
   for (let i = 0; i < needles; i++) {
     const t = (i + 0.5) / needles;
     const side = i % 2 ? 1 : -1;
-    // flattened 3-sided needle
-    const g = new THREE.ConeGeometry(needleRadius, needleLen * (0.75 + 0.35 * (1 - t)), 3, 1, true);
-    g.scale(1, 1, 0.55);
-    g.translate(0, needleLen * 0.45, 0);
     const up = (r() - 0.35) * 0.9;
-    g.rotateX(Math.PI / 2 - 0.65);
-    g.rotateZ(0);
-    g.rotateY(side * (0.9 + r() * 0.4));
-    g.rotateX(-up * 0.4);
-    g.translate(0, 0, t * length);
-    parts.push(g);
-    // a second, upward row makes the twig read as a full fir sprig
-    const g2 = new THREE.ConeGeometry(needleRadius * 0.93, needleLen * 0.8, 3, 1, true);
-    g2.scale(1, 1, 0.55);
-    g2.translate(0, needleLen * 0.4, 0);
-    g2.rotateX(-0.7 - r() * 0.3);
-    g2.rotateZ(side * (0.4 + r() * 0.5));
-    g2.translate(0, 0, t * length);
-    parts.push(g2);
+    const L = needleLen * (0.75 + 0.35 * (1 - t));
+    needle(L * 1.05, needleRadius * 1.6, -(Math.PI / 2 - 0.65) + up * 0.4, side * (0.9 + r() * 0.4), 0, t * length);
+    const L2 = needleLen * 0.8;
+    needle(L2 * 1.05, needleRadius * 1.5, 0.7 + r() * 0.3, 0, side * (0.4 + r() * 0.5), t * length);
   }
-  const tip = new THREE.ConeGeometry(0.003, needleLen * 0.9, 3, 1);
-  tip.rotateX(Math.PI / 2); tip.translate(0, 0, length + needleLen * 0.35);
-  parts.push(tip);
-  const geo = mergeGeometries(parts.map((p) => p.toNonIndexed()));
+  needle(needleLen * 0.9, 0.003, -Math.PI / 2, 0, 0, length + needleLen * 0.0);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.computeVertexNormals();
   return geo;
 }
@@ -182,7 +186,7 @@ export function createChristmasTree({ height = 2.35, radius = 0.86, quality = 'h
   trunk.position.y = 0.2;
   group.add(trunk);
 
-  const twigGeo = createTwigGeometry({ length: 0.19, needleLen: quality === 'low' ? 0.046 : 0.042, needles: quality === 'low' ? 11 : 16, needleRadius: 0.0036 });
+  const twigGeo = createTwigGeometry({ length: 0.19, needleLen: quality === 'low' ? 0.046 : 0.042, needles: quality === 'low' ? 8 : 12, needleRadius: 0.0039 });
   const transforms = [];
   const dummy = new THREE.Object3D();
   const density = quality === 'low' ? 0.4 : 1;
@@ -193,27 +197,35 @@ export function createChristmasTree({ height = 2.35, radius = 0.86, quality = 'h
     dummy.updateMatrix();
     transforms.push(dummy.matrix.clone());
   };
-  for (let y = 0.24; y < height - 0.1; y += 0.065) {
+  // distinct branch whorls ~0.24 m apart: each whorl has long, drooping outer branches, the rows between are
+  // shorter and tucked in, so the silhouette shows tiers instead of a smooth cone
+  const WHORL = 0.24;
+  for (let y = 0.24; y < height - 0.1; y += 0.06) {
     const R = profile(y);
-    const branches = Math.max(5, Math.round((8 + R * 16) * (0.9 + r() * 0.2)));
+    const ph = (((y - 0.24) / WHORL) % 1 + 1) % 1;          // 0 = whorl row
+    const whorl = Math.pow(0.5 + 0.5 * Math.cos(ph * Math.PI * 2), 1.4); // 1 at whorl, ~0 between
+    const branches = Math.max(5, Math.round((7 + R * 13) * (0.9 + r() * 0.2) * (0.75 + 0.35 * whorl)));
     const off = r() * Math.PI * 2;
     for (let b = 0; b < branches; b++) {
       const a = off + (b / branches) * Math.PI * 2 + (r() - 0.5) * 0.4;
-      const len = R * (0.88 + r() * 0.2);
+      if (r() < 0.08 + 0.12 * (1 - whorl)) continue; // gaps between branches, like a real fir
+      const asym = 1 + 0.16 * Math.sin(3 * a + y * 2.6) + 0.1 * Math.sin(5 * a + 1.7 + y * 5.0) + 0.06 * Math.sin(2 * a + 0.4);
+      const len = R * (0.62 + 0.5 * whorl) * (0.84 + r() * 0.3) * asym;
+      const droop = (0.1 + 0.16 * whorl) * (1 - 0.6 * y / height);
       const dir = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
       const baseYaw = Math.atan2(dir.x, dir.z);
       const steps = Math.max(2, Math.round(len / 0.05));
       for (let s = 1; s <= steps; s++) {
         const u = s / steps;
         if (r() > density) continue;
-        const p = new THREE.Vector3(dir.x * len * u, y - 0.045 * Math.sin(u * Math.PI) + 0.05 * u * u, dir.z * len * u);
+        const p = new THREE.Vector3(dir.x * len * u, y - 0.02 * Math.sin(u * Math.PI) - droop * u * u + 0.02 * u, dir.z * len * u);
         for (const side of [-1, 1, 0]) {
           if (side === 0 && r() > 0.5) continue;
           const yaw = baseYaw + side * (0.6 + r() * 0.55);
           addTwig(p, yaw, -0.1 - r() * 0.45 + u * 0.2 + (side === 0 ? -0.5 : 0), (r() - 0.5) * 1.4, 0.8 + r() * 0.45 - 0.2 * (1 - u));
         }
       }
-      addTwig(new THREE.Vector3(dir.x * len, y + 0.05, dir.z * len), baseYaw, -0.15, 0, 1.05);
+      addTwig(new THREE.Vector3(dir.x * len, y + 0.05 - droop, dir.z * len), baseYaw, -0.15 + droop, 0, 1.05);
     }
     // inner filler: sprigs pointing every way between trunk and surface (kills the dark core)
     const fill = Math.round((10 + R * 30) * density);
@@ -248,11 +260,11 @@ export function createChristmasTree({ height = 2.35, radius = 0.86, quality = 'h
     const R = profile(y) * (deep ? 0.45 + r() * 0.3 : 0.84 + r() * 0.14);
     bulbs.push(new THREE.Vector3(Math.cos(a) * R, y, Math.sin(a) * R));
   }
-  const lights = new TwinkleLights(bulbs, { strength: 7, seed: seed + 1, radius: 0.0085, color: new THREE.Color(1.0, 0.52, 0.18) });
+  const lights = new TwinkleLights(bulbs, { strength: 2.6, seed: seed + 1, radius: 0.0075, color: new THREE.Color(1.0, 0.5, 0.16) });
   group.add(lights.mesh);
 
   // ornaments: gold, deep red gloss, champagne glass and small matte cream ones
-  const ornGeo = new THREE.SphereGeometry(1, 24, 16);
+  const ornGeo = new THREE.SphereGeometry(1, 14, 10);
   const mats = [
     new THREE.MeshPhysicalMaterial({ color: 0xc8a050, metalness: 1, roughness: 0.2 }),
     new THREE.MeshPhysicalMaterial({ color: 0x6e0d16, metalness: 0.15, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06 }),
@@ -260,7 +272,7 @@ export function createChristmasTree({ height = 2.35, radius = 0.86, quality = 'h
     new THREE.MeshPhysicalMaterial({ color: 0xece4d6, metalness: 0, roughness: 0.85, sheen: 0.5 }),
   ];
   const capMat = new THREE.MeshStandardMaterial({ color: 0xb8964f, metalness: 1, roughness: 0.3 });
-  const capGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.3, 10);
+  const capGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.3, 6);
   const per = quality === 'low' ? 14 : 22;
   mats.forEach((mat, k) => {
     const inst = new THREE.InstancedMesh(ornGeo, mat, per);
@@ -300,6 +312,7 @@ export function createChristmasTree({ height = 2.35, radius = 0.86, quality = 'h
   glow2.position.set(0.1, height * 0.72, 0.2);
   group.add(glow2);
 
+  group.userData.dynamic = true; // kept live (not baked)
   return {
     group, lights,
     update(t) {
@@ -336,6 +349,7 @@ export function createGift({ w = 0.3, h = 0.22, d = 0.26, paper = 0x6b1f24, ribb
   const knot = new THREE.Mesh(new THREE.SphereGeometry(rw * 0.7, 12, 8), ribMat);
   knot.scale.set(1, 0.7, 1); knot.position.y = h + rw * 0.4; g.add(knot);
   g.rotation.y = (r() - 0.5) * 0.9;
+  g.userData.dynamic = true; g.userData.occluder = true; // kept live; exported only as a shadow caster for the bake
   return g;
 }
 
@@ -348,7 +362,7 @@ export function createTableLamp({ quality = 'high', baseColor = 0xb9a58c, shadeC
   neck.position.y = 0.28 + height * 0.17; g.add(neck);
   const shadeMat = new THREE.MeshStandardMaterial({ color: shadeColor, roughness: 0.95, side: THREE.DoubleSide, emissive: 0xffa858, emissiveIntensity: 0.45 });
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.19, 0.24, 40, 1, true), shadeMat);
-  shade.position.y = height - 0.06; g.add(shade);
+  shade.position.y = height - 0.06; shade.userData.dynamic = true; shade.userData.occluder = true; g.add(shade);
   const light = new THREE.PointLight(0xffa457, intensity, 5, 2);
   light.position.y = height - 0.08;
   if (quality === 'high') { light.castShadow = true; light.shadow.mapSize.set(512, 512); light.shadow.bias = -0.002; light.shadow.radius = 6; light.shadow.camera.near = 0.15; }
@@ -365,7 +379,7 @@ export function createFloorLamp({ quality = 'high', intensity = 2.4 } = {}) {
   pole.position.y = 0.74; pole.castShadow = true; g.add(pole);
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.24, 0.3, 40, 1, true),
     new THREE.MeshStandardMaterial({ color: 0xeee0c6, roughness: 0.95, side: THREE.DoubleSide, emissive: 0xffa858, emissiveIntensity: 0.45 }));
-  shade.position.y = 1.5; g.add(shade);
+  shade.position.y = 1.5; shade.userData.dynamic = true; shade.userData.occluder = true; g.add(shade);
   const light = new THREE.PointLight(0xffa457, intensity, 6, 2);
   light.position.y = 1.47;
   if (quality === 'high') { light.castShadow = true; light.shadow.mapSize.set(512, 512); light.shadow.bias = -0.002; light.shadow.radius = 6; light.shadow.camera.near = 0.15; }
@@ -405,6 +419,7 @@ export function createGarland(curve, { quality = 'high', seed = 21 } = {}) {
   }
   const lights = new TwinkleLights(bulbs, { strength: 5, seed: seed + 5, radius: 0.009 });
   group.add(lights.mesh);
+  group.userData.dynamic = true; // kept live (not baked)
   return { group, update: (t) => lights.update(t) };
 }
 
@@ -427,6 +442,7 @@ export function createCandle({ height = 0.2, radius = 0.035, seed = 1 } = {}) {
   flame.position.y = height + 0.028;
   flame.renderOrder = 11;
   group.add(flame);
+  group.userData.dynamic = true; // kept live (not baked)
   return { group, update: (t) => { flameMat.uniforms.uTime.value = t; } };
 }
 
@@ -468,6 +484,7 @@ export function createWindowNight({ width = 1.4, height = 2.0, depth = 1.5 } = {
   });
   const flakes = new THREE.Points(geo, flakeMat);
   group.add(flakes);
+  group.userData.dynamic = true; // kept live (not baked)
   return {
     group,
     setPixelRatio(px) { flakeMat.uniforms.uPx.value = px; },
