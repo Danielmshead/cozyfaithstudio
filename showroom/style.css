@@ -93,3 +93,42 @@ select{width:100%;font:inherit;color:var(--ink);background:rgba(0,0,0,.35);borde
   .thumbs{grid-template-columns:repeat(5,1fr)}
 }
 .no-ui .panel,.no-ui .top,.no-ui .views,.no-ui .hint{display:none}
+
+/* v5 easter egg: hidden gift discount card + persistent pill */
+.egg-overlay{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:18px;background:rgba(6,4,3,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
+.egg-overlay[hidden]{display:none}
+.egg-overlay.show{opacity:1}
+.egg-card{position:relative;width:min(440px,100%);max-height:calc(100vh - 36px);overflow:auto;text-align:center;padding:34px 30px 26px;border-radius:20px;color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,rgba(216,178,106,.20),rgba(216,178,106,0) 55%),linear-gradient(180deg,#1d1510,#120d0a);border:1px solid rgba(216,178,106,.45);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,240,220,.04) inset,0 0 60px rgba(216,178,106,.12);transform:translateY(14px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.egg-overlay.show .egg-card{transform:none}
+.egg-x{position:absolute;top:10px;right:12px;font-size:24px;line-height:1;color:var(--muted);background:none;border:0;cursor:pointer;padding:6px 8px;border-radius:50%}
+.egg-x:hover{color:#fff}
+.egg-spark{font-size:30px;line-height:1;color:#f1d79c;text-shadow:0 0 18px rgba(241,215,156,.8);margin-bottom:8px}
+.egg-kicker{margin:0 0 6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.egg-title{margin:0 0 10px;font-family:"Cormorant",serif;font-weight:600;font-size:42px;line-height:1.05;background:linear-gradient(180deg,#fbe8bd,#d8b26a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.egg-text{margin:0 auto 18px;max-width:34ch;font-size:14px;color:var(--muted)}
+.egg-code-row{display:flex;gap:8px;align-items:stretch;justify-content:center;margin:0 auto 12px;max-width:340px}
+.egg-code{flex:1;display:grid;place-items:center;font-size:26px;font-weight:700;letter-spacing:.22em;padding:10px 8px 10px 14px;border-radius:12px;color:#fbe8bd;border:1.5px dashed rgba(216,178,106,.7);background:rgba(0,0,0,.35);user-select:all}
+.egg-copy{font:inherit;font-weight:600;font-size:14px;color:#1a120b;background:linear-gradient(#e7c582,#c99d52);border:0;border-radius:12px;padding:0 18px;cursor:pointer;min-width:112px;box-shadow:0 6px 20px rgba(201,157,82,.25)}
+.egg-copy:hover{filter:brightness(1.06)}
+.egg-copy.copied,.egg-pill-copy.copied{background:linear-gradient(#bfe3b0,#8fc47c)}
+.egg-tip{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.egg-tip b{color:var(--ink);font-weight:600}
+.egg-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.egg-keep{font:inherit;font-size:14px;color:var(--ink);background:rgba(255,240,220,.06);border:1px solid var(--line);border-radius:10px;padding:10px 18px;cursor:pointer}
+.egg-keep:hover{border-color:var(--gold)}
+.egg-shop{font-size:14px;text-decoration:none;color:var(--gold);border:1px solid rgba(216,178,106,.4);border-radius:10px;padding:10px 18px}
+.egg-shop:hover{border-color:var(--gold);color:#fbe8bd}
+.egg-pill{position:fixed;z-index:8;left:20px;top:62px;display:flex;align-items:stretch;border-radius:999px;overflow:hidden;background:var(--glass);border:1px solid rgba(216,178,106,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.egg-pill[hidden]{display:none}
+.egg-pill button{font:inherit;font-size:12.5px;color:var(--ink);background:none;border:0;cursor:pointer;padding:7px 12px}
+.egg-pill b{color:#f1d79c;letter-spacing:.08em}
+.egg-pill-copy{border-left:1px solid rgba(216,178,106,.4)!important;color:var(--gold)!important;font-weight:600!important}
+.egg-pill-copy.copied{color:#0f1a0c!important}
+.no-ui .egg-pill{display:none}
+@media (max-width:760px){
+  .egg-card{padding:28px 18px 20px;border-radius:18px}
+  .egg-title{font-size:34px}
+  .egg-code{font-size:22px}
+  .egg-pill{left:12px;top:98px}
+  .hint:not(.dismissed) ~ .egg-pill{top:150px}
+}

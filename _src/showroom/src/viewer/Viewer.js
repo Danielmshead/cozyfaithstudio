@@ -27,6 +27,7 @@ const GradeShader = {
 };
 import { Assets } from './assets.js';
 import { ArtFrame } from './ArtFrame.js';
+import { createEasterEgg } from './easterEgg.js';
 import { Navigator } from './Navigator.js';
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -130,6 +131,7 @@ export class Viewer {
       this.scene.add(f.group);
     }
     if (room.update) this.updaters.push(room.update);
+    if (room.easterEggGift) createEasterEgg(this, room.easterEggGift);
     this.views = room.views;
     this.setView(room.startView || Object.keys(room.views)[0], true);
     this.refreshShadows();
@@ -159,6 +161,8 @@ export class Viewer {
     this.raycaster.setFromCamera(ndc, this.camera);
     const hits = this.raycaster.intersectObjects([...this.frames.values()].map((f) => f.group), true);
     const hit = hits.find((h) => h.object.userData.slotId);
+    // v5 easter egg: the hidden gift wins unless a frame is in front of it
+    if (this.easterEgg && this.easterEgg.tryTap(ndc, hit ? hit.distance : undefined)) return;
     if (hit) { this.emit('frameclick', hit.object.userData.slotId); return; }
     this.nav.tapFloor(clientX, clientY);
   }

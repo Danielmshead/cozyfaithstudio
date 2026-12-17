@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { place } from '../viewer/assets.js';
+import { GIFT_POS } from '../viewer/easterEgg.js';
 import { applyBake, roomProbe, fireUniforms } from '../viewer/bake.js';
 import { createFire, createChristmasTree, createGarland, createCandle, createWindowNight, createGift, createTableLamp, createFloorLamp, rng } from '../viewer/effects.js';
 
@@ -411,6 +412,12 @@ export async function createRoom(viewer) {
     root.add(gft);
   });
 
+  // v5 easter egg: a special golden-wrapped gift in front of the tree's gift pile (live, not baked)
+  const eggGift = createGift({ w: 0.3, h: 0.24, d: 0.27, paper: 0xd9a93f, ribbon: 0x8e1f2a, metallic: true, seed: 91 });
+  eggGift.position.set(GIFT_POS.x, 0, GIFT_POS.z);
+  eggGift.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  root.add(eggGift);
+
   // contact shadows (soft AO stand-in)
   [[0, 0.95, 2.6, 1.35, 0.7], [0, -0.6, 1.5, 0.95, 0.5], [-1.75, -1.25, 1.1, 1.1, 0.55], [1.25, -0.75, 0.75, 0.75, 0.5],
    [X0 + 0.3, 0.1, 0.8, 2.1, 0.55], [2.45, -2.25, 1.9, 1.9, 0.6], [X1 - 0.2, 0.9, 0.6, 1.7, 0.45], [0, CH.front + 0.3, 2.1, 0.8, 0.4],
@@ -470,6 +477,7 @@ export async function createRoom(viewer) {
       { x0: -1.08, x1: 1.08, z0: Z0 - 1, z1: CH.front + 0.34 },       // chimney, hearth and mantel
       { x0: 1.1, x1: 1.62, z0: Z0 - 1, z1: CH.front + 0.45 },         // firewood stack
       { x: 2.45, z: -2.25, r: 0.95 },                                  // tree and skirt
+      { x: GIFT_POS.x, z: GIFT_POS.z, r: 0.25 },                       // v5 hidden golden gift
       ...giftSpecs.map(([x, z, w, , d]) => ({ x, z, r: Math.max(w, d) * 0.72 + 0.03 })),
       { x0: -1.07, x1: 1.07, z0: 0.46, z1: 1.44 },                    // sofa (Poly Haven sofa_02 x1.15, baked)
       { x0: -0.66, x1: 0.66, z0: -0.97, z1: -0.24 },                  // coffee table
@@ -484,7 +492,7 @@ export async function createRoom(viewer) {
   };
 
   return {
-    meta, slots, views, defaults, startView: 'room', baked: !!baked,
+    meta, slots, views, defaults, startView: 'room', baked: !!baked, easterEggGift: eggGift,
     walk,
     update(t) { for (const u of updaters) u(t); },
     onResize(v) { night.setPixelRatio(v.renderer.getPixelRatio() * (v.renderer.domElement.height / 900)); },
