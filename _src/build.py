@@ -309,6 +309,7 @@ for en, ptp in pairs:
                     "    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"%s%s\"/>\n"
                     "    <xhtml:link rel=\"alternate\" hreflang=\"pt-BR\" href=\"%s%s\"/>\n"
                     "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"%s%s\"/>\n  </url>" % (BASE, loc, today, BASE, en, BASE, ptp, BASE, en))
+urls.append("  <url>\n    <loc>%sshowroom/</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>" % (BASE, today))
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % BASE)
 print("wrote sitemap.xml, robots.txt")

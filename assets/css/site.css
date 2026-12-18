@@ -303,3 +303,28 @@ footer nav a:hover{background:rgba(255,255,255,.08)}
 .pcard.is-soon{background:linear-gradient(180deg,var(--paper),var(--sand))}
 .soon-badge{display:inline-flex;align-items:center;gap:8px;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--burg)}
 .soon-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,154,74,.22)}
+
+/* 3D Showroom link (nav + hero CTA) */
+.sr-spark{color:var(--gold-2);font-size:.9em;line-height:1}
+.links a.showroom-link,.nav.solid .links a.showroom-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.nav.solid .links a.showroom-link .sr-spark{color:var(--burg)}
+@media (min-width:861px){
+  /* Wider header bar + slightly tighter pills so the 11 nav items stay on one line next to the logo */
+  .nav .wrap{width:min(1320px,100% - 40px)}
+  .links{gap:4px}
+  .links a{white-space:nowrap;padding-inline:10px}
+  .links .cta-link{padding-inline:16px;margin-left:4px}
+  .links li{flex-shrink:0}
+  .nav .brand{flex-shrink:0}
+}
+/* Below 1280px the one-line row no longer fits: use the burger menu (same styles as the existing <=860px menu) */
+@media (min-width:861px) and (max-width:1279px){
+  .burger{display:grid}
+  .links{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:8px;padding:90px 28px 40px;background:radial-gradient(120% 80% at 50% 0%,#3a1720 0%,#140a0f 70%);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+  .links a,.nav.solid .links a{color:#f6ecdf;font:600 1.9rem/1.2 var(--serif);padding:12px 22px;text-align:center}
+  .links .cta-link,.nav.solid .links .cta-link{margin:18px 0 0;font:600 1rem/1 var(--sans);padding:16px 30px;background:var(--gold-2);color:var(--night)}
+  .nav.open .links{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+  .nav.open .burger span{background:#f6ecdf}
+  .nav.open{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:transparent}
+  .nav.open .brand .light{opacity:1}.nav.open .brand .dark{opacity:0}
+}
